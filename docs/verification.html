@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Verification · Peanis</title>
+  <meta name="description" content="Follow the proof from JSON to a primitive certificate, a theorem in Lean and an independent computation of the checker.">
+  <link rel="icon" type="image/svg+xml" href="peanis.svg">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="ui.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="peanis.svg" alt="">Peanis</a>
+  <nav aria-label="Documentation">
+      <a href="index.html">Overview</a>
+      <a href="language.html">Language</a>
+      <a href="library.html">Library</a>
+      <a href="analysis.html">Analysis</a>
+      <a href="verification.html" aria-current="page">Verification</a>
+      <a href="mcp.html">MCP</a>
+  </nav>
+  <a class="repo" href="https://github.com/levkropp/peanis"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.3-1.4-1.7-1.4-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.5 1 .1-.7.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6.1 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.2.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub ↗</a>
+</div></header>
+<main id="content" class="wrap layout">
+  <aside class="side" aria-label="On this page"><strong>On this page</strong>
+    <a href="#kernel">What is checked</a>
+    <a href="#export">Lean export</a>
+    <a href="#conservation">Conservation</a>
+    <a href="#self">PeanisPeanis</a>
+    <a href="#audit">Trust & replay</a>
+    <a href="#research">RH research</a>
+  </aside>
+  <article>
+    <p class="kicker">Peanis / v0.0.1</p>
+    <h1>Verification</h1>
+    <p class="lead">Follow the proof from JSON to a primitive certificate, a theorem in Lean and an independent computation of the checker.</p>
+    <section id="kernel"><h2>What is checked</h2>
+<p>A file supplies a theory, a formula and a proof. The front end resolves notation, libraries and tactics. The <a href="https://github.com/levkropp/peanis/blob/main/Peanis/Kernel.lean">reference checker</a> accepts a closed goal only if its syntax is permitted in that theory and every proof step checks.</p>
+<table class=""><thead><tr><th scope="col">Theorem</th><th scope="col">Content</th></tr></thead>
+  <tbody><tr><td><a href="https://github.com/levkropp/peanis/blob/main/Peanis/Correctness.lean"><code>check_correct</code></a></td><td>Every successful check yields a derivation in the stated context.</td></tr>
+  <tr><td><a href="https://github.com/levkropp/peanis/blob/main/Peanis/Correctness.lean"><code>check_complete</code></a></td><td>Every derivation has a certificate. This is completeness with respect to the calculus.</td></tr>
+  <tr><td><a href="https://github.com/levkropp/peanis/blob/main/Peanis/Correctness.lean"><code>accept_iff</code></a></td><td>Acceptance of some proof is equivalent to closure, permitted syntax and a derivation from the empty context.</td></tr>
+  <tr><td><a href="https://github.com/levkropp/peanis/blob/main/Peanis/Correctness.lean"><code>accept_sound</code></a></td><td>An accepted proof validates the goal under the negative interpretation.</td></tr>
+  <tr><td><a href="https://github.com/levkropp/peanis/blob/main/Peanis/Correctness.lean"><code>consistent</code></a></td><td>Falsity has no derivation from the empty context, for either mode.</td></tr></tbody></table>
+<p>Both object theories have double-negation elimination. The <a href="https://github.com/levkropp/peanis/blob/main/Peanis/Model.lean">model in Lean</a> interprets set membership with double negation. This supports an external consistency proof without assuming classical choice. The model uses Lean’s natural numbers and predicates on them.</p>
+</section>
+<section id="export"><h2>Lean export</h2>
+<div class="panel">
+  <div class="toolbar"><span>Terminal</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0"><span>$ </span>lake exe peanis verify Examples/zero_add.json Examples/holes.json</pre>
+</div>
+<p>Use the built binary to save source. In a POSIX shell run</p>
+<div class="panel">
+  <div class="toolbar"><span>Terminal</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0"><span>$ </span>.lake/build/bin/peanis emit Examples/multiples.json &gt; Replay.lean
+<span>$ </span>lean Replay.lean</pre>
+</div>
+<p>For Windows PowerShell 5 see <a href="https://github.com/levkropp/peanis/blob/main/README.md">the UTF-8 instructions ↗</a>. The emitted file uses stock Lean 4.33.1. It includes the primitive checker and soundness proofs and builds shared syntax from constructor tables. It does not need a Peanis package or a lemma database.</p>
+<p>Inspect <code>Replay.target</code> and <code>Replay.verified</code>. Lean reduces the checker on the concrete certificate in the kernel. Large libraries split leading cuts into blocks to save memory. <a href="https://github.com/levkropp/peanis/blob/main/Peanis/Replay.lean"><code>ReplayBlock.exactness</code></a> proves that every split gives the original checker result in either theory.</p>
+<p>The CLI requires a successful Lean run and the expected zero-axiom reports. The final declarations expose two readings of the result.</p>
+<ul><li><code>Replay.exportedNegative</code> is unconditional. Set membership is interpreted as ¬¬X(n) and the core connectives retain their negative reading.</li>
+<li>For a top-level <code>qnear</code> or <code>cnear</code>, <code>Replay.errorBound</code> recovers <a href="analysis.html#notation">an explicit integer inequality</a> without an excluded-middle parameter.</li>
+<li><code>Replay.exported</code> states the ordinary proposition. Where needed its parameter <code>em : ∀ P : Prop, P ∨ ¬P</code> makes classical recovery explicit. An empty axiom list can accompany a conditional theorem.</li></ul>
+<p><a href="https://github.com/levkropp/peanis/blob/main/Peanis/Translation.lean"><code>roundtrip</code></a> and <code>translation_iff</code> prove syntactic recovery and semantic equivalence for every formula. <code>export_correct</code> applies this to every accepted proof. Large exports can state both readings via semantic functions of the target. The text printer and JSON parser stay outside those general proofs. The emitted file checks the concrete result.</p>
+</section>
+<section id="conservation"><h2>Conservation</h2>
+<p>Use <code>conserve</code> on an accepted ACA₀ certificate whose conclusion has no membership or set quantifiers. Supply a PA task containing the same goal. The result is a primitive PA submission. For example, this source uses comprehension and induction on membership.</p>
+<div class="panel">
+  <div class="toolbar"><span>Terminal</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0"><span>$ </span>.lake/build/bin/peanis conserve Examples/conservation.json Examples/holes.json &gt; PA.json
+<span>$ </span>.lake/build/bin/peanis verify PA.json Examples/holes.json</pre>
+</div>
+<div class="panel">
+  <div class="toolbar"><span>Conservation.complete</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">∀ (p : Form) (d : Proof),
+  accept .aca0 p d → p.firstOrder →
+  ∃ r, eliminate p d = some r ∧ accept .pa p r</pre>
+</div>
+<p>The <a href="https://github.com/levkropp/peanis/blob/main/Peanis/Conservation.lean">total transformer</a> interprets set variables as arithmetic predicates. It evaluates proof steps using PA proofs that persist under extension and substitution, then recovers a certificate with the original formula. It can immediately reuse a source certificate already accepted by PA.</p>
+<p>This is a theorem for every accepted input in the stated domain, including arbitrary intermediate set reasoning allowed by the checker. <code>Conservation.correct</code> also proves that every successful return has the required source checks and output acceptance. Time and memory still limit executable runs. The conversion uses no search budget or extra hypothesis.</p>
+</section>
+<section id="self"><h2>PeanisPeanis</h2>
+<p>PeanisPeanis expresses the finite checker inside ACA₀. Its <a href="https://github.com/levkropp/peanis/blob/main/Peanis/Self/Checker.json">83 clauses</a> plus 44 checks for well-formed data compile to a <a href="https://github.com/levkropp/peanis/blob/main/Peanis/Self/Program.lean">single formula</a> about arithmetic codes. It asks whether the acceptance fact belongs to every set closed under the rules. The finite-derivation theorem connects that formulation to executions.</p>
+<div class="panel">
+  <div class="toolbar"><span>Terminal</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0"><span>$ </span>lake exe peanis checker
+<span>$ </span>lake exe peanis self Examples/zero_add.json Examples/holes.json
+<span>$ </span>lake exe peanis self-verify Examples/zero_add.json Examples/holes.json</pre>
+</div>
+<p>Slot 0 in the open predicate is a proof code, slot 1 a formula code and slot 2 a theory code. Its set variable is bound. <code>[&quot;peanispeanis&quot;,m,p,d]</code> applies the predicate in theory, formula, proof order. The interpreter uses symbolic trees to avoid evaluating enormous natural numbers.</p>
+<div class="panel">
+  <div class="toolbar"><span>Self.agreement</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">Holds (input ρ m p d) checker ↔ accept m p d = true</pre>
+</div>
+<ul><li><a href="https://github.com/levkropp/peanis/blob/main/Peanis/Self.lean"><code>Self.agreement</code></a> applies to both modes, all formulas and all proof trees, including rejected inputs. <code>Self.ordinary</code> gives the direct reading with an explicit excluded-middle parameter.</li>
+<li><code>Self.accept_runs</code> characterizes finite computations over trees and natural codes. <code>Self.no_junk</code> excludes acceptance of malformed codes. <a href="https://github.com/levkropp/peanis/blob/main/Peanis/Self/Receipt.lean"><code>Self.verify_iff</code></a> characterizes the existence of a checked receipt.</li>
+<li><a href="https://github.com/levkropp/peanis/blob/main/Peanis/Self/Internal.lean"><code>Self.internal</code></a> proves externally that the individual checker sentence has an ordinary ACA₀ proof exactly when the input passes. The proof adds no internal consistency principle.</li></ul>
+<p><code>self-emit</code> includes the concrete computation, the general theorems and a separate replay of the original certificate. <code>reflect</code> produces a new closed ACA₀ task for a small input. Its explicit arithmetic encoding has a size limit. For larger inputs use <code>self-verify</code>. A PA result keeps its original mode.</p>
+<div class="panel">
+  <div class="toolbar"><span>Terminal</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0"><span>$ </span>lake exe peanis reflect Examples/reflexivity.json
+<span>$ </span>lake exe peanis verify Examples/peanispeanis.json</pre>
+</div>
+</section>
+<section id="audit"><h2>Trust & replay</h2>
+<p><a href="https://github.com/levkropp/peanis/blob/main/Audit.lean">The build audit</a> checks all theorems in the imported Peanis and Examples namespaces, including private helpers, and explicitly checks the 127 rule projections. It fails on any axiom. Each independent export repeats an audit on the result. Use a trusted Lean installation and compare the pinned goal to your intended statement.</p>
+<div class="panel">
+  <div class="toolbar"><span>Terminal</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0"><span>$ </span>lake build
+<span>$ </span>node scripts/test.mjs</pre>
+</div>
+<p>The release tests cover tampered certificates, adversarial syntax, theory mismatches, general lemma replays, self-checking and the agent protocol. The executable, input parser, task comparison and surrounding tools are ordinary software. Run resource-intensive tasks in a suitable environment.</p>
+</section>
+<section id="research"><h2>RH research</h2>
+<p><a href="https://math.mit.edu/~drew/shortgrh/">MIT’s verification record</a> for the <a href="https://github.com/lsernau/grh-lean">short Lean development</a> covers RH and GRH for Dirichlet L-functions and records the use of classical choice. The conservation theorem above takes Peanis ACA₀ proofs. Translating external work into that calculus requires separate proofs. <a href="https://github.com/anthropics/rattle">Rattle</a> is an interesting implementation target. This checker is implemented in Lean.</p>
+<p><a href="language.html#example-mertens">The open Mertens task</a> is motivated by the <a href="https://arxiv.org/pdf/1804.08826#page=4">Mertens criterion</a>. Its PA syntax and closure are checked. The correctness of the arithmetic encoding and its equivalence to RH remain open obligations here. This release makes no claim to a PA proof of RH or GRH.</p>
+</section>
+  </article>
+</main>
+<footer><div class="wrap">
+  <span>Peanis v0.0.1 &nbsp; / &nbsp; Lean 4.33.1</span>
+  <div class="links"><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
+</div></footer>
+</body>
+</html>

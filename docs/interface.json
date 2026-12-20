@@ -1,0 +1,576 @@
+{
+  "name": "peanis",
+  "version": "0.0.1",
+  "lean": "4.33.1",
+  "request": [
+    "theory",
+    "formula",
+    "proof"
+  ],
+  "theories": {
+    "pa": "First-order Peano arithmetic.",
+    "aca0": "Two-sorted arithmetic with arithmetical induction and comprehension."
+  },
+  "pin": "Keep the task immutable. verify requires the same expanded formula and theory. conserve pins the PA output.",
+  "indices": "Independent number and set indices. Zero is the nearest binder of its sort.",
+  "exitCodes": {
+    "0": "success or clean serve EOF",
+    "1": "rejected request",
+    "2": "usage or I/O failure"
+  },
+  "commands": [
+    [
+      "serve",
+      "Read one JSON request per line and return one report per line."
+    ],
+    [
+      "check FILE [TASK]",
+      "Check the submission and report every reachable diagnostic."
+    ],
+    [
+      "verify FILE [TASK]",
+      "Check and replay the ordinary Lean export. Require both ok and kernel."
+    ],
+    [
+      "emit FILE [TASK]",
+      "Write a self-contained Lean file to stdout."
+    ],
+    [
+      "expand FILE [TASK]",
+      "Return the checked primitive JSON proof with every dependency included."
+    ],
+    [
+      "library [QUERY]",
+      "Verify the library and list lemmas matching a case-sensitive substring."
+    ],
+    [
+      "library-index",
+      "Verify the library and return names and arities."
+    ],
+    [
+      "specialize NAME TERMS",
+      "Instantiate leading number quantifiers using a JSON array of terms."
+    ],
+    [
+      "conserve FILE [PA_TASK]",
+      "Convert an accepted ACA₀ proof with a first-order conclusion into an explicit PA proof."
+    ],
+    [
+      "self FILE [TASK]",
+      "Run PeanisPeanis and compare with the reference checker."
+    ],
+    [
+      "self-verify FILE [TASK]",
+      "Replay the input, checker program, agreement proof and execution receipt in Lean."
+    ],
+    [
+      "self-emit FILE [TASK]",
+      "Print the standalone Lean self-verification file."
+    ],
+    [
+      "reflect FILE [TASK]",
+      "Materialize an ordinary ACA₀ proof for a small successful checker computation."
+    ],
+    [
+      "checker [form]",
+      "Return the checker program metadata, or the raw formula with three number slots."
+    ],
+    [
+      "reference",
+      "Print the machine-readable language and CLI reference."
+    ],
+    [
+      "schema",
+      "Print JSON Schema for requests, including incomplete proofs."
+    ],
+    [
+      "version",
+      "Print release and Lean versions as JSON."
+    ]
+  ],
+  "notation": {
+    "i": "natural index",
+    "a,b,c,d,e,k,n,r,t": "number terms",
+    "A,B,P": "formulas",
+    "U,V": "rational expressions",
+    "X,Y": "complex expressions",
+    "D,E": "proofs",
+    "name": "nonempty lemma name",
+    "rows": "array of [name,formula,proof]",
+    "trace": "array of [rule name,term arguments,earlier row indices]"
+  },
+  "syntax": {
+    "term": [
+      [
+        "0..255",
+        "Unary natural literal."
+      ],
+      [
+        "[v,i]",
+        "Number variable at de Bruijn index i."
+      ],
+      [
+        "[s,a]",
+        "Successor."
+      ],
+      [
+        "[+,a,b]",
+        "Addition."
+      ],
+      [
+        "[*,a,b]",
+        "Multiplication."
+      ],
+      [
+        "[pair,a,b]",
+        "(a+b)²+a, an injective code for pairs."
+      ]
+    ],
+    "rational": [
+      [
+        "[a,b,d]",
+        "(a−b)/(d+1)."
+      ],
+      [
+        "[qneg,U]",
+        "Negation."
+      ],
+      [
+        "[q+,U,V]",
+        "Rational sum."
+      ],
+      [
+        "[q*,U,V]",
+        "Rational product."
+      ],
+      [
+        "[qscale,U,n,d]",
+        "Multiply U by n/(d+1)."
+      ]
+    ],
+    "complex": [
+      [
+        "[a,b,c,e,d]",
+        "((a−b)+i(c−e))/(d+1)."
+      ],
+      [
+        "[c+,X,Y]",
+        "Complex sum."
+      ],
+      [
+        "[c*,X,Y]",
+        "Complex product."
+      ],
+      [
+        "[cscale,X,n,d]",
+        "Multiply X by n/(d+1)."
+      ]
+    ],
+    "formula": [
+      [
+        "bot",
+        "Falsity."
+      ],
+      [
+        "[=,a,b]",
+        "Equality of number terms."
+      ],
+      [
+        "[in,a,i]",
+        "Membership in set variable i."
+      ],
+      [
+        "[imp,A,B]",
+        "Implication."
+      ],
+      [
+        "[all,A]",
+        "Universal number binder."
+      ],
+      [
+        "[allS,A]",
+        "Universal set binder."
+      ],
+      [
+        "[not,A]",
+        "A → ⊥."
+      ],
+      [
+        "[and,A,B]",
+        "¬(A → ¬B)."
+      ],
+      [
+        "[iff,A,B]",
+        "Conjunction of the two implications."
+      ],
+      [
+        "[ex,A]",
+        "Existential number binder, encoded by ¬∀¬."
+      ],
+      [
+        "[exS,A]",
+        "Existential set binder, encoded by ¬∀¬."
+      ],
+      [
+        "[ind,P]",
+        "Induction schema with number slot 0 for the motive."
+      ],
+      [
+        "[comp,P]",
+        "Arithmetic comprehension schema with number slot 0 for the predicate."
+      ],
+      [
+        "[le,a,b]",
+        "There exists a natural gap w with a+w=b."
+      ],
+      [
+        "[lt,a,b]",
+        "S(a) ≤ b."
+      ],
+      [
+        "[within,a,b,r]",
+        "|a−b| ≤ r."
+      ],
+      [
+        "[qeq,U,V]",
+        "Rational equality by cross multiplication."
+      ],
+      [
+        "[qle,U,V]",
+        "Rational order by cross multiplication."
+      ],
+      [
+        "[qnear,U,V,r,k]",
+        "Absolute error at most r/(k+1)."
+      ],
+      [
+        "[ceq,X,Y]",
+        "Equality of both complex coordinates."
+      ],
+      [
+        "[cnear,X,Y,r,k]",
+        "Each coordinate has absolute error at most r/(k+1)."
+      ],
+      [
+        "[peanispeanis,a,b,c]",
+        "ACA₀ checker predicate on theory, formula and proof codes."
+      ],
+      [
+        "mertens",
+        "Proposed closed PA research formula. Its proof is open."
+      ]
+    ],
+    "proof": [
+      [
+        "?",
+        "Report the goal and context. Always rejected."
+      ],
+      [
+        "hyp",
+        "Match an assumption by syntactic equality."
+      ],
+      [
+        "rfl",
+        "Prove a=a."
+      ],
+      [
+        "[intro,D]",
+        "For A → B, prove B with A added."
+      ],
+      [
+        "[gen,D]",
+        "Introduce a fresh number. Shift number indices in the context."
+      ],
+      [
+        "[genS,D]",
+        "Introduce a fresh set. Shift set indices in the context."
+      ],
+      [
+        "[mp,A,D,E]",
+        "For B, prove A → B and A."
+      ],
+      [
+        "[have,A,D,E]",
+        "Prove A once, then prove the goal with A added."
+      ],
+      [
+        "[dne,D]",
+        "Prove the double negation of the goal."
+      ],
+      [
+        "[absurd,D]",
+        "Prove falsity."
+      ],
+      [
+        "[both,D,E]",
+        "Prove both sides of a conjunction."
+      ],
+      [
+        "[left,B,D]",
+        "For A, prove A ∧ B."
+      ],
+      [
+        "[right,A,D]",
+        "For B, prove A ∧ B."
+      ],
+      [
+        "[spec,P,a,D]",
+        "For P[a], prove ∀n P."
+      ],
+      [
+        "[specS,P,i,D]",
+        "For P at set index i, prove ∀X P."
+      ],
+      [
+        "[witness,a,D]",
+        "For ∃n P, prove P[a] with ∀n ¬P added by the encoding."
+      ],
+      [
+        "[witnessS,i,D]",
+        "Use set variable i as an existential witness."
+      ],
+      [
+        "[obtain,P,D,E]",
+        "Prove ∃n P, then the shifted goal under a fresh n and P."
+      ],
+      [
+        "[obtainS,P,D,E]",
+        "Prove ∃X P, then the shifted goal under a fresh X and P."
+      ],
+      [
+        "[subst,P,a,b,D,E]",
+        "For P[b], prove a=b and P[a]."
+      ],
+      [
+        "[trans,a,D,E]",
+        "For b=c, prove b=a and a=c."
+      ],
+      [
+        "[congrS,D]",
+        "For S(a)=S(b), prove a=b."
+      ],
+      [
+        "[congr,t,a,b,D]",
+        "Prove t[a]=t[b] from a=b. The template t binds number slot 0."
+      ],
+      [
+        "[symm,D]",
+        "Prove the reversed equality."
+      ],
+      [
+        "[rw,a,b,D,E]",
+        "Prove a=b, then the goal after capture-avoiding replacement of every a by b."
+      ],
+      [
+        "[induct,D,E]",
+        "Prove the base and the successor step under the induction hypothesis."
+      ],
+      [
+        "[ind,P]",
+        "Exact induction axiom for arithmetical P."
+      ],
+      [
+        "[comp,P]",
+        "Exact comprehension axiom for arithmetical P, in ACA₀."
+      ],
+      [
+        "[inj,a,b]",
+        "S(a)=S(b) → a=b."
+      ],
+      [
+        "[nz,a]",
+        "S(a)≠0."
+      ],
+      [
+        "[add0,a]",
+        "a+0=a."
+      ],
+      [
+        "[addS,a,b]",
+        "a+S(b)=S(a+b)."
+      ],
+      [
+        "[mul0,a]",
+        "a·0=0."
+      ],
+      [
+        "[mulS,a,b]",
+        "a·S(b)=a·b+a."
+      ],
+      [
+        "[use,name,...terms]",
+        "Use a prior PA lemma. Instantiate any prefix of its outer number binders."
+      ],
+      [
+        "[library,rows,D]",
+        "Outer proof only. Check all [name,formula,proof] rows in order, then prove the goal."
+      ],
+      [
+        "simp",
+        "Use hypotheses, arithmetic reductions and local rewrites."
+      ],
+      [
+        "ring",
+        "Prove equality by commutative semiring normalization."
+      ],
+      [
+        "induction",
+        "Try one arithmetic induction with automatic base and step."
+      ],
+      [
+        "auto",
+        "Try simplification, one induction and polynomial normalization in order."
+      ],
+      [
+        "[receipt,trace]",
+        "Expand PeanisPeanis receipt rows from reflect into ordinary ACA₀ proof steps."
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "name": "holes",
+      "theory": "pa",
+      "status": "open",
+      "description": "Resolve two induction holes for zero plus n."
+    },
+    {
+      "name": "zero_add",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Prove the task in holes by manual induction."
+    },
+    {
+      "name": "reflexivity",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Check zero equals zero."
+    },
+    {
+      "name": "peanispeanis",
+      "theory": "aca0",
+      "status": "accepted",
+      "description": "Prove in ACA₀ that PeanisPeanis accepts the PA reflexivity example."
+    },
+    {
+      "name": "library",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Combine a local lemma with named library results."
+    },
+    {
+      "name": "divides_self",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Reuse a subproof to exhibit a divisor."
+    },
+    {
+      "name": "multiples",
+      "theory": "aca0",
+      "status": "accepted",
+      "description": "Form a set of multiples by arithmetic comprehension."
+    },
+    {
+      "name": "polynomial",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Prove a polynomial identity by normalization."
+    },
+    {
+      "name": "induction",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Generate the base case and induction step."
+    },
+    {
+      "name": "rewrite",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Use an equality in context."
+    },
+    {
+      "name": "conservation",
+      "theory": "aca0",
+      "status": "accepted",
+      "description": "Prove the zero_add goal via set comprehension and membership induction."
+    },
+    {
+      "name": "rational_sum",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Add one half to negative one third."
+    },
+    {
+      "name": "rational_error",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Certify an absolute difference of at most one sixth between one half and one third."
+    },
+    {
+      "name": "complex_product",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Check the square of the imaginary unit."
+    },
+    {
+      "name": "rational_triangle",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Combine rational error bounds across different denominators."
+    },
+    {
+      "name": "complex_product_enclosure",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Bound a complex product at a requested precision."
+    },
+    {
+      "name": "complex_series_limit",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Bound the error for every partial sum after an explicit cutoff."
+    },
+    {
+      "name": "complex_series_is_cauchy",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Exhibit the cutoff for the Cauchy property at every precision."
+    },
+    {
+      "name": "complex_cutoff",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Specialize the complex limit bound at index fourteen."
+    },
+    {
+      "name": "complex_square_modulus",
+      "theory": "pa",
+      "status": "accepted",
+      "description": "Give a uniform modulus for the linear approximation to complex squaring."
+    },
+    {
+      "name": "series_existence",
+      "theory": "aca0",
+      "status": "accepted",
+      "description": "Construct a partial-sum graph with arithmetic comprehension."
+    },
+    {
+      "name": "series_uniqueness",
+      "theory": "aca0",
+      "status": "accepted",
+      "description": "Determine the values of any graph satisfying the recurrence."
+    },
+    {
+      "name": "forbidden",
+      "theory": "aca0",
+      "status": "rejected",
+      "description": "Reject set quantification in a comprehension predicate."
+    },
+    {
+      "name": "mertens",
+      "theory": "pa",
+      "status": "open",
+      "description": "Open PA research task with a proposed integer Mertens bound."
+    }
+  ]
+}

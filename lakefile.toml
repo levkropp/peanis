@@ -1,0 +1,53 @@
+name = "peanis"
+version = "0.0.1"
+defaultTargets = ["Audit", "Tests", "peanis"]
+
+# include_str embeds these inputs in .olean files. Make edits invalidate
+# the corresponding build traces even when no Lean source has changed.
+[[input_file]]
+name = "arithmeticData"
+path = "Peanis/Arithmetic.json"
+text = true
+
+[[input_file]]
+name = "analysisData"
+path = "Peanis/Analysis.json"
+text = true
+
+[[input_file]]
+name = "checkerProgram"
+path = "Peanis/Self/Checker.json"
+text = true
+
+[[input_file]]
+name = "interfaceData"
+path = "docs/interface.json"
+text = true
+
+[[input_file]]
+name = "requestSchema"
+path = "docs/request.schema.json"
+text = true
+
+[[input_dir]]
+name = "exampleFiles"
+path = "Examples"
+text = true
+
+[[lean_lib]]
+name = "Peanis"
+needs = ["arithmeticData", "analysisData", "checkerProgram", "interfaceData", "requestSchema"]
+
+[[lean_lib]]
+name = "Examples"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "Tests"
+needs = ["exampleFiles"]
+
+[[lean_exe]]
+name = "peanis"
+root = "Main"

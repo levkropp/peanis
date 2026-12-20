@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Language &amp; CLI · Peanis</title>
+  <meta name="description" content="Keep a fixed theorem in one file. Submit a JSON proof tree in another. Each hole returns a goal, a context and the path to replace.">
+  <link rel="icon" type="image/svg+xml" href="peanis.svg">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="ui.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="peanis.svg" alt="">Peanis</a>
+  <nav aria-label="Documentation">
+      <a href="index.html">Overview</a>
+      <a href="language.html" aria-current="page">Language</a>
+      <a href="library.html">Library</a>
+      <a href="analysis.html">Analysis</a>
+      <a href="verification.html">Verification</a>
+      <a href="mcp.html">MCP</a>
+  </nav>
+  <a class="repo" href="https://github.com/levkropp/peanis"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.3-1.4-1.7-1.4-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.5 1 .1-.7.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6.1 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.2.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub ↗</a>
+</div></header>
+<main id="content" class="wrap layout">
+  <aside class="side" aria-label="On this page"><strong>On this page</strong>
+    <a href="#request">Request</a>
+    <a href="#indices">Binders</a>
+    <a href="#automation">Proof search</a>
+    <a href="#syntax">Syntax</a>
+    <a href="#cli">CLI commands</a>
+    <a href="#examples">Examples</a>
+  </aside>
+  <article>
+    <p class="kicker">Peanis / v0.0.1</p>
+    <h1>Language &amp; CLI</h1>
+    <p class="lead">Keep a fixed theorem in one file. Submit a JSON proof tree in another. Each hole returns a goal, a context and the path to replace.</p>
+    <section id="request"><h2>Request</h2>
+<p>The top-level array contains a theory string, a closed formula and a proof. Choose <code>pa</code> for first-order arithmetic or <code>aca0</code> for the two-sorted calculus. The latter permits set parameters in arithmetic induction and comprehension. Neither schema allows set quantification inside the defining predicate.</p>
+<div class="panel">
+  <div class="toolbar"><div class="tabs"><button type="button" data-tab aria-pressed="true" class="active">Task</button><button type="button" data-tab aria-pressed="false" class="">Goals</button><button type="button" data-tab aria-pressed="false" class="">Proof</button><button type="button" data-tab aria-pressed="false" class="">Tactic</button></div><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[
+  <i>&quot;pa&quot;</i>,
+  [&quot;all&quot;, [&quot;=&quot;, [&quot;+&quot;, 0, [&quot;v&quot;, 0]], [&quot;v&quot;, 0]]],
+  [&quot;induct&quot;, <i>&quot;?&quot;</i>, <i>&quot;?&quot;</i>]
+]</pre>
+<pre tabindex="0" hidden>Path [2, 1]  ·  Base
+0 + 0 = 0
+
+Path [2, 2]  ·  Step
+Given  0 + n = n
+Prove  0 + S(n) = S(n)</pre>
+<pre tabindex="0" hidden>[
+  <i>&quot;pa&quot;</i>,
+  [&quot;all&quot;, [&quot;=&quot;, [&quot;+&quot;, 0, [&quot;v&quot;, 0]], [&quot;v&quot;, 0]]],
+  [&quot;induct&quot;, [&quot;add0&quot;, 0],
+    [&quot;trans&quot;, [&quot;s&quot;, [&quot;+&quot;, 0, [&quot;v&quot;, 0]]],
+      [&quot;addS&quot;, 0, [&quot;v&quot;, 0]], [&quot;congrS&quot;, <i>&quot;hyp&quot;</i>]]]
+]</pre>
+<pre tabindex="0" hidden>[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],<i>&quot;induction&quot;</i>]</pre>
+</div>
+<p>All paths start at the request root. Index 2 is the proof. In the open example <code>[2,1]</code> is the base case and <code>[2,2]</code> the step. Replace a subtree with <code>&quot;?&quot;</code> to see its local obligations. The newest hypothesis appears first.</p>
+</section>
+<section id="indices"><h2>Binders</h2>
+<p>Number indices and set indices count independently from zero. A binder shifts outer variables of its own sort. A number variable is <code>[&quot;v&quot;,i]</code>. A membership formula uses the set index directly.</p>
+<div class="panel">
+  <div class="toolbar"><span>Two independent slots</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;aca0&quot;</i>,[&quot;all&quot;,[&quot;allS&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;in&quot;,[&quot;v&quot;,0],0]]]],[&quot;gen&quot;,[&quot;genS&quot;,[&quot;intro&quot;,<i>&quot;hyp&quot;</i>]]]]</pre>
+</div>
+<p>A motive P has an additional number slot 0. Substitution P[t] drops that slot and avoids capture. Set specialization works in the same way on set indices. Arithmetic in goals stays syntactic until you supply evidence.</p>
+</section>
+<section id="automation"><h2>Proof search</h2>
+<p>Start with a hypothesis or reflexivity. For arithmetic try a bounded tactic. Each pass has a budget of 4,096 search ticks. Failure leaves the goal open. Use explicit proof steps to narrow a larger search.</p>
+<div class="panel">
+  <div class="toolbar"><div class="tabs"><button type="button" data-tab aria-pressed="true" class="active">Simplify</button><button type="button" data-tab aria-pressed="false" class="">Normalize</button><button type="button" data-tab aria-pressed="false" class="">Induct</button></div><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;=&quot;,[&quot;*&quot;,4,3],12],&quot;simp&quot;]</pre>
+<pre tabindex="0" hidden>[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;all&quot;,[&quot;=&quot;,[&quot;*&quot;,[&quot;+&quot;,[&quot;v&quot;,0],[&quot;v&quot;,1]],[&quot;+&quot;,[&quot;v&quot;,0],[&quot;v&quot;,1]]],[&quot;+&quot;,[&quot;+&quot;,[&quot;*&quot;,[&quot;v&quot;,0],[&quot;v&quot;,0]],[&quot;*&quot;,2,[&quot;*&quot;,[&quot;v&quot;,0],[&quot;v&quot;,1]]]],[&quot;*&quot;,[&quot;v&quot;,1],[&quot;v&quot;,1]]]]]],<i>&quot;ring&quot;</i>]</pre>
+<pre tabindex="0" hidden>[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],<i>&quot;induction&quot;</i>]</pre>
+</div>
+<p><code>simp</code> evaluates the recursion equations and uses decreasing local equalities. <code>ring</code> normalizes natural-number polynomials using checked semiring proofs. <code>induction</code> attempts a base case and step for an arithmetic universal. <code>auto</code> tries these strategies in the order given in the grammar. Each successful result must pass the ordinary checker.</p>
+<p>For a rewrite, <code>[&quot;rw&quot;,a,b,D,E]</code> asks D to prove a=b. E then proves the changed goal. <a href="library.html">Named proofs</a> specialize from the outermost binder inward.</p>
+</section>
+<section id="syntax"><h2>Syntax</h2>
+<p>The first item in an operator array is a JSON string. Bare proof tokens such as <code>&quot;hyp&quot;</code> are strings too. Download the <a href="request.schema.json">shape schema</a> or the <a href="interface.json">machine reference</a>.</p>
+<p><b>i</b> is a natural index. Lowercase letters are terms. <b>A B P</b> denote formulas, <b>D E</b> proofs, <b>U V</b> rational expressions, and <b>X Y</b> complex expressions.</p>
+<div class="finder"><input id="filter" type="search" aria-label="Find a rule, operator or meaning" placeholder="Find a rule, operator or meaning" data-find="grammar" autocomplete="off"><span id="hits" role="status"></span></div>
+
+<div class="syntax-block">
+  <h3>Terms</h3>
+  <table class="grammar"><thead><tr><th scope="col">Shape</th><th scope="col">Meaning</th></tr></thead>
+  <tbody><tr><td><code>0..255</code></td><td>Unary natural literal.</td></tr>
+  <tr><td><code>[v,i]</code></td><td>Number variable at de Bruijn index i.</td></tr>
+  <tr><td><code>[s,a]</code></td><td>Successor.</td></tr>
+  <tr><td><code>[+,a,b]</code></td><td>Addition.</td></tr>
+  <tr><td><code>[*,a,b]</code></td><td>Multiplication.</td></tr>
+  <tr><td><code>[pair,a,b]</code></td><td>(a+b)²+a, an injective code for pairs.</td></tr></tbody></table>
+</div>
+<div class="syntax-block">
+  <h3>Rational expressions</h3>
+  <table class="grammar"><thead><tr><th scope="col">Shape</th><th scope="col">Meaning</th></tr></thead>
+  <tbody><tr><td><code>[a,b,d]</code></td><td>(a−b)/(d+1).</td></tr>
+  <tr><td><code>[qneg,U]</code></td><td>Negation.</td></tr>
+  <tr><td><code>[q+,U,V]</code></td><td>Rational sum.</td></tr>
+  <tr><td><code>[q*,U,V]</code></td><td>Rational product.</td></tr>
+  <tr><td><code>[qscale,U,n,d]</code></td><td>Multiply U by n/(d+1).</td></tr></tbody></table>
+</div>
+<div class="syntax-block">
+  <h3>Complex expressions</h3>
+  <table class="grammar"><thead><tr><th scope="col">Shape</th><th scope="col">Meaning</th></tr></thead>
+  <tbody><tr><td><code>[a,b,c,e,d]</code></td><td>((a−b)+i(c−e))/(d+1).</td></tr>
+  <tr><td><code>[c+,X,Y]</code></td><td>Complex sum.</td></tr>
+  <tr><td><code>[c*,X,Y]</code></td><td>Complex product.</td></tr>
+  <tr><td><code>[cscale,X,n,d]</code></td><td>Multiply X by n/(d+1).</td></tr></tbody></table>
+</div>
+<div class="syntax-block">
+  <h3>Formulas</h3>
+  <table class="grammar"><thead><tr><th scope="col">Shape</th><th scope="col">Meaning</th></tr></thead>
+  <tbody><tr><td><code>bot</code></td><td>Falsity.</td></tr>
+  <tr><td><code>[=,a,b]</code></td><td>Equality of number terms.</td></tr>
+  <tr><td><code>[in,a,i]</code></td><td>Membership in set variable i.</td></tr>
+  <tr><td><code>[imp,A,B]</code></td><td>Implication.</td></tr>
+  <tr><td><code>[all,A]</code></td><td>Universal number binder.</td></tr>
+  <tr><td><code>[allS,A]</code></td><td>Universal set binder.</td></tr>
+  <tr><td><code>[not,A]</code></td><td>A → ⊥.</td></tr>
+  <tr><td><code>[and,A,B]</code></td><td>¬(A → ¬B).</td></tr>
+  <tr><td><code>[iff,A,B]</code></td><td>Conjunction of the two implications.</td></tr>
+  <tr><td><code>[ex,A]</code></td><td>Existential number binder, encoded by ¬∀¬.</td></tr>
+  <tr><td><code>[exS,A]</code></td><td>Existential set binder, encoded by ¬∀¬.</td></tr>
+  <tr><td><code>[ind,P]</code></td><td>Induction schema with number slot 0 for the motive.</td></tr>
+  <tr><td><code>[comp,P]</code></td><td>Arithmetic comprehension schema with number slot 0 for the predicate.</td></tr>
+  <tr><td><code>[le,a,b]</code></td><td>There exists a natural gap w with a+w=b.</td></tr>
+  <tr><td><code>[lt,a,b]</code></td><td>S(a) ≤ b.</td></tr>
+  <tr><td><code>[within,a,b,r]</code></td><td>|a−b| ≤ r.</td></tr>
+  <tr><td><code>[qeq,U,V]</code></td><td>Rational equality by cross multiplication.</td></tr>
+  <tr><td><code>[qle,U,V]</code></td><td>Rational order by cross multiplication.</td></tr>
+  <tr><td><code>[qnear,U,V,r,k]</code></td><td>Absolute error at most r/(k+1).</td></tr>
+  <tr><td><code>[ceq,X,Y]</code></td><td>Equality of both complex coordinates.</td></tr>
+  <tr><td><code>[cnear,X,Y,r,k]</code></td><td>Each coordinate has absolute error at most r/(k+1).</td></tr>
+  <tr><td><code>[peanispeanis,a,b,c]</code></td><td>ACA₀ checker predicate on theory, formula and proof codes.</td></tr>
+  <tr><td><code>mertens</code></td><td>Proposed closed PA research formula. Its proof is open.</td></tr></tbody></table>
+</div>
+<div class="syntax-block">
+  <h3>Proofs</h3>
+  <table class="grammar"><thead><tr><th scope="col">Shape</th><th scope="col">Meaning</th></tr></thead>
+  <tbody><tr><td><code>?</code></td><td>Report the goal and context. Always rejected.</td></tr>
+  <tr><td><code>hyp</code></td><td>Match an assumption by syntactic equality.</td></tr>
+  <tr><td><code>rfl</code></td><td>Prove a=a.</td></tr>
+  <tr><td><code>[intro,D]</code></td><td>For A → B, prove B with A added.</td></tr>
+  <tr><td><code>[gen,D]</code></td><td>Introduce a fresh number. Shift number indices in the context.</td></tr>
+  <tr><td><code>[genS,D]</code></td><td>Introduce a fresh set. Shift set indices in the context.</td></tr>
+  <tr><td><code>[mp,A,D,E]</code></td><td>For B, prove A → B and A.</td></tr>
+  <tr><td><code>[have,A,D,E]</code></td><td>Prove A once, then prove the goal with A added.</td></tr>
+  <tr><td><code>[dne,D]</code></td><td>Prove the double negation of the goal.</td></tr>
+  <tr><td><code>[absurd,D]</code></td><td>Prove falsity.</td></tr>
+  <tr><td><code>[both,D,E]</code></td><td>Prove both sides of a conjunction.</td></tr>
+  <tr><td><code>[left,B,D]</code></td><td>For A, prove A ∧ B.</td></tr>
+  <tr><td><code>[right,A,D]</code></td><td>For B, prove A ∧ B.</td></tr>
+  <tr><td><code>[spec,P,a,D]</code></td><td>For P[a], prove ∀n P.</td></tr>
+  <tr><td><code>[specS,P,i,D]</code></td><td>For P at set index i, prove ∀X P.</td></tr>
+  <tr><td><code>[witness,a,D]</code></td><td>For ∃n P, prove P[a] with ∀n ¬P added by the encoding.</td></tr>
+  <tr><td><code>[witnessS,i,D]</code></td><td>Use set variable i as an existential witness.</td></tr>
+  <tr><td><code>[obtain,P,D,E]</code></td><td>Prove ∃n P, then the shifted goal under a fresh n and P.</td></tr>
+  <tr><td><code>[obtainS,P,D,E]</code></td><td>Prove ∃X P, then the shifted goal under a fresh X and P.</td></tr>
+  <tr><td><code>[subst,P,a,b,D,E]</code></td><td>For P[b], prove a=b and P[a].</td></tr>
+  <tr><td><code>[trans,a,D,E]</code></td><td>For b=c, prove b=a and a=c.</td></tr>
+  <tr><td><code>[congrS,D]</code></td><td>For S(a)=S(b), prove a=b.</td></tr>
+  <tr><td><code>[congr,t,a,b,D]</code></td><td>Prove t[a]=t[b] from a=b. The template t binds number slot 0.</td></tr>
+  <tr><td><code>[symm,D]</code></td><td>Prove the reversed equality.</td></tr>
+  <tr><td><code>[rw,a,b,D,E]</code></td><td>Prove a=b, then the goal after capture-avoiding replacement of every a by b.</td></tr>
+  <tr><td><code>[induct,D,E]</code></td><td>Prove the base and the successor step under the induction hypothesis.</td></tr>
+  <tr><td><code>[ind,P]</code></td><td>Exact induction axiom for arithmetical P.</td></tr>
+  <tr><td><code>[comp,P]</code></td><td>Exact comprehension axiom for arithmetical P, in ACA₀.</td></tr>
+  <tr><td><code>[inj,a,b]</code></td><td>S(a)=S(b) → a=b.</td></tr>
+  <tr><td><code>[nz,a]</code></td><td>S(a)≠0.</td></tr>
+  <tr><td><code>[add0,a]</code></td><td>a+0=a.</td></tr>
+  <tr><td><code>[addS,a,b]</code></td><td>a+S(b)=S(a+b).</td></tr>
+  <tr><td><code>[mul0,a]</code></td><td>a·0=0.</td></tr>
+  <tr><td><code>[mulS,a,b]</code></td><td>a·S(b)=a·b+a.</td></tr>
+  <tr><td><code>[use,name,...terms]</code></td><td>Use a prior PA lemma. Instantiate any prefix of its outer number binders.</td></tr>
+  <tr><td><code>[library,rows,D]</code></td><td>Outer proof only. Check all [name,formula,proof] rows in order, then prove the goal.</td></tr>
+  <tr><td><code>simp</code></td><td>Use hypotheses, arithmetic reductions and local rewrites.</td></tr>
+  <tr><td><code>ring</code></td><td>Prove equality by commutative semiring normalization.</td></tr>
+  <tr><td><code>induction</code></td><td>Try one arithmetic induction with automatic base and step.</td></tr>
+  <tr><td><code>auto</code></td><td>Try simplification, one induction and polynomial normalization in order.</td></tr>
+  <tr><td><code>[receipt,trace]</code></td><td>Expand PeanisPeanis receipt rows from reflect into ordinary ACA₀ proof steps.</td></tr></tbody></table>
+</div>
+<p id="empty" hidden>No matches. Try a shorter term.</p>
+</section>
+<section id="cli"><h2>CLI commands</h2>
+<p>After <code>lake build</code>, use <code>.lake/build/bin/peanis</code> or <code>.\.lake\build\bin\peanis.exe</code> from the checkout root. Prefix the commands below with that path. The default command is <code>serve</code>.</p>
+<table class=""><thead><tr><th scope="col">Command</th><th scope="col">Action</th></tr></thead>
+  <tbody><tr><td><code>serve</code></td><td>Read one JSON request per line and return one report per line.</td></tr>
+  <tr><td><code>check FILE [TASK]</code></td><td>Check the submission and report every reachable diagnostic.</td></tr>
+  <tr><td><code>verify FILE [TASK]</code></td><td>Check and replay the ordinary Lean export. Require both ok and kernel.</td></tr>
+  <tr><td><code>emit FILE [TASK]</code></td><td>Write a self-contained Lean file to stdout.</td></tr>
+  <tr><td><code>expand FILE [TASK]</code></td><td>Return the checked primitive JSON proof with every dependency included.</td></tr>
+  <tr><td><code>library [QUERY]</code></td><td>Verify the library and list lemmas matching a case-sensitive substring.</td></tr>
+  <tr><td><code>library-index</code></td><td>Verify the library and return names and arities.</td></tr>
+  <tr><td><code>specialize NAME TERMS</code></td><td>Instantiate leading number quantifiers using a JSON array of terms.</td></tr>
+  <tr><td><code>conserve FILE [PA_TASK]</code></td><td>Convert an accepted ACA₀ proof with a first-order conclusion into an explicit PA proof.</td></tr>
+  <tr><td><code>self FILE [TASK]</code></td><td>Run PeanisPeanis and compare with the reference checker.</td></tr>
+  <tr><td><code>self-verify FILE [TASK]</code></td><td>Replay the input, checker program, agreement proof and execution receipt in Lean.</td></tr>
+  <tr><td><code>self-emit FILE [TASK]</code></td><td>Print the standalone Lean self-verification file.</td></tr>
+  <tr><td><code>reflect FILE [TASK]</code></td><td>Materialize an ordinary ACA₀ proof for a small successful checker computation.</td></tr>
+  <tr><td><code>checker [form]</code></td><td>Return the checker program metadata, or the raw formula with three number slots.</td></tr>
+  <tr><td><code>reference</code></td><td>Print the machine-readable language and CLI reference.</td></tr>
+  <tr><td><code>schema</code></td><td>Print JSON Schema for requests, including incomplete proofs.</td></tr>
+  <tr><td><code>version</code></td><td>Print release and Lean versions as JSON.</td></tr></tbody></table>
+<p>In file commands TASK pins the expanded formula and theory. For <code>conserve</code> use a PA task for the output. For <code>reflect</code> pin the original input. The returned statement is a new ACA₀ task. See <a href="verification.html">verification</a>.</p>
+<p>Exit 0 indicates success, 1 a rejection, and 2 usage or I/O trouble. <code>serve</code> reads and writes one JSON value per line and exits 0 on EOF. Inspect each reply separately. For <code>verify</code> and <code>self-verify</code>, require both <code>ok:true</code> and <code>kernel:true</code>.</p>
+</section>
+<section id="examples"><h2>Examples</h2>
+<p>Open an example to copy its request. The status is checked by the release tests. A hole is intentional in the two open tasks.</p><details class="sample" id="example-holes">
+  <summary><code>holes</code><span class="status open">pa · open</span></summary>
+  <p>Resolve two induction holes for zero plus n. <a href="https://github.com/levkropp/peanis/blob/main/Examples/holes.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;induct&quot;,<i>&quot;?&quot;</i>,<i>&quot;?&quot;</i>]]</pre>
+</div>
+</details>
+<details class="sample" id="example-zero_add">
+  <summary><code>zero_add</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Prove the task in holes by manual induction. <a href="https://github.com/levkropp/peanis/blob/main/Examples/zero_add.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;induct&quot;,[&quot;add0&quot;,0],[&quot;trans&quot;,[&quot;s&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]]],[&quot;addS&quot;,0,[&quot;v&quot;,0]],[&quot;congrS&quot;,<i>&quot;hyp&quot;</i>]]]]</pre>
+</div>
+</details>
+<details class="sample" id="example-reflexivity">
+  <summary><code>reflexivity</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Check zero equals zero. <a href="https://github.com/levkropp/peanis/blob/main/Examples/reflexivity.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;=&quot;,0,0],<i>&quot;rfl&quot;</i>]</pre>
+</div>
+</details>
+<details class="sample" id="example-peanispeanis">
+  <summary><code>peanispeanis</code><span class="status accepted">aca0 · accepted</span></summary>
+  <p>Prove in ACA₀ that PeanisPeanis accepts the PA reflexivity example. <a href="https://github.com/levkropp/peanis/blob/main/Examples/peanispeanis.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;aca0&quot;</i>,[&quot;peanispeanis&quot;,[&quot;pair&quot;,0,0],[&quot;pair&quot;,1,[&quot;pair&quot;,[&quot;pair&quot;,1,0],[&quot;pair&quot;,1,0]]],[&quot;pair&quot;,2,[&quot;pair&quot;,0,[&quot;pair&quot;,1,0]]]],[&quot;receipt&quot;,[[&quot;wf_zeroN&quot;,[],[]],[&quot;scZero&quot;,[0],[0]],[&quot;wf_zero&quot;,[],[]],[&quot;scEq&quot;,[0,0,[&quot;pair&quot;,1,0],[&quot;pair&quot;,1,0]],[0,0,2,2,1,1]],[&quot;perEq&quot;,[[&quot;pair&quot;,1,0],[&quot;pair&quot;,1,0]],[2,2]],[&quot;lawRefl&quot;,[[&quot;pair&quot;,1,0]],[2]],[&quot;wf_pa&quot;,[],[]],[&quot;wf_nil&quot;,[],[]],[&quot;wf_eq&quot;,[[&quot;pair&quot;,1,0],[&quot;pair&quot;,1,0]],[2,2]],[&quot;wf_refl&quot;,[[&quot;pair&quot;,1,0]],[2]],[&quot;checkLaw&quot;,[[&quot;pair&quot;,0,0],[&quot;pair&quot;,0,0],[&quot;pair&quot;,1,[&quot;pair&quot;,[&quot;pair&quot;,1,0],[&quot;pair&quot;,1,0]]],[&quot;pair&quot;,0,[&quot;pair&quot;,1,0]]],[6,7,8,9,5]],[&quot;wf_law&quot;,[[&quot;pair&quot;,0,[&quot;pair&quot;,1,0]]],[9]],[&quot;acceptClosed&quot;,[[&quot;pair&quot;,0,0],[&quot;pair&quot;,1,[&quot;pair&quot;,[&quot;pair&quot;,1,0],[&quot;pair&quot;,1,0]]],[&quot;pair&quot;,2,[&quot;pair&quot;,0,[&quot;pair&quot;,1,0]]]],[6,8,11,3,4,10]]]]]</pre>
+</div>
+</details>
+<details class="sample" id="example-library">
+  <summary><code>library</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Combine a local lemma with named library results. <a href="https://github.com/levkropp/peanis/blob/main/Examples/library.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,[&quot;*&quot;,1,[&quot;v&quot;,0]],[&quot;*&quot;,[&quot;v&quot;,0],1]],[&quot;+&quot;,[&quot;v&quot;,0],[&quot;v&quot;,0]]]],[&quot;library&quot;,[[&quot;one_sum&quot;,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,[&quot;*&quot;,1,[&quot;v&quot;,0]],[&quot;v&quot;,0]],[&quot;+&quot;,[&quot;v&quot;,0],[&quot;v&quot;,0]]]],[&quot;gen&quot;,[&quot;congr&quot;,[&quot;+&quot;,[&quot;v&quot;,0],[&quot;v&quot;,1]],[&quot;*&quot;,1,[&quot;v&quot;,0]],[&quot;v&quot;,0],[<i>&quot;use&quot;</i>,&quot;one_mul&quot;,[&quot;v&quot;,0]]]]]],[&quot;gen&quot;,[&quot;trans&quot;,[&quot;+&quot;,[&quot;*&quot;,1,[&quot;v&quot;,0]],[&quot;v&quot;,0]],[&quot;congr&quot;,[&quot;+&quot;,[&quot;*&quot;,1,[&quot;v&quot;,1]],[&quot;v&quot;,0]],[&quot;*&quot;,[&quot;v&quot;,0],1],[&quot;v&quot;,0],[<i>&quot;use&quot;</i>,&quot;mul_one&quot;,[&quot;v&quot;,0]]],[<i>&quot;use&quot;</i>,&quot;one_sum&quot;,[&quot;v&quot;,0]]]]]]</pre>
+</div>
+</details>
+<details class="sample" id="example-divides_self">
+  <summary><code>divides_self</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Reuse a subproof to exhibit a divisor. <a href="https://github.com/levkropp/peanis/blob/main/Examples/divides_self.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;ex&quot;,[&quot;=&quot;,[&quot;*&quot;,[&quot;v&quot;,1],[&quot;v&quot;,0]],[&quot;v&quot;,1]]]],[&quot;have&quot;,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;induct&quot;,[&quot;add0&quot;,0],[&quot;trans&quot;,[&quot;s&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]]],[&quot;addS&quot;,0,[&quot;v&quot;,0]],[&quot;congrS&quot;,<i>&quot;hyp&quot;</i>]]],[&quot;gen&quot;,[&quot;witness&quot;,1,[&quot;trans&quot;,[&quot;+&quot;,[&quot;*&quot;,[&quot;v&quot;,0],0],[&quot;v&quot;,0]],[&quot;mulS&quot;,[&quot;v&quot;,0],0],[&quot;trans&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;subst&quot;,[&quot;=&quot;,[&quot;+&quot;,[&quot;*&quot;,[&quot;v&quot;,1],0],[&quot;v&quot;,1]],[&quot;+&quot;,[&quot;v&quot;,0],[&quot;v&quot;,1]]],[&quot;*&quot;,[&quot;v&quot;,0],0],0,[&quot;mul0&quot;,[&quot;v&quot;,0]],<i>&quot;rfl&quot;</i>],[&quot;spec&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]],[&quot;v&quot;,0],<i>&quot;hyp&quot;</i>]]]]]]]</pre>
+</div>
+</details>
+<details class="sample" id="example-multiples">
+  <summary><code>multiples</code><span class="status accepted">aca0 · accepted</span></summary>
+  <p>Form a set of multiples by arithmetic comprehension. <a href="https://github.com/levkropp/peanis/blob/main/Examples/multiples.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;aca0&quot;</i>,[&quot;all&quot;,[&quot;comp&quot;,[&quot;ex&quot;,[&quot;=&quot;,[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]],[&quot;v&quot;,1]]]]],[&quot;gen&quot;,[&quot;comp&quot;,[&quot;ex&quot;,[&quot;=&quot;,[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]],[&quot;v&quot;,1]]]]]]</pre>
+</div>
+</details>
+<details class="sample" id="example-polynomial">
+  <summary><code>polynomial</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Prove a polynomial identity by normalization. <a href="https://github.com/levkropp/peanis/blob/main/Examples/polynomial.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;all&quot;,[&quot;=&quot;,[&quot;*&quot;,[&quot;+&quot;,[&quot;v&quot;,0],[&quot;v&quot;,1]],[&quot;+&quot;,[&quot;v&quot;,0],[&quot;v&quot;,1]]],[&quot;+&quot;,[&quot;+&quot;,[&quot;*&quot;,[&quot;v&quot;,0],[&quot;v&quot;,0]],[&quot;*&quot;,2,[&quot;*&quot;,[&quot;v&quot;,0],[&quot;v&quot;,1]]]],[&quot;*&quot;,[&quot;v&quot;,1],[&quot;v&quot;,1]]]]]],<i>&quot;ring&quot;</i>]</pre>
+</div>
+</details>
+<details class="sample" id="example-induction">
+  <summary><code>induction</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Generate the base case and induction step. <a href="https://github.com/levkropp/peanis/blob/main/Examples/induction.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],<i>&quot;induction&quot;</i>]</pre>
+</div>
+</details>
+<details class="sample" id="example-rewrite">
+  <summary><code>rewrite</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Use an equality in context. <a href="https://github.com/levkropp/peanis/blob/main/Examples/rewrite.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;imp&quot;,[&quot;=&quot;,[&quot;v&quot;,0],1],[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,[&quot;v&quot;,1],[&quot;v&quot;,0]],[&quot;s&quot;,[&quot;v&quot;,0]]]]]],[&quot;gen&quot;,[&quot;intro&quot;,[&quot;rw&quot;,[&quot;v&quot;,0],1,<i>&quot;hyp&quot;</i>,<i>&quot;ring&quot;</i>]]]]</pre>
+</div>
+</details>
+<details class="sample" id="example-conservation">
+  <summary><code>conservation</code><span class="status accepted">aca0 · accepted</span></summary>
+  <p>Prove the zero_add goal via set comprehension and membership induction. <a href="https://github.com/levkropp/peanis/blob/main/Examples/conservation.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;aca0&quot;</i>,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;dne&quot;,[&quot;intro&quot;,[&quot;mp&quot;,[&quot;allS&quot;,[&quot;not&quot;,[&quot;all&quot;,[&quot;iff&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]]]]],[&quot;comp&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;genS&quot;,[&quot;intro&quot;,[&quot;have&quot;,[&quot;all&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0]],[&quot;induct&quot;,[&quot;mp&quot;,[&quot;=&quot;,[&quot;+&quot;,0,0],0],[&quot;dne&quot;,[&quot;intro&quot;,[&quot;mp&quot;,[&quot;imp&quot;,[&quot;imp&quot;,[&quot;in&quot;,0,0],[&quot;=&quot;,[&quot;+&quot;,0,0],0]],[&quot;not&quot;,[&quot;imp&quot;,[&quot;=&quot;,[&quot;+&quot;,0,0],0],[&quot;in&quot;,0,0]]]],[&quot;spec&quot;,[&quot;iff&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],0,<i>&quot;hyp&quot;</i>],[&quot;intro&quot;,[&quot;intro&quot;,[&quot;mp&quot;,[&quot;imp&quot;,[&quot;=&quot;,[&quot;+&quot;,0,0],0],[&quot;in&quot;,0,0]],<i>&quot;hyp&quot;</i>,<i>&quot;hyp&quot;</i>]]]]]],[&quot;add0&quot;,0]],[&quot;mp&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;s&quot;,[&quot;v&quot;,0]]],[&quot;s&quot;,[&quot;v&quot;,0]]],[&quot;dne&quot;,[&quot;intro&quot;,[&quot;mp&quot;,[&quot;imp&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;s&quot;,[&quot;v&quot;,0]],0],[&quot;=&quot;,[&quot;+&quot;,0,[&quot;s&quot;,[&quot;v&quot;,0]]],[&quot;s&quot;,[&quot;v&quot;,0]]]],[&quot;not&quot;,[&quot;imp&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;s&quot;,[&quot;v&quot;,0]]],[&quot;s&quot;,[&quot;v&quot;,0]]],[&quot;in&quot;,[&quot;s&quot;,[&quot;v&quot;,0]],0]]]],[&quot;spec&quot;,[&quot;iff&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;s&quot;,[&quot;v&quot;,0]],<i>&quot;hyp&quot;</i>],[&quot;intro&quot;,[&quot;intro&quot;,[&quot;mp&quot;,[&quot;imp&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;s&quot;,[&quot;v&quot;,0]]],[&quot;s&quot;,[&quot;v&quot;,0]]],[&quot;in&quot;,[&quot;s&quot;,[&quot;v&quot;,0]],0]],<i>&quot;hyp&quot;</i>,<i>&quot;hyp&quot;</i>]]]]]],[&quot;trans&quot;,[&quot;s&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]]],[&quot;addS&quot;,0,[&quot;v&quot;,0]],[&quot;congrS&quot;,[&quot;mp&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;dne&quot;,[&quot;intro&quot;,[&quot;mp&quot;,[&quot;imp&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;not&quot;,[&quot;imp&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]],[&quot;in&quot;,[&quot;v&quot;,0],0]]]],[&quot;spec&quot;,[&quot;iff&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;v&quot;,0],<i>&quot;hyp&quot;</i>],[&quot;intro&quot;,[&quot;intro&quot;,[&quot;mp&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],<i>&quot;hyp&quot;</i>,<i>&quot;hyp&quot;</i>]]]]]],<i>&quot;hyp&quot;</i>]]]]],[&quot;mp&quot;,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],<i>&quot;hyp&quot;</i>,[&quot;gen&quot;,[&quot;mp&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;dne&quot;,[&quot;intro&quot;,[&quot;mp&quot;,[&quot;imp&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;not&quot;,[&quot;imp&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]],[&quot;in&quot;,[&quot;v&quot;,0],0]]]],[&quot;spec&quot;,[&quot;iff&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;v&quot;,0],<i>&quot;hyp&quot;</i>],[&quot;intro&quot;,[&quot;intro&quot;,[&quot;mp&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],<i>&quot;hyp&quot;</i>,<i>&quot;hyp&quot;</i>]]]]]],[&quot;spec&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;v&quot;,0],<i>&quot;hyp&quot;</i>]]]]]]]]]]]</pre>
+</div>
+</details>
+<details class="sample" id="example-rational_sum">
+  <summary><code>rational_sum</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Add one half to negative one third. <a href="https://github.com/levkropp/peanis/blob/main/Examples/rational_sum.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;qeq&quot;,[&quot;q+&quot;,[1,0,1],[0,1,2]],[1,0,5]],<i>&quot;ring&quot;</i>]</pre>
+</div>
+</details>
+<details class="sample" id="example-rational_error">
+  <summary><code>rational_error</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Certify an absolute difference of at most one sixth between one half and one third. <a href="https://github.com/levkropp/peanis/blob/main/Examples/rational_error.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;qnear&quot;,[1,0,1],[1,0,2],1,5],[&quot;both&quot;,[&quot;witness&quot;,0,&quot;simp&quot;],[&quot;witness&quot;,12,&quot;simp&quot;]]]</pre>
+</div>
+</details>
+<details class="sample" id="example-complex_product">
+  <summary><code>complex_product</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Check the square of the imaginary unit. <a href="https://github.com/levkropp/peanis/blob/main/Examples/complex_product.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;ceq&quot;,[&quot;c*&quot;,[0,0,1,0,0],[0,0,1,0,0]],[0,1,0,0,0]],[&quot;both&quot;,<i>&quot;ring&quot;</i>,<i>&quot;ring&quot;</i>]]</pre>
+</div>
+</details>
+<details class="sample" id="example-rational_triangle">
+  <summary><code>rational_triangle</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Combine rational error bounds across different denominators. <a href="https://github.com/levkropp/peanis/blob/main/Examples/rational_triangle.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;imp&quot;,[&quot;qnear&quot;,[[&quot;v&quot;,11],[&quot;v&quot;,10],[&quot;v&quot;,9]],[[&quot;v&quot;,8],[&quot;v&quot;,7],[&quot;v&quot;,6]],[&quot;v&quot;,2],[&quot;v&quot;,0]],[&quot;imp&quot;,[&quot;qnear&quot;,[[&quot;v&quot;,8],[&quot;v&quot;,7],[&quot;v&quot;,6]],[[&quot;v&quot;,5],[&quot;v&quot;,4],[&quot;v&quot;,3]],[&quot;v&quot;,1],[&quot;v&quot;,0]],[&quot;qnear&quot;,[[&quot;v&quot;,11],[&quot;v&quot;,10],[&quot;v&quot;,9]],[[&quot;v&quot;,5],[&quot;v&quot;,4],[&quot;v&quot;,3]],[&quot;+&quot;,[&quot;v&quot;,2],[&quot;v&quot;,1]],[&quot;v&quot;,0]]]]]]]]]]]]]]]],[<i>&quot;use&quot;</i>,&quot;rational_triangle&quot;]]</pre>
+</div>
+</details>
+<details class="sample" id="example-complex_product_enclosure">
+  <summary><code>complex_product_enclosure</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Bound a complex product at a requested precision. <a href="https://github.com/levkropp/peanis/blob/main/Examples/complex_product_enclosure.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;imp&quot;,[&quot;and&quot;,[&quot;within&quot;,[&quot;v&quot;,13],[&quot;v&quot;,12],[&quot;v&quot;,3]],[&quot;within&quot;,[&quot;v&quot;,11],[&quot;v&quot;,10],[&quot;v&quot;,3]]],[&quot;imp&quot;,[&quot;and&quot;,[&quot;within&quot;,[&quot;v&quot;,9],[&quot;v&quot;,8],[&quot;v&quot;,2]],[&quot;within&quot;,[&quot;v&quot;,7],[&quot;v&quot;,6],[&quot;v&quot;,2]]],[&quot;imp&quot;,[&quot;le&quot;,[&quot;*&quot;,[&quot;+&quot;,[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,2]],[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,2]]],[&quot;s&quot;,[&quot;v&quot;,0]]],[&quot;*&quot;,[&quot;*&quot;,[&quot;s&quot;,[&quot;v&quot;,5]],[&quot;s&quot;,[&quot;v&quot;,4]]],[&quot;v&quot;,1]]],[&quot;cnear&quot;,[&quot;c*&quot;,[[&quot;v&quot;,13],[&quot;v&quot;,12],[&quot;v&quot;,11],[&quot;v&quot;,10],[&quot;v&quot;,5]],[[&quot;v&quot;,9],[&quot;v&quot;,8],[&quot;v&quot;,7],[&quot;v&quot;,6],[&quot;v&quot;,4]]],[0,0,0,0,0],[&quot;v&quot;,1],[&quot;v&quot;,0]]]]]]]]]]]]]]]]]]],[<i>&quot;use&quot;</i>,&quot;complex_product_enclosure&quot;]]</pre>
+</div>
+</details>
+<details class="sample" id="example-complex_series_limit">
+  <summary><code>complex_series_limit</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Bound the error for every partial sum after an explicit cutoff. <a href="https://github.com/levkropp/peanis/blob/main/Examples/complex_series_limit.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;imp&quot;,[&quot;le&quot;,[&quot;*&quot;,[&quot;+&quot;,[&quot;+&quot;,[&quot;v&quot;,6],[&quot;v&quot;,5]],[&quot;+&quot;,[&quot;v&quot;,4],[&quot;v&quot;,3]]],[&quot;s&quot;,[&quot;v&quot;,1]]],[&quot;v&quot;,0]],[&quot;cnear&quot;,[[&quot;v&quot;,6],[&quot;v&quot;,5],[&quot;v&quot;,4],[&quot;v&quot;,3],[&quot;v&quot;,2]],[&quot;cscale&quot;,[[&quot;v&quot;,6],[&quot;v&quot;,5],[&quot;v&quot;,4],[&quot;v&quot;,3],[&quot;v&quot;,2]],[&quot;v&quot;,0],[&quot;v&quot;,0]],1,[&quot;v&quot;,1]]]]]]]]]],[<i>&quot;use&quot;</i>,&quot;complex_series_limit&quot;]]</pre>
+</div>
+</details>
+<details class="sample" id="example-complex_series_is_cauchy">
+  <summary><code>complex_series_is_cauchy</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Exhibit the cutoff for the Cauchy property at every precision. <a href="https://github.com/levkropp/peanis/blob/main/Examples/complex_series_is_cauchy.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;ex&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;imp&quot;,[&quot;le&quot;,[&quot;v&quot;,2],[&quot;v&quot;,1]],[&quot;imp&quot;,[&quot;le&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]],[&quot;cnear&quot;,[&quot;cscale&quot;,[[&quot;v&quot;,8],[&quot;v&quot;,7],[&quot;v&quot;,6],[&quot;v&quot;,5],[&quot;v&quot;,4]],[&quot;v&quot;,1],[&quot;v&quot;,1]],[&quot;cscale&quot;,[[&quot;v&quot;,8],[&quot;v&quot;,7],[&quot;v&quot;,6],[&quot;v&quot;,5],[&quot;v&quot;,4]],[&quot;v&quot;,0],[&quot;v&quot;,0]],1,[&quot;v&quot;,3]]]]]]]]]]]]],[<i>&quot;use&quot;</i>,&quot;complex_series_is_cauchy&quot;]]</pre>
+</div>
+</details>
+<details class="sample" id="example-complex_cutoff">
+  <summary><code>complex_cutoff</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Specialize the complex limit bound at index fourteen. <a href="https://github.com/levkropp/peanis/blob/main/Examples/complex_cutoff.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;cnear&quot;,[2,1,1,3,1],[&quot;cscale&quot;,[2,1,1,3,1],[&quot;*&quot;,[&quot;+&quot;,[&quot;+&quot;,2,1],[&quot;+&quot;,1,3]],[&quot;s&quot;,1]],[&quot;*&quot;,[&quot;+&quot;,[&quot;+&quot;,2,1],[&quot;+&quot;,1,3]],[&quot;s&quot;,1]]],1,1],[&quot;mp&quot;,[&quot;le&quot;,[&quot;*&quot;,[&quot;+&quot;,[&quot;+&quot;,2,1],[&quot;+&quot;,1,3]],[&quot;s&quot;,1]],[&quot;*&quot;,[&quot;+&quot;,[&quot;+&quot;,2,1],[&quot;+&quot;,1,3]],[&quot;s&quot;,1]]],[<i>&quot;use&quot;</i>,&quot;complex_series_limit&quot;,2,1,1,3,1,1,[&quot;*&quot;,[&quot;+&quot;,[&quot;+&quot;,2,1],[&quot;+&quot;,1,3]],[&quot;s&quot;,1]]],[<i>&quot;use&quot;</i>,&quot;le_refl&quot;,[&quot;*&quot;,[&quot;+&quot;,[&quot;+&quot;,2,1],[&quot;+&quot;,1,3]],[&quot;s&quot;,1]]]]]</pre>
+</div>
+</details>
+<details class="sample" id="example-complex_square_modulus">
+  <summary><code>complex_square_modulus</code><span class="status accepted">pa · accepted</span></summary>
+  <p>Give a uniform modulus for the linear approximation to complex squaring. <a href="https://github.com/levkropp/peanis/blob/main/Examples/complex_square_modulus.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;ex&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;imp&quot;,[&quot;and&quot;,[&quot;within&quot;,[&quot;v&quot;,5],[&quot;v&quot;,4],[&quot;v&quot;,0]],[&quot;within&quot;,[&quot;v&quot;,3],[&quot;v&quot;,2],[&quot;v&quot;,0]]],[&quot;imp&quot;,[&quot;le&quot;,[&quot;*&quot;,[&quot;v&quot;,0],[&quot;s&quot;,[&quot;v&quot;,11]]],[&quot;s&quot;,[&quot;v&quot;,1]]],[&quot;cnear&quot;,[&quot;c*&quot;,[&quot;c+&quot;,[[&quot;v&quot;,10],[&quot;v&quot;,9],[&quot;v&quot;,8],[&quot;v&quot;,7],[&quot;v&quot;,6]],[[&quot;v&quot;,5],[&quot;v&quot;,4],[&quot;v&quot;,3],[&quot;v&quot;,2],[&quot;v&quot;,1]]],[&quot;c+&quot;,[[&quot;v&quot;,10],[&quot;v&quot;,9],[&quot;v&quot;,8],[&quot;v&quot;,7],[&quot;v&quot;,6]],[[&quot;v&quot;,5],[&quot;v&quot;,4],[&quot;v&quot;,3],[&quot;v&quot;,2],[&quot;v&quot;,1]]]],[&quot;c*&quot;,[[&quot;v&quot;,10],[&quot;v&quot;,9],[&quot;v&quot;,8],[&quot;v&quot;,7],[&quot;v&quot;,6]],[&quot;c+&quot;,[[&quot;v&quot;,10],[&quot;v&quot;,9],[&quot;v&quot;,8],[&quot;v&quot;,7],[&quot;v&quot;,6]],[[&quot;+&quot;,[&quot;v&quot;,5],[&quot;v&quot;,5]],[&quot;+&quot;,[&quot;v&quot;,4],[&quot;v&quot;,4]],[&quot;+&quot;,[&quot;v&quot;,3],[&quot;v&quot;,3]],[&quot;+&quot;,[&quot;v&quot;,2],[&quot;v&quot;,2]],[&quot;v&quot;,1]]]],[&quot;v&quot;,0],[&quot;+&quot;,[&quot;v&quot;,1],[&quot;*&quot;,[&quot;s&quot;,[&quot;v&quot;,1]],[&quot;v&quot;,12]]]]]]]]]]]]]]]]]]],[<i>&quot;use&quot;</i>,&quot;complex_square_modulus&quot;]]</pre>
+</div>
+</details>
+<details class="sample" id="example-series_existence">
+  <summary><code>series_existence</code><span class="status accepted">aca0 · accepted</span></summary>
+  <p>Construct a partial-sum graph with arithmetic comprehension. <a href="https://github.com/levkropp/peanis/blob/main/Examples/series_existence.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;aca0&quot;</i>,[&quot;all&quot;,[&quot;exS&quot;,[&quot;and&quot;,[&quot;all&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;pair&quot;,0,[&quot;v&quot;,0]],0],[&quot;=&quot;,[&quot;v&quot;,0],0]]],[&quot;and&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;s&quot;,[&quot;v&quot;,1]],[&quot;v&quot;,0]],0],[&quot;ex&quot;,[&quot;and&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]],0],[&quot;=&quot;,[&quot;*&quot;,[&quot;v&quot;,1],[&quot;s&quot;,[&quot;v&quot;,2]]],[&quot;+&quot;,[&quot;*&quot;,[&quot;v&quot;,0],[&quot;s&quot;,[&quot;s&quot;,[&quot;v&quot;,2]]]],[&quot;v&quot;,3]]]]]]]],[&quot;all&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,1],[&quot;v&quot;,0]]],0]]]]]],[&quot;gen&quot;,[&quot;obtainS&quot;,[&quot;all&quot;,[&quot;iff&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;ex&quot;,[&quot;=&quot;,[&quot;v&quot;,1],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]]]]]]],[&quot;comp&quot;,[&quot;ex&quot;,[&quot;=&quot;,[&quot;v&quot;,1],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]]]]]],[&quot;witnessS&quot;,0,[&quot;both&quot;,[&quot;gen&quot;,[&quot;intro&quot;,[&quot;trans&quot;,[&quot;*&quot;,[&quot;v&quot;,1],0],[&quot;obtain&quot;,[&quot;=&quot;,[&quot;pair&quot;,0,[&quot;v&quot;,1]],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]]]],[&quot;mp&quot;,[&quot;in&quot;,[&quot;pair&quot;,0,[&quot;v&quot;,0]],0],[&quot;left&quot;,[&quot;imp&quot;,[&quot;ex&quot;,[&quot;=&quot;,[&quot;pair&quot;,0,[&quot;v&quot;,1]],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]]]]],[&quot;in&quot;,[&quot;pair&quot;,0,[&quot;v&quot;,0]],0]],[&quot;spec&quot;,[&quot;iff&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;ex&quot;,[&quot;=&quot;,[&quot;v&quot;,1],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,0]]]]]],[&quot;pair&quot;,0,[&quot;v&quot;,0]],<i>&quot;hyp&quot;</i>]],<i>&quot;hyp&quot;</i>],[&quot;have&quot;,[&quot;and&quot;,[&quot;=&quot;,0,[&quot;v&quot;,0]],[&quot;=&quot;,[&quot;v&quot;,1],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]]]],[&quot;mp&quot;,[&quot;=&quot;,[&quot;pair&quot;,0,[&quot;v&quot;,1]],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]]]],[<i>&quot;use&quot;</i>,&quot;pair_inj&quot;,0,[&quot;v&quot;,1],[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]]],<i>&quot;hyp&quot;</i>],[&quot;trans&quot;,[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]],[&quot;right&quot;,[&quot;=&quot;,0,[&quot;v&quot;,0]],<i>&quot;hyp&quot;</i>],[&quot;rw&quot;,[&quot;v&quot;,0],0,[&quot;symm&quot;,[&quot;left&quot;,[&quot;=&quot;,[&quot;v&quot;,1],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]]],<i>&quot;hyp&quot;</i>]],<i>&quot;rfl&quot;</i>]]]],[&quot;mul0&quot;,[&quot;v&quot;,1]]]]],[&quot;both&quot;,[&quot;gen&quot;,[&quot;gen&quot;,[&quot;intro&quot;,[&quot;witness&quot;,[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,1]],[&quot;both&quot;,[&quot;mp&quot;,[&quot;ex&quot;,[&quot;=&quot;,[&quot;pair&quot;,[&quot;v&quot;,2],[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,2]]],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,0]]]]],[&quot;right&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;v&quot;,1],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,1]]],0],[&quot;ex&quot;,[&quot;=&quot;,[&quot;pair&quot;,[&quot;v&quot;,2],[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,2]]],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,0]]]]]],[&quot;spec&quot;,[&quot;iff&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;ex&quot;,[&quot;=&quot;,[&quot;v&quot;,1],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,4],[&quot;v&quot;,0]]]]]],[&quot;pair&quot;,[&quot;v&quot;,1],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,1]]],<i>&quot;hyp&quot;</i>]],[&quot;witness&quot;,[&quot;v&quot;,1],<i>&quot;rfl&quot;</i>]],[&quot;rw&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;s&quot;,[&quot;v&quot;,1]]],[&quot;obtain&quot;,[&quot;=&quot;,[&quot;pair&quot;,[&quot;s&quot;,[&quot;v&quot;,2]],[&quot;v&quot;,1]],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,0]]]],[&quot;mp&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;s&quot;,[&quot;v&quot;,1]],[&quot;v&quot;,0]],0],[&quot;left&quot;,[&quot;imp&quot;,[&quot;ex&quot;,[&quot;=&quot;,[&quot;pair&quot;,[&quot;s&quot;,[&quot;v&quot;,2]],[&quot;v&quot;,1]],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,0]]]]],[&quot;in&quot;,[&quot;pair&quot;,[&quot;s&quot;,[&quot;v&quot;,1]],[&quot;v&quot;,0]],0]],[&quot;spec&quot;,[&quot;iff&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;ex&quot;,[&quot;=&quot;,[&quot;v&quot;,1],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,4],[&quot;v&quot;,0]]]]]],[&quot;pair&quot;,[&quot;s&quot;,[&quot;v&quot;,1]],[&quot;v&quot;,0]],<i>&quot;hyp&quot;</i>]],<i>&quot;hyp&quot;</i>],[&quot;have&quot;,[&quot;and&quot;,[&quot;=&quot;,[&quot;s&quot;,[&quot;v&quot;,2]],[&quot;v&quot;,0]],[&quot;=&quot;,[&quot;v&quot;,1],[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,0]]]],[&quot;mp&quot;,[&quot;=&quot;,[&quot;pair&quot;,[&quot;s&quot;,[&quot;v&quot;,2]],[&quot;v&quot;,1]],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,0]]]],[<i>&quot;use&quot;</i>,&quot;pair_inj&quot;,[&quot;s&quot;,[&quot;v&quot;,2]],[&quot;v&quot;,1],[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,0]]],<i>&quot;hyp&quot;</i>],[&quot;trans&quot;,[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,0]],[&quot;right&quot;,[&quot;=&quot;,[&quot;s&quot;,[&quot;v&quot;,2]],[&quot;v&quot;,0]],<i>&quot;hyp&quot;</i>],[&quot;rw&quot;,[&quot;v&quot;,0],[&quot;s&quot;,[&quot;v&quot;,2]],[&quot;symm&quot;,[&quot;left&quot;,[&quot;=&quot;,[&quot;v&quot;,1],[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,0]]],<i>&quot;hyp&quot;</i>]],<i>&quot;rfl&quot;</i>]]]],[<i>&quot;use&quot;</i>,&quot;series_step&quot;,[&quot;v&quot;,2],[&quot;v&quot;,1]]]]]]]],[&quot;gen&quot;,[&quot;mp&quot;,[&quot;ex&quot;,[&quot;=&quot;,[&quot;pair&quot;,[&quot;v&quot;,1],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,1]]],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]]]]],[&quot;right&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,1],[&quot;v&quot;,0]]],0],[&quot;ex&quot;,[&quot;=&quot;,[&quot;pair&quot;,[&quot;v&quot;,1],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,1]]],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]]]]]],[&quot;spec&quot;,[&quot;iff&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0],[&quot;ex&quot;,[&quot;=&quot;,[&quot;v&quot;,1],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,0]]]]]],[&quot;pair&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,1],[&quot;v&quot;,0]]],<i>&quot;hyp&quot;</i>]],[&quot;witness&quot;,[&quot;v&quot;,0],<i>&quot;rfl&quot;</i>]]]]]]]]]</pre>
+</div>
+</details>
+<details class="sample" id="example-series_uniqueness">
+  <summary><code>series_uniqueness</code><span class="status accepted">aca0 · accepted</span></summary>
+  <p>Determine the values of any graph satisfying the recurrence. <a href="https://github.com/levkropp/peanis/blob/main/Examples/series_uniqueness.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;aca0&quot;</i>,[&quot;all&quot;,[&quot;allS&quot;,[&quot;imp&quot;,[&quot;all&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;pair&quot;,0,[&quot;v&quot;,0]],0],[&quot;=&quot;,[&quot;v&quot;,0],0]]],[&quot;imp&quot;,[&quot;all&quot;,[&quot;all&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;s&quot;,[&quot;v&quot;,1]],[&quot;v&quot;,0]],0],[&quot;ex&quot;,[&quot;and&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]],0],[&quot;=&quot;,[&quot;*&quot;,[&quot;v&quot;,1],[&quot;s&quot;,[&quot;v&quot;,2]]],[&quot;+&quot;,[&quot;*&quot;,[&quot;v&quot;,0],[&quot;s&quot;,[&quot;s&quot;,[&quot;v&quot;,2]]]],[&quot;v&quot;,3]]]]]]]],[&quot;all&quot;,[&quot;all&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;v&quot;,1],[&quot;v&quot;,0]],0],[&quot;=&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,2],[&quot;v&quot;,1]]]]]]]]]],[&quot;gen&quot;,[&quot;genS&quot;,[&quot;intro&quot;,[&quot;intro&quot;,[&quot;induct&quot;,[&quot;gen&quot;,[&quot;intro&quot;,[&quot;trans&quot;,0,[&quot;mp&quot;,[&quot;in&quot;,[&quot;pair&quot;,0,[&quot;v&quot;,0]],0],[&quot;spec&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;pair&quot;,0,[&quot;v&quot;,0]],0],[&quot;=&quot;,[&quot;v&quot;,0],0]],[&quot;v&quot;,0],<i>&quot;hyp&quot;</i>],<i>&quot;hyp&quot;</i>],[&quot;symm&quot;,[&quot;mul0&quot;,[&quot;v&quot;,1]]]]]],[&quot;gen&quot;,[&quot;intro&quot;,[&quot;obtain&quot;,[&quot;and&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]],0],[&quot;=&quot;,[&quot;*&quot;,[&quot;v&quot;,1],[&quot;s&quot;,[&quot;v&quot;,2]]],[&quot;+&quot;,[&quot;*&quot;,[&quot;v&quot;,0],[&quot;s&quot;,[&quot;s&quot;,[&quot;v&quot;,2]]]],[&quot;v&quot;,3]]]],[&quot;mp&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;s&quot;,[&quot;v&quot;,1]],[&quot;v&quot;,0]],0],[&quot;spec&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;s&quot;,[&quot;v&quot;,2]],[&quot;v&quot;,0]],0],[&quot;ex&quot;,[&quot;and&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;v&quot;,3],[&quot;v&quot;,0]],0],[&quot;=&quot;,[&quot;*&quot;,[&quot;v&quot;,1],[&quot;s&quot;,[&quot;v&quot;,3]]],[&quot;+&quot;,[&quot;*&quot;,[&quot;v&quot;,0],[&quot;s&quot;,[&quot;s&quot;,[&quot;v&quot;,3]]]],[&quot;v&quot;,4]]]]]],[&quot;v&quot;,0],[&quot;spec&quot;,[&quot;all&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;s&quot;,[&quot;v&quot;,1]],[&quot;v&quot;,0]],0],[&quot;ex&quot;,[&quot;and&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]],0],[&quot;=&quot;,[&quot;*&quot;,[&quot;v&quot;,1],[&quot;s&quot;,[&quot;v&quot;,2]]],[&quot;+&quot;,[&quot;*&quot;,[&quot;v&quot;,0],[&quot;s&quot;,[&quot;s&quot;,[&quot;v&quot;,2]]]],[&quot;v&quot;,5]]]]]]],[&quot;v&quot;,1],<i>&quot;hyp&quot;</i>]],<i>&quot;hyp&quot;</i>],[&quot;mp&quot;,[&quot;=&quot;,[&quot;*&quot;,[&quot;v&quot;,1],[&quot;s&quot;,[&quot;v&quot;,2]]],[&quot;+&quot;,[&quot;*&quot;,[&quot;v&quot;,0],[&quot;s&quot;,[&quot;s&quot;,[&quot;v&quot;,2]]]],[&quot;v&quot;,3]]],[&quot;mp&quot;,[&quot;=&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,3],[&quot;v&quot;,2]]],[<i>&quot;use&quot;</i>,&quot;series_step_unique&quot;,[&quot;v&quot;,3],[&quot;v&quot;,2],[&quot;v&quot;,0],[&quot;v&quot;,1]],[&quot;mp&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]],0],[&quot;spec&quot;,[&quot;imp&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;v&quot;,3],[&quot;v&quot;,0]],0],[&quot;=&quot;,[&quot;v&quot;,0],[&quot;*&quot;,[&quot;v&quot;,4],[&quot;v&quot;,3]]]],[&quot;v&quot;,0],<i>&quot;hyp&quot;</i>],[&quot;left&quot;,[&quot;=&quot;,[&quot;*&quot;,[&quot;v&quot;,1],[&quot;s&quot;,[&quot;v&quot;,2]]],[&quot;+&quot;,[&quot;*&quot;,[&quot;v&quot;,0],[&quot;s&quot;,[&quot;s&quot;,[&quot;v&quot;,2]]]],[&quot;v&quot;,3]]],<i>&quot;hyp&quot;</i>]]],[&quot;right&quot;,[&quot;in&quot;,[&quot;pair&quot;,[&quot;v&quot;,2],[&quot;v&quot;,0]],0],<i>&quot;hyp&quot;</i>]]]]]]]]]]]</pre>
+</div>
+</details>
+<details class="sample" id="example-forbidden">
+  <summary><code>forbidden</code><span class="status rejected">aca0 · rejected</span></summary>
+  <p>Reject set quantification in a comprehension predicate. <a href="https://github.com/levkropp/peanis/blob/main/Examples/forbidden.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;aca0&quot;</i>,[&quot;comp&quot;,[&quot;allS&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0]]],[&quot;comp&quot;,[&quot;allS&quot;,[&quot;in&quot;,[&quot;v&quot;,0],0]]]]</pre>
+</div>
+</details>
+<details class="sample" id="example-mertens">
+  <summary><code>mertens</code><span class="status open">pa · open</span></summary>
+  <p>Open PA research task with a proposed integer Mertens bound. <a href="https://github.com/levkropp/peanis/blob/main/Examples/mertens.json">View file ↗</a></p>
+  <div class="panel">
+  <div class="toolbar"><span>Request</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">[<i>&quot;pa&quot;</i>,&quot;mertens&quot;,<i>&quot;?&quot;</i>]</pre>
+</div>
+</details>
+</section>
+  </article>
+</main>
+<footer><div class="wrap">
+  <span>Peanis v0.0.1 &nbsp; / &nbsp; Lean 4.33.1</span>
+  <div class="links"><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
+</div></footer>
+</body>
+</html>

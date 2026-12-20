@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MCP reference · Peanis</title>
+  <meta name="description" content="Connect a proof agent to the local checker. Send JSON over stdio, repair proof trees and replay the result against an immutable task.">
+  <link rel="icon" type="image/svg+xml" href="peanis.svg">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="ui.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="peanis.svg" alt="">Peanis</a>
+  <nav aria-label="Documentation">
+      <a href="index.html">Overview</a>
+      <a href="language.html">Language</a>
+      <a href="library.html">Library</a>
+      <a href="analysis.html">Analysis</a>
+      <a href="verification.html">Verification</a>
+      <a href="mcp.html" aria-current="page">MCP</a>
+  </nav>
+  <a class="repo" href="https://github.com/levkropp/peanis"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.3-1.4-1.7-1.4-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.5 1 .1-.7.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6.1 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.2.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub ↗</a>
+</div></header>
+<main id="content" class="wrap layout">
+  <aside class="side" aria-label="On this page"><strong>On this page</strong>
+    <a href="#setup">Setup</a>
+    <a href="#workflow">Agent loop</a>
+    <a href="#tools">Tools</a>
+    <a href="#resources">Resources</a>
+    <a href="#protocol">Transport</a>
+    <a href="#errors">Results & errors</a>
+  </aside>
+  <article>
+    <p class="kicker">Peanis / v0.0.1</p>
+    <h1>MCP reference</h1>
+    <p class="lead">Connect a proof agent to the local checker. Send JSON over stdio, repair proof trees and replay the result against an immutable task.</p>
+    <section id="setup"><h2>Setup</h2>
+<p>Install the pinned Lean 4.33.1 and Node.js 22 or newer. Build the checkout once. Keep Lake and Lean on the client process’s PATH. There are no npm packages to install.</p>
+<div class="panel">
+  <div class="toolbar"><span>Terminal</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0"><span>$ </span>lake build
+<span>$ </span>node mcp/server.mjs</pre>
+</div>
+<p>Point your client to the absolute path of the server script. In JSON use forward slashes for Windows paths or escape each backslash. The client starts the process and owns its standard streams.</p>
+<div class="panel">
+  <div class="toolbar"><div class="tabs"><button type="button" data-tab aria-pressed="true" class="active">JSON</button><button type="button" data-tab aria-pressed="false" class="">TOML</button></div><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">{
+  &quot;mcpServers&quot;: {
+    &quot;peanis&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [
+        &quot;/absolute/path/to/peanis/mcp/server.mjs&quot;
+      ]
+    }
+  }
+}</pre>
+<pre tabindex="0" hidden>[mcp_servers.peanis]
+command = &quot;node&quot;
+args = [&quot;/absolute/path/to/peanis/mcp/server.mjs&quot;]</pre>
+</div>
+<p>The server works relative to its own checkout. It creates temporary files under <code>.lake</code> and invokes the local CLI. Tool arguments contain Peanis data. They cannot select shell commands or file paths. Use a trusted checkout and a client with appropriate limits.</p>
+</section>
+<section id="workflow"><h2>Agent loop</h2>
+<ol>
+<li>Read <code>peanis://guide</code> and <code>peanis://reference</code>. Save the full input as <code>task</code>. Keep its theory and goal fixed.</li>
+<li>Use <code>peanis_check</code> with a question mark at a proof subtree. Each issue’s path is relative to the entire request. The context lists newest hypotheses first.</li>
+<li>Call <code>peanis_trials</code> with up to 64 proof fields. For a promising lemma use <code>peanis_specialize</code> to inspect the exact goal. Insert only its returned proof field.</li>
+<li>Call <code>peanis_verify</code> with the original task and a complete submission. Require <code>ok:true</code> and <code>kernel:true</code>. Use <code>peanis_self_verify</code> for the PeanisPeanis computation too.</li></ol>
+<div class="panel">
+  <div class="toolbar"><div class="tabs"><button type="button" data-tab aria-pressed="true" class="active">Trials</button><button type="button" data-tab aria-pressed="false" class="">Verify</button></div><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">{&quot;task&quot;:[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;induct&quot;,<i>&quot;?&quot;</i>,<i>&quot;?&quot;</i>]],&quot;proofs&quot;:[<i>&quot;hyp&quot;</i>,<i>&quot;induction&quot;</i>]}</pre>
+<pre tabindex="0" hidden>{&quot;task&quot;:[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;induct&quot;,<i>&quot;?&quot;</i>,<i>&quot;?&quot;</i>]],&quot;submission&quot;:[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],<i>&quot;induction&quot;</i>]}</pre>
+</div>
+<p><code>peanis_conserve</code> takes an ACA₀ source and a PA output task. Independently verify the returned PA request against that same output task. <code>peanis_reflect</code> creates a separate ACA₀ statement about its input. See the <a href="verification.html">theorem scopes</a>.</p>
+</section>
+<section id="tools"><h2>Tools</h2>
+<p>16 tools are available through <code>tools/list</code>. The arguments below are fields of the <code>arguments</code> object. A trailing ? marks an optional field. A request, task or submission is a three-item Peanis array. Never serialize one of those fields as a string for a tool call.</p>
+<div class="finder"><input id="filter" type="search" aria-label="Find a tool, argument or action" placeholder="Find a tool, argument or action" data-find="tools" autocomplete="off"><span id="hits" role="status"></span></div>
+<table class="tools"><thead><tr><th scope="col">Tool</th><th scope="col">Arguments</th><th scope="col">Result</th></tr></thead>
+  <tbody><tr><td><code>peanis_reference</code></td><td>—</td><td>Read the proof grammar, repair workflow and verification boundaries.</td></tr>
+  <tr><td><code>peanis_example</code></td><td><code>name</code> <small>string</small></td><td>Read a bundled request. holes and mertens are open. forbidden is an intentional rejection.</td></tr>
+  <tr><td><code>peanis_index</code></td><td>—</td><td>List verified PA lemma names with the number of leading number binders.</td></tr>
+  <tr><td><code>peanis_library</code></td><td><code>query</code> <small>string</small></td><td>Discover checked PA lemmas with their formulas, notation and dependencies. Filter by a substring or pass the empty string.</td></tr>
+  <tr><td><code>peanis_specialize</code></td><td><code>name</code> <small>string</small><br><code>terms</code> <small>array</small></td><td>Instantiate leading number binders of a PA lemma. Returns the expanded goal, proof, imports and closed flag.</td></tr>
+  <tr><td><code>peanis_check</code></td><td><code>request</code> <small>array</small><br><code>task?</code> <small>array</small></td><td>Check a proof or return holes, local goals and hypotheses. An optional task pins the goal.</td></tr>
+  <tr><td><code>peanis_trials</code></td><td><code>task</code> <small>array</small><br><code>proofs</code> <small>array</small></td><td>Try multiple proof trees against one immutable task. Each result has its own ok and issues.</td></tr>
+  <tr><td><code>peanis_expand</code></td><td><code>request</code> <small>array</small><br><code>task?</code> <small>array</small></td><td>Expand all named dependencies and tactics into checked primitive JSON.</td></tr>
+  <tr><td><code>peanis_conserve</code></td><td><code>task</code> <small>array</small><br><code>submission</code> <small>array</small></td><td>Eliminate set reasoning from an accepted ACA₀ proof. Returns the PA certificate for the same formula.</td></tr>
+  <tr><td><code>peanis_verify</code></td><td><code>task</code> <small>array</small><br><code>submission</code> <small>array</small></td><td>Check a pinned submission and replay its independent export in Lean. Require ok and kernel.</td></tr>
+  <tr><td><code>peanis_emit</code></td><td><code>request</code> <small>array</small><br><code>task?</code> <small>array</small></td><td>Emit standalone Lean source for a checked submission. Supply task to pin it.</td></tr>
+  <tr><td><code>peanis_checker</code></td><td>—</td><td>Read the PeanisPeanis rules and input slot order. For the raw predicate read peanis://checker/form.</td></tr>
+  <tr><td><code>peanis_self</code></td><td><code>task</code> <small>array</small><br><code>submission</code> <small>array</small></td><td>Execute the PeanisPeanis rules, check the pin and compare with the reference checker.</td></tr>
+  <tr><td><code>peanis_self_verify</code></td><td><code>task</code> <small>array</small><br><code>submission</code> <small>array</small></td><td>Replay the certificate and a PeanisPeanis computation in Lean against the task. Require ok and kernel.</td></tr>
+  <tr><td><code>peanis_self_emit</code></td><td><code>task</code> <small>array</small><br><code>submission</code> <small>array</small></td><td>Emit standalone Lean source including the checker program, agreement theorems and a computation receipt.</td></tr>
+  <tr><td><code>peanis_reflect</code></td><td><code>task</code> <small>array</small><br><code>submission</code> <small>array</small></td><td>Make a separate ACA₀ submission proving a small pinned input passes the checker. For larger inputs use peanis_self_verify.</td></tr></tbody></table>
+<p id="empty" hidden>No matches. Try a shorter term.</p>
+</section>
+<section id="resources"><h2>Resources</h2>
+<p>Use <code>resources/list</code> to enumerate all 30 URIs. Fetch a single item with <code>resources/read</code> and a string <code>uri</code>.</p>
+<table class=""><thead><tr><th scope="col">Resource</th><th scope="col">Contents</th></tr></thead>
+  <tbody><tr><td><code>peanis://guide</code></td><td>Agent guide</td></tr>
+  <tr><td><code>peanis://reference</code></td><td>Grammar and CLI contract</td></tr>
+  <tr><td><code>peanis://schema</code></td><td>Request JSON Schema</td></tr>
+  <tr><td><code>peanis://library</code></td><td>Checked lemma index</td></tr>
+  <tr><td><code>peanis://checker</code></td><td>PeanisPeanis program</td></tr>
+  <tr><td><code>peanis://checker/form</code></td><td>Open ACA₀ checker formula</td></tr>
+  <tr><td><code>peanis://examples/NAME</code></td><td><a href="language.html#examples">One of 24 example requests</a></td></tr></tbody></table>
+<h3>Prompts</h3>
+<p>Use <code>prompts/list</code> and <code>prompts/get</code>. Each named argument here is JSON <b>text</b>, including the outer quotes and brackets as appropriate for the enclosing request.</p>
+<table class=""><thead><tr><th scope="col">Prompt</th><th scope="col">Arguments</th><th scope="col">Purpose</th></tr></thead>
+  <tbody><tr><td><code>repair_proof</code></td><td><code>task</code></td><td>Repair a proof with a fixed goal and theory.</td></tr>
+  <tr><td><code>conserve_proof</code></td><td><code>submission</code></td><td>Convert an ACA₀ certificate to PA and verify the pinned output.</td></tr>
+  <tr><td><code>audit_proof</code></td><td><code>task</code>, <code>submission</code></td><td>Verify both the ordinary proof and its PeanisPeanis execution against the task.</td></tr></tbody></table>
+</section>
+<section id="protocol"><h2>Transport</h2>
+<p>Each line is one UTF-8 JSON-RPC 2.0 message. Use a distinct request ID. For MCP 2026-07-28 include client capabilities and the protocol version in <code>params._meta</code> on each request. Use <code>server/discover</code> for discovery.</p>
+<div class="panel">
+  <div class="toolbar"><div class="tabs"><button type="button" data-tab aria-pressed="true" class="active">Discover</button><button type="button" data-tab aria-pressed="false" class="">Try</button><button type="button" data-tab aria-pressed="false" class="">Verify</button></div><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;server/discover&quot;,&quot;params&quot;:{&quot;_meta&quot;:{&quot;io.modelcontextprotocol/protocolVersion&quot;:&quot;2026-07-28&quot;,&quot;io.modelcontextprotocol/clientCapabilities&quot;:{},&quot;io.modelcontextprotocol/clientInfo&quot;:{&quot;name&quot;:&quot;local-agent&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}}</pre>
+<pre tabindex="0" hidden>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;_meta&quot;:{&quot;io.modelcontextprotocol/protocolVersion&quot;:&quot;2026-07-28&quot;,&quot;io.modelcontextprotocol/clientCapabilities&quot;:{},&quot;io.modelcontextprotocol/clientInfo&quot;:{&quot;name&quot;:&quot;local-agent&quot;,&quot;version&quot;:&quot;1.0.0&quot;}},&quot;name&quot;:&quot;peanis_trials&quot;,&quot;arguments&quot;:{&quot;task&quot;:[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;induct&quot;,<i>&quot;?&quot;</i>,<i>&quot;?&quot;</i>]],&quot;proofs&quot;:[<i>&quot;hyp&quot;</i>,<i>&quot;induction&quot;</i>]}}}</pre>
+<pre tabindex="0" hidden>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;_meta&quot;:{&quot;io.modelcontextprotocol/protocolVersion&quot;:&quot;2026-07-28&quot;,&quot;io.modelcontextprotocol/clientCapabilities&quot;:{},&quot;io.modelcontextprotocol/clientInfo&quot;:{&quot;name&quot;:&quot;local-agent&quot;,&quot;version&quot;:&quot;1.0.0&quot;}},&quot;name&quot;:&quot;peanis_verify&quot;,&quot;arguments&quot;:{&quot;task&quot;:[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;induct&quot;,<i>&quot;?&quot;</i>,<i>&quot;?&quot;</i>]],&quot;submission&quot;:[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],<i>&quot;induction&quot;</i>]}}}</pre>
+</div>
+<p>See the MCP specifications for <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning">versioning</a>, <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/discover">discovery</a> and <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">tools</a>. The result carries <code>resultType:&quot;complete&quot;</code> and server information.</p>
+<h3>Earlier clients</h3>
+<p>The server also accepts 2025-11-25, 2025-06-18, 2025-03-26. Initialize once, wait for the negotiated version and then send <code>notifications/initialized</code>. That notification has no reply.</p>
+<div class="panel">
+  <div class="toolbar"><span>Legacy session</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0">{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;local-agent&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;tools/list&quot;,&quot;params&quot;:{}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;peanis_check&quot;,&quot;arguments&quot;:{&quot;request&quot;:[<i>&quot;pa&quot;</i>,[&quot;all&quot;,[&quot;=&quot;,[&quot;+&quot;,0,[&quot;v&quot;,0]],[&quot;v&quot;,0]]],[&quot;induct&quot;,<i>&quot;?&quot;</i>,<i>&quot;?&quot;</i>]]}}}</pre>
+</div>
+</section>
+<section id="errors"><h2>Results & errors</h2>
+<p>Look first for a JSON-RPC error. A tool execution problem sets <code>result.isError</code>. A rejected mathematical proof is a normal result with <code>ok:false</code>. Read <code>structuredContent</code> or the text in <code>content[0]</code> for earlier clients. Trial results are under <code>trials</code>, generated requests under <code>request</code> and standalone source under <code>source</code>.</p>
+<table class=""><thead><tr><th scope="col">Signal</th><th scope="col">Response</th></tr></thead>
+  <tbody><tr><td><code>issues</code></td><td>Repair each path using its goal and context. Keep the original task.</td></tr>
+  <tr><td><code>task_mismatch</code></td><td>Check theory and expanded goal. Restore the pinned task.</td></tr>
+  <tr><td><code>-32602</code></td><td>Check the method, argument names, array shapes and version metadata.</td></tr>
+  <tr><td><code>-32002</code></td><td>Use an exact resource URI from resources/list.</td></tr>
+  <tr><td><code>-32022</code></td><td>Select a supported protocol version.</td></tr>
+  <tr><td><code>isError:true</code></td><td>Read the text diagnostic. Check the build, input types and available resources.</td></tr></tbody></table>
+<p>The adapter expects nonnegative safe integers written as decimal digits, a maximum of 128 MiB per checker output stream and a five-minute checker process timeout. A timeout gives no conclusion about the formula. For large proofs use the <a href="language.html#cli">CLI</a> directly.</p>
+<div class="panel">
+  <div class="toolbar"><span>Terminal</span><button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button></div>
+  <pre tabindex="0"><span>$ </span>node mcp/test.mjs</pre>
+</div>
+</section>
+  </article>
+</main>
+<footer><div class="wrap">
+  <span>Peanis v0.0.1 &nbsp; / &nbsp; Lean 4.33.1</span>
+  <div class="links"><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
+</div></footer>
+</body>
+</html>

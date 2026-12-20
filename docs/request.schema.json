@@ -1,0 +1,1313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Peanis 0.0.1 request",
+  "description": "Syntactic shapes only. Scope, theory, dependencies, task pinning and acceptance require Peanis.",
+  "type": "array",
+  "prefixItems": [
+    {
+      "enum": [
+        "pa",
+        "aca0"
+      ]
+    },
+    {
+      "$ref": "#/$defs/formula"
+    },
+    {
+      "$ref": "#/$defs/submission"
+    }
+  ],
+  "minItems": 3,
+  "maxItems": 3,
+  "$defs": {
+    "index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "term": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "Unary natural literal."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "v"
+            },
+            {
+              "$ref": "#/$defs/index"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Number variable at de Bruijn index i."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "s"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Successor."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "+"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Addition."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "*"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Multiplication."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "pair"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "(a+b)²+a, an injective code for pairs."
+        }
+      ]
+    },
+    "rational": {
+      "anyOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "(a−b)/(d+1)."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "qneg"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Negation."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "q+"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Rational sum."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "q*"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Rational product."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "qscale"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Multiply U by n/(d+1)."
+        }
+      ]
+    },
+    "complex": {
+      "anyOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 5,
+          "maxItems": 5,
+          "description": "((a−b)+i(c−e))/(d+1)."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "c+"
+            },
+            {
+              "$ref": "#/$defs/complex"
+            },
+            {
+              "$ref": "#/$defs/complex"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Complex sum."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "c*"
+            },
+            {
+              "$ref": "#/$defs/complex"
+            },
+            {
+              "$ref": "#/$defs/complex"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Complex product."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "cscale"
+            },
+            {
+              "$ref": "#/$defs/complex"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Multiply X by n/(d+1)."
+        }
+      ]
+    },
+    "formula": {
+      "anyOf": [
+        {
+          "const": "bot",
+          "description": "Falsity."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "="
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Equality of number terms."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "in"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/index"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Membership in set variable i."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "imp"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Implication."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "all"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Universal number binder."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "allS"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Universal set binder."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "not"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "A → ⊥."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "and"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "¬(A → ¬B)."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "iff"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Conjunction of the two implications."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "ex"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Existential number binder, encoded by ¬∀¬."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "exS"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Existential set binder, encoded by ¬∀¬."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "ind"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Induction schema with number slot 0 for the motive."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "comp"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Arithmetic comprehension schema with number slot 0 for the predicate."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "le"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "There exists a natural gap w with a+w=b."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "lt"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "S(a) ≤ b."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "within"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "|a−b| ≤ r."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "qeq"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Rational equality by cross multiplication."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "qle"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Rational order by cross multiplication."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "qnear"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 5,
+          "maxItems": 5,
+          "description": "Absolute error at most r/(k+1)."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "ceq"
+            },
+            {
+              "$ref": "#/$defs/complex"
+            },
+            {
+              "$ref": "#/$defs/complex"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Equality of both complex coordinates."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "cnear"
+            },
+            {
+              "$ref": "#/$defs/complex"
+            },
+            {
+              "$ref": "#/$defs/complex"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 5,
+          "maxItems": 5,
+          "description": "Each coordinate has absolute error at most r/(k+1)."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "peanispeanis"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "ACA₀ checker predicate on theory, formula and proof codes."
+        },
+        {
+          "const": "mertens",
+          "description": "Proposed closed PA research formula. Its proof is open."
+        }
+      ]
+    },
+    "proof": {
+      "anyOf": [
+        {
+          "const": "?",
+          "description": "Report the goal and context. Always rejected."
+        },
+        {
+          "const": "hyp",
+          "description": "Match an assumption by syntactic equality."
+        },
+        {
+          "const": "rfl",
+          "description": "Prove a=a."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "intro"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "For A → B, prove B with A added."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "gen"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Introduce a fresh number. Shift number indices in the context."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "genS"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Introduce a fresh set. Shift set indices in the context."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "mp"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "For B, prove A → B and A."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "have"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Prove A once, then prove the goal with A added."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "dne"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Prove the double negation of the goal."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "absurd"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Prove falsity."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "both"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Prove both sides of a conjunction."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "left"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "For A, prove A ∧ B."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "right"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "For B, prove A ∧ B."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "spec"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "For P[a], prove ∀n P."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "specS"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "$ref": "#/$defs/index"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "For P at set index i, prove ∀X P."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "witness"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "For ∃n P, prove P[a] with ∀n ¬P added by the encoding."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "witnessS"
+            },
+            {
+              "$ref": "#/$defs/index"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Use set variable i as an existential witness."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "obtain"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Prove ∃n P, then the shifted goal under a fresh n and P."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "obtainS"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Prove ∃X P, then the shifted goal under a fresh X and P."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "subst"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 6,
+          "maxItems": 6,
+          "description": "For P[b], prove a=b and P[a]."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "trans"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "For b=c, prove b=a and a=c."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "congrS"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "For S(a)=S(b), prove a=b."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "congr"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 5,
+          "maxItems": 5,
+          "description": "Prove t[a]=t[b] from a=b. The template t binds number slot 0."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "symm"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Prove the reversed equality."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "rw"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 5,
+          "maxItems": 5,
+          "description": "Prove a=b, then the goal after capture-avoiding replacement of every a by b."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "induct"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Prove the base and the successor step under the induction hypothesis."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "ind"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Exact induction axiom for arithmetical P."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "comp"
+            },
+            {
+              "$ref": "#/$defs/formula"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Exact comprehension axiom for arithmetical P, in ACA₀."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "inj"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "S(a)=S(b) → a=b."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "nz"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "S(a)≠0."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "add0"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "a+0=a."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "addS"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "a+S(b)=S(a+b)."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "mul0"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "a·0=0."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "mulS"
+            },
+            {
+              "$ref": "#/$defs/term"
+            },
+            {
+              "$ref": "#/$defs/term"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "a·S(b)=a·b+a."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "use"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ],
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/term"
+          },
+          "description": "Use a prior PA lemma. Instantiate any prefix of its outer number binders."
+        },
+        {
+          "const": "simp",
+          "description": "Use hypotheses, arithmetic reductions and local rewrites."
+        },
+        {
+          "const": "ring",
+          "description": "Prove equality by commutative semiring normalization."
+        },
+        {
+          "const": "induction",
+          "description": "Try one arithmetic induction with automatic base and step."
+        },
+        {
+          "const": "auto",
+          "description": "Try simplification, one induction and polynomial normalization in order."
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "receipt"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/term"
+                    }
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/index"
+                    }
+                  }
+                ],
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Expand PeanisPeanis receipt rows from reflect into ordinary ACA₀ proof steps."
+        }
+      ]
+    },
+    "submission": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/proof"
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "library"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "$ref": "#/$defs/formula"
+                  },
+                  {
+                    "$ref": "#/$defs/proof"
+                  }
+                ],
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            {
+              "$ref": "#/$defs/proof"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Outer proof only. Check all [name,formula,proof] rows in order, then prove the goal."
+        }
+      ]
+    }
+  }
+}

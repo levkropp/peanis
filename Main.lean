@@ -1,0 +1,125 @@
+import Peanis.Protocol
+import Peanis.Interface
+import Peanis.Self.Export
+
+open Lean Peanis.Protocol
+
+def replay (src : String) (r : Request) (self : Option Json := none) : IO Bool := do
+  let result ← IO.Process.output { cmd := "lake", args := #["env", "lean", "--stdin"] } src
+  let ok := Peanis.Interface.replayPassed result.exitCode result.stdout r.estimate.isSome self.isSome
+  let extra := self.toList.map (fun info => ("self",info))
+  IO.println (Json.mkObj (([("ok", ok), ("kernel", ok), ("checked", r.report),
+    ("stdout", result.stdout), ("stderr", result.stderr)] : List (String × Json)) ++ extra)).compress
+  return ok
+
+def runSelf (cmd : String) (r : Request) : IO Bool := do
+  let run ← IO.ofExcept (Peanis.Self.Execute.execute r.mode r.goal r.cert)
+  let agrees := r.ok == run.accepted
+  let info := Json.mkObj [("agreement",agrees),("accepted",run.accepted),
+    ("objectTheory","aca0"),("steps",run.run.entries.size),("cacheHits",run.run.hits)]
+  unless agrees do
+    IO.println (Json.mkObj [("ok",false),("error","self_disagreement"),
+      ("checked",r.report),("self",info)]).compress
+    return false
+  if cmd == "self" || !r.ok then
+    IO.println (Json.mkObj [("ok",r.ok),("checked",r.report),("self",info)]).compress
+    return r.ok
+  if cmd == "reflect" then
+    let request ← IO.ofExcept (reflectRequest r.mode r.goal r.cert run)
+    let reflected ← IO.ofExcept (parse request.compress)
+    unless reflected.mode == Peanis.Theory.aca0 && reflected.ok &&
+        decide (reflected.goal = Peanis.Self.sentence r.mode r.goal r.cert) do
+      throw (IO.userError "object replay failed to match its input")
+    IO.println request.compress
+    return true
+  let src ← IO.ofExcept (Peanis.Self.Export.source r.mode r.goal r.cert run r.estimate)
+  if cmd == "self-emit" then
+    IO.print src
+    return true
+  replay src r (some info)
+
+def showChecker (full : Bool) : IO UInt32 := do
+  if full then
+    IO.println (formJson Peanis.Self.checker).compress
+  else
+    let clauses ← IO.ofExcept (Json.parse checkerJson)
+    IO.println (Json.mkObj [("ok",true),("theory","aca0"),
+      ("numberSlots",arr ["proof","formula","theory"]),("setSlots",0),
+      ("rules",clauses),("predicates",toJson Peanis.Self.Symbolic.predicates),
+      ("totalClauses",Peanis.Self.Symbolic.names.length)]).compress
+  return 0
+
+def respond (s : String) (cmd : String) (task : Option String := none) : IO Bool := do
+  match parse s with
+  | .error msg =>
+    IO.println (Json.mkObj [("ok", false), ("error", msg)]).compress
+    return false
+  | .ok r =>
+    if let some path := task then
+      match parse (← IO.FS.readFile path) with
+      | .error e => throw (IO.userError s!"invalid task file: {e}")
+      | .ok pinned =>
+        let targetMode := if cmd == "conserve" then Peanis.Theory.pa else r.mode
+        if targetMode ≠ pinned.mode || r.goal ≠ pinned.goal then
+          IO.println (Json.mkObj [("ok", false), ("error", "task_mismatch")]).compress
+          return false
+    if ["self","self-emit","self-verify","reflect"].contains cmd then return ← runSelf cmd r
+    if cmd == "conserve" then
+      match r.conserve with
+      | .ok pa =>
+        IO.println pa.expanded.compress
+        return true
+      | .error msg =>
+        IO.println (Json.mkObj [("ok", false), ("error", msg), ("source", r.report)]).compress
+        return false
+    if cmd == "expand" && r.ok then IO.println r.expanded.compress
+    else if cmd == "emit" && r.ok then IO.print r.source
+    else if cmd == "verify" && r.ok then return ← replay r.source r
+    else IO.println r.report.compress
+    return r.ok
+
+def fileRequest (cmd path : String) (task : Option String := none) : IO UInt32 := do
+  try
+    return if ← respond (← IO.FS.readFile path) cmd task then 0 else 1
+  catch e =>
+    IO.println (Json.mkObj [("ok", false), ("error", toString e)]).compress
+    return 2
+
+def showResult (value : Except String Json) : IO UInt32 := do
+  match value with
+  | .ok info =>
+    IO.println info.compress
+    return 0
+  | .error e =>
+    IO.println (Json.mkObj [("ok", false), ("error", e)]).compress
+    return 1
+
+def main (args : List String) : IO UInt32 := do
+  match args with
+  | ["checker"] => showChecker false
+  | ["checker","form"] => showChecker true
+  | ["version"] | ["--version"] => IO.println Peanis.Interface.metadata.compress; return 0
+  | ["help"] | ["--help"] | ["-h"] => Peanis.Interface.help; return 0
+  | ["schema"] => IO.print Peanis.Interface.schema; return 0
+  | ["reference"] => IO.print Peanis.Interface.reference; return 0
+  | ["library"] => showResult (catalog "")
+  | ["library-index"] => showResult (catalog "" true)
+  | ["library", query] => showResult (catalog query)
+  | ["specialize", name, raw] => showResult (describeInstance name raw)
+  | [] | ["serve"] =>
+    let input ← IO.getStdin
+    repeat
+      let line ← input.getLine
+      if line.isEmpty then break
+      discard <| respond line "check"
+      (← IO.getStdout).flush
+    return 0
+  | [cmd, path, _] | [cmd, path] =>
+    if ["self","self-verify","self-emit","reflect","verify","conserve","check","expand","emit"].contains cmd then
+      fileRequest cmd path args[2]?
+    else
+      IO.eprintln "unknown command"
+      return 2
+  | _ =>
+    IO.eprintln "Run peanis help for usage."
+    return 2
