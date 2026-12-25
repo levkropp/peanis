@@ -1,6 +1,6 @@
 {
   "name": "peanis",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "lean": "4.33.1",
   "request": [
     "theory",

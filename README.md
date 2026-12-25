@@ -1,6 +1,6 @@
 <img src="docs/peanis.svg" alt="Peanis" width="78">
 
-# Peanis v0.0.1
+# Peanis v0.0.2
 
 Peanis is a proof language for agents working in **first-order Peano arithmetic (PA)** and **two-sorted arithmetic with arithmetical comprehension (ACA₀)**. Give it a fixed task and a JSON proof tree. It returns local diagnostics or a finite certificate you can replay in stock Lean.
 
@@ -28,13 +28,18 @@ A complete Peanis submission for the same task fits on one line.
 
 Run the built executable directly for machine output. It lives at `.lake/build/bin/peanis` or `.lake\build\bin\peanis.exe` on Windows. `peanis help` lists commands, `peanis reference` describes the syntax and `peanis schema` prints [JSON Schema](docs/request.schema.json). The `serve` command accepts one request per line. Node 22 or newer is only needed for MCP, regeneration, and integration tests.
 
-## Experimental direct PA replay (unreleased candidate)
+## Fast stock PA verification (opt-in)
 
-The optional `verify-direct FILE TASK` and `emit-direct FILE TASK` commands
-use a shared direct PA derivation checked by official stock Lean; legacy
-`verify` and `emit` remain unchanged. The direct receipt schema is explicitly
-different and must not be substituted into a legacy Peanlib receipt. See
-[the direct PA prototype and trust boundary](docs/direct-pa.md).
+Use `verify-fast FILE TASK` for the hybrid official-stock checker. Larger
+primitive PA certificates use a certificate-specific proof of the exact
+original acceptance theorem, checked by stock Lean with all six original
+receipt theorem types. Small or unsupported inputs use the legacy verifier.
+Use the response’s `emitCommand` for the matching standalone source and
+independently replay it in stock Lean. The new explicit receipt schema is
+not a legacy receipt. Normal `verify` and `emit` retain their historical
+behavior. `verify-checked` forces the exact certificate-specific path on
+supported PA inputs. The older direct-derivation-only option remains an
+experimental separate schema. See [the trust boundary](docs/direct-pa.md).
 ## What you can prove and export
 
 | Capability | Try it | Guarantee |
@@ -116,7 +121,7 @@ Run `node scripts/test.mjs` from a fresh checkout for the build, generation chec
 
 ## RH research boundary
 
-Peanis v0.0.1 includes **no PA proof of RH and no port of GRH**. The [shorter Lean development](https://github.com/lsernau/grh-lean) covers RH and GRH for Dirichlet L-functions. [MIT’s verification record](https://math.mit.edu/~drew/shortgrh/) identifies the checked statements and their dependencies, including `Classical.choice`. Peanis imports none of those results. [Anthropic’s Rattle](https://github.com/anthropics/rattle) is a potential implementation target. Its AnTT translation and its compiler’s MIR-level guarantees leave the object-theory strength to be checked separately. This release uses Lean directly.
+Peanis includes **no PA proof of RH and no port of GRH**. The [shorter Lean development](https://github.com/lsernau/grh-lean) covers RH and GRH for Dirichlet L-functions. [MIT’s verification record](https://math.mit.edu/~drew/shortgrh/) identifies the checked statements and their dependencies, including `Classical.choice`. Peanis imports none of those results. [Anthropic’s Rattle](https://github.com/anthropics/rattle) is a potential implementation target. Its AnTT translation and its compiler’s MIR-level guarantees leave the object-theory strength to be checked separately. This release uses Lean directly.
 
 The proposed [PA task](Examples/mertens.json) is motivated by the [Mertens criterion](https://arxiv.org/pdf/1804.08826#page=4). It asks whether for every k ≥ 1 there is a constant C such that, for every n ≥ 1,
 

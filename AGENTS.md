@@ -1,4 +1,4 @@
-# Peanis v0.0.1 proof agent
+# Peanis v0.0.2 proof agent
 
 Work from the checkout root. Build with `lake build` and the pinned Lean 4.33.1. No external Lean packages are required. If Elan in Windows PowerShell cannot find its home, set it for this session.
 
@@ -13,7 +13,7 @@ Below, `peanis` means `.lake/build/bin/peanis` or `.\.lake\build\bin\peanis.exe`
 1. Preserve the original JSON task `[theory,goal,proof]`. Copy it, then edit **only index 2**. Never solve a task by changing the checker, the requested theory, the goal or the audit.
 2. Start `peanis serve` once. Send one compact JSON line per candidate. Flush and read one response line. Trials share no hypotheses. Use `peanis check FILE TASK` to check the pin during search.
 3. On `ok:false`, repair `issues[*].path` from the request root. The arrays use zero-based indices. Each issue gives `reason`, normalized `goal`, newest-first `context` and an optional actual `claim`. Malformed syntax can return `error` instead. Put `"?"` at a subtree to reveal its obligations. Multiple sibling issues can be repaired in one pass.
-4. On `ok:true`, run `peanis verify FILE TASK`. Require exit 0, `ok:true`, `kernel:true` and zero axioms for both exported declarations. This pins the expanded formula and the theory. Preserve the task, submission and output. To save standalone Lean use `peanis emit FILE TASK` and run `lean Replay.lean` on the UTF-8 source.
+4. On `ok:true`, run `peanis verify FILE TASK`. Require exit 0, `ok:true`, `kernel:true` and zero axioms for both exported declarations. This pins the expanded formula and the theory. Preserve the task, submission and output. To save standalone Lean use `peanis emit FILE TASK` and run `lean Replay.lean` on the UTF-8 source. The opt-in `verify-fast FILE TASK` uses the stock-only hybrid checker; require the returned actual receipt schema and `emitCommand`, then independently replay its matching source. The new certificate-specific schema requires six zero-axiom audit lines and exact certificate acceptance. Do not relabel it as a legacy receipt.
 5. Report the input theory and the verified output theory. An ACA₀ certificate stays an ACA₀ result until you obtain and verify a PA certificate. There is no implicit mode switch.
 
 CLI exits are 0 for success, 1 for rejection and 2 for usage or I/O errors. A `serve` process exits 0 on EOF even if some trials failed. A timeout or search failure says nothing about provability. Use Node for deeply nested JSON and UTF-8 without BOM for files. See [PowerShell output](README.md#get-a-pa-certificate-from-an-aca₀-proof).

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Peanis 0.0.1 request",
+  "title": "Peanis 0.0.2 request",
   "description": "Syntactic shapes only. Scope, theory, dependencies, task pinning and acceptance require Peanis.",
   "type": "array",
   "prefixItems": [
