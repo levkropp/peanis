@@ -6,6 +6,8 @@ Peanis is a proof language for agents working in **first-order Peano arithmetic 
 
 [Agent guide](AGENTS.md) · [Language and CLI](https://levkropp.github.io/peanis/language.html) · [Lemma catalog](https://levkropp.github.io/peanis/library.html) · [MCP](https://levkropp.github.io/peanis/mcp.html) · [Local docs](docs/index.html)
 
+For reusable PA lemmas and an evidence-aware Mathlib-to-PA port, see the companion [Peanlib](https://github.com/levkropp/peanlib) repository. Its checked certificates replay independently in stock Lean.
+
 ## First replay
 
 Install the toolchain in [lean-toolchain](lean-toolchain), Lean 4.33.1 with Lake. There are no Mathlib or other package dependencies. From the checkout root run
