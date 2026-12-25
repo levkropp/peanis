@@ -12,6 +12,54 @@ def replay (src : String) (r : Request) (self : Option Json := none) : IO Bool :
     ("stdout", result.stdout), ("stderr", result.stderr)] : List (String × Json)) ++ extra)).compress
   return ok
 
+def directSupported (r : Request) : Bool :=
+  r.mode == Peanis.Theory.pa && r.estimate.isNone
+
+/-- Experimental optional mode, still official stock Lean. If direct source
+is unsupported or fails any stock theorem/audit, the old stock replay is
+attempted before success is reported. Exactly one JSON response. -/
+def replayDirect (r : Request) : IO Bool := do
+  let mut directFailure : Option Json := none
+  if directSupported r then
+    let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]}
+      (Peanis.Export.sourceDirect r.goal r.cert)
+    let ok := Peanis.Interface.directReplayPassed result.exitCode result.stdout
+    if ok then
+      IO.println (Json.mkObj [("ok",true),("kernel",true),("engine","direct-stock"),("receiptSchema","peanis/direct-pa/v1"),("verifiedBool",false),
+        ("taskPinned",true),("normalizedGoal",formJson r.goal),("checked",r.report),("stdout",result.stdout),("stderr",result.stderr)]).compress
+      return true
+    directFailure := some (Json.mkObj [("stdout",result.stdout),("stderr",result.stderr),("exit",toJson result.exitCode.toNat)])
+  let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]} r.source
+  let ok := Peanis.Interface.replayPassed result.exitCode result.stdout r.estimate.isSome false
+  let extra := directFailure.toList.map fun failure => ("directFailure",failure)
+  IO.println (Json.mkObj (([("ok",ok),("kernel",ok),("engine","legacy-stock-fallback"),("receiptSchema","peanis/legacy/v0"),("verifiedBool",ok),
+    ("taskPinned",true),("normalizedGoal",formJson r.goal),("checked",r.report),("stdout",result.stdout),("stderr",result.stderr)] : List (String × Json)) ++ extra)).compress
+  return ok
+
+/-- Explicit hybrid receipt path: small proofs and unsupported modes keep
+the legacy exporter; larger PA proofs use the exact certificate proof.
+A failed fast attempt falls back to an independently checked legacy
+receipt, with the correct emit command recorded for its actual schema. -/
+def replayChecked (r : Request) (force : Bool) : IO Bool := do
+  let useChecked := directSupported r && (force || Peanis.Export.preferChecked r.cert)
+  let mut checkedFailure : Option Json := none
+  if useChecked then
+    let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]}
+      (Peanis.Export.sourceChecked r.goal r.cert)
+    let ok := Peanis.Interface.checkedReplayPassed result.exitCode result.stdout && result.stderr.isEmpty
+    if ok then
+      IO.println (Json.mkObj [("ok",true),("kernel",true),("engine","certificate-stock"),("receiptSchema","peanis/checked-pa/v1"),("verifiedBool",true),
+        ("emitCommand","emit-checked"),("taskPinned",true),("normalizedGoal",formJson r.goal),("checked",r.report),("stdout",result.stdout),("stderr",result.stderr)]).compress
+      return true
+    checkedFailure := some (Json.mkObj [("stdout",result.stdout),("stderr",result.stderr),("exit",toJson result.exitCode.toNat)])
+  let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]} r.source
+  let ok := Peanis.Interface.replayPassed result.exitCode result.stdout r.estimate.isSome false
+  let engine := if directSupported r && !useChecked then "legacy-stock-small" else "legacy-stock-fallback"
+  let extra := checkedFailure.toList.map fun failure => ("checkedFailure",failure)
+  IO.println (Json.mkObj (([("ok",ok),("kernel",ok),("engine",engine),("receiptSchema","peanis/legacy/v0"),("verifiedBool",ok),
+    ("emitCommand","emit"),("taskPinned",true),("normalizedGoal",formJson r.goal),("checked",r.report),("stdout",result.stdout),("stderr",result.stderr)] : List (String × Json)) ++ extra)).compress
+  return ok
+
 def runSelf (cmd : String) (r : Request) : IO Bool := do
   let run ← IO.ofExcept (Peanis.Self.Execute.execute r.mode r.goal r.cert)
   let agrees := r.ok == run.accepted
@@ -50,6 +98,9 @@ def showChecker (full : Bool) : IO UInt32 := do
   return 0
 
 def respond (s : String) (cmd : String) (task : Option String := none) : IO Bool := do
+  if ["verify-direct","emit-direct","verify-fast","emit-fast","verify-checked","emit-checked"].contains cmd && task.isNone then
+    IO.println (Json.mkObj [("ok",false),("error","task_required")]).compress
+    return false
   match parse s with
   | .error msg =>
     IO.println (Json.mkObj [("ok", false), ("error", msg)]).compress
@@ -75,6 +126,14 @@ def respond (s : String) (cmd : String) (task : Option String := none) : IO Bool
     if cmd == "expand" && r.ok then IO.println r.expanded.compress
     else if cmd == "emit" && r.ok then IO.print r.source
     else if cmd == "verify" && r.ok then return ← replay r.source r
+    else if cmd == "emit-direct" && r.ok then
+      IO.print (if directSupported r then Peanis.Export.sourceDirect r.goal r.cert
+        else "-- Direct stock mode unsupported; legacy fallback.\n" ++ r.source)
+    else if cmd == "verify-direct" && r.ok then return ← replayDirect r
+    else if ["verify-fast","verify-checked"].contains cmd && r.ok then return ← replayChecked r (cmd == "verify-checked")
+    else if ["emit-fast","emit-checked"].contains cmd && r.ok then
+      IO.print (if directSupported r && (cmd == "emit-checked" || Peanis.Export.preferChecked r.cert) then
+        Peanis.Export.sourceChecked r.goal r.cert else r.source)
     else IO.println r.report.compress
     return r.ok
 
@@ -115,7 +174,7 @@ def main (args : List String) : IO UInt32 := do
       (← IO.getStdout).flush
     return 0
   | [cmd, path, _] | [cmd, path] =>
-    if ["self","self-verify","self-emit","reflect","verify","conserve","check","expand","emit"].contains cmd then
+    if ["self","self-verify","self-emit","reflect","verify","conserve","check","expand","emit","verify-direct","emit-direct","verify-fast","emit-fast","verify-checked","emit-checked"].contains cmd then
       fileRequest cmd path args[2]?
     else
       IO.eprintln "unknown command"

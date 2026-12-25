@@ -16,6 +16,20 @@ def replayPassed (exitCode : UInt32) (stdout : String) (estimate self : Bool) : 
   exitCode == 0 && names.all fun n =>
     lines.contains ("'Replay." ++ n ++ "' does not depend on any axioms")
 
+def directReplayPassed (exitCode : UInt32) (stdout : String) : Bool :=
+  replayPassed exitCode stdout false false &&
+  ["directProof","paProof","paSound","paConsistent"].all fun n =>
+    ((stdout.replace "\r\n" "\n").splitOn "\n").contains
+      ("'Replay." ++ n ++ "' does not depend on any axioms")
+
+
+/-- Exact six audited results are required. No incidental success line
+or a direct-derivation-only receipt is accepted. -/
+def checkedReplayPassed (exitCode : UInt32) (stdout : String) : Bool :=
+  let names := ["verified","paProof","paSound","paConsistent","exportedNegative","exported"]
+  let lines := ((stdout.replace "\r\n" "\n").splitOn "\n").filter fun l => !l.isEmpty
+  exitCode == 0 && lines == names.map (fun n => "'Replay." ++ n ++ "' does not depend on any axioms")
+
 def metadata : Json :=
   let j := (Json.parse reference).toOption.getD Json.null
   Json.mkObj [("name",j.getObjValD "name"),("version",j.getObjValD "version"),

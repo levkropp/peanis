@@ -1,6 +1,9 @@
 import Peanis.Protocol
 import Peanis.Interface
 import Tests.Self
+import Tests.Direct
+import Tests.DirectData
+import Tests.Checked
 
 open Peanis Peanis.Protocol Lean
 

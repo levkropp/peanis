@@ -28,6 +28,13 @@ A complete Peanis submission for the same task fits on one line.
 
 Run the built executable directly for machine output. It lives at `.lake/build/bin/peanis` or `.lake\build\bin\peanis.exe` on Windows. `peanis help` lists commands, `peanis reference` describes the syntax and `peanis schema` prints [JSON Schema](docs/request.schema.json). The `serve` command accepts one request per line. Node 22 or newer is only needed for MCP, regeneration, and integration tests.
 
+## Experimental direct PA replay (unreleased candidate)
+
+The optional `verify-direct FILE TASK` and `emit-direct FILE TASK` commands
+use a shared direct PA derivation checked by official stock Lean; legacy
+`verify` and `emit` remain unchanged. The direct receipt schema is explicitly
+different and must not be substituted into a legacy Peanlib receipt. See
+[the direct PA prototype and trust boundary](docs/direct-pa.md).
 ## What you can prove and export
 
 | Capability | Try it | Guarantee |

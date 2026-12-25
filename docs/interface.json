@@ -36,6 +36,14 @@
       "Write a self-contained Lean file to stdout."
     ],
     [
+      "verify-direct FILE TASK",
+      "UNRELEASED option: official-stock direct PA derivation, task pin required. New receipt schema; unsupported or failed direct replay uses labelled legacy stock fallback."
+    ],
+    [
+      "emit-direct FILE TASK",
+      "UNRELEASED option: standalone direct stock PA source with explicit direct receipt schema, or labelled legacy source for unsupported modes."
+    ],
+    [
       "expand FILE [TASK]",
       "Return the checked primitive JSON proof with every dependency included."
     ],
@@ -86,6 +94,22 @@
     [
       "version",
       "Print release and Lean versions as JSON."
+    ],
+    [
+      "verify-fast FILE TASK",
+      "Experimental hybrid stock-only proof receipt, exact certificate checked for large PA proofs; small or unsupported proofs use labelled legacy stock. Retain the actual emitCommand named in the result."
+    ],
+    [
+      "emit-fast FILE TASK",
+      "Emit the deterministic hybrid route; if verify-fast falls back, use the response's emitCommand instead."
+    ],
+    [
+      "verify-checked FILE TASK",
+      "Force experimental exact certificate-specific stock receipt for supported PA proofs, with labelled legacy fallback."
+    ],
+    [
+      "emit-checked FILE TASK",
+      "Emit standalone certificate-specific exact proof when supported; otherwise unchanged legacy source."
     ]
   ],
   "notation": {

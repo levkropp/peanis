@@ -2,6 +2,7 @@ import Peanis.Translation
 import Peanis.Sharing
 import Peanis.Analysis.Semantics
 import Peanis.Replay
+import Peanis.Direct
 
 namespace Peanis.Export
 set_option genInjectivity false
@@ -248,5 +249,78 @@ def sourceWith (m : Theory) (p : Form) (d : Proof) (support evidence : String)
 
 def source (m : Theory) (p : Form) (d : Proof) (estimate : Option Analysis.Estimate := none) : String :=
   sourceWith m p d "" "" estimate
+
+
+/-- Optional direct stock PA replay prototype. The target and certificate
+are the same generated constructor tables; a direct Derives witness is
+emitted by untrusted meta code and checked as a closed official-kernel
+declaration. There is no reliance on a compiled Boolean proof. Legacy
+source remains unchanged for non-PA or estimate obligations. -/
+def sourceDirect (p : Form) (d : Proof) : String :=
+  let direct := statement 0 0 (translate p)
+  let neg := statement 0 0 (negative p)
+  let compact := neg.utf8ByteSize > 65536 || direct.utf8ByteSize > 65536
+  let unchanged := direct == neg
+  let neg := if compact then "(Peanis.negative target).denote Peanis.emptyEnv" else neg
+  let direct := if compact then
+      if unchanged then neg else "(Peanis.translate target).denote Peanis.emptyEnv"
+    else direct
+  let exportDecl := if unchanged then
+      "theorem exported :\n    " ++ direct ++ " :=\n  exportedNegative\n"
+    else
+      "theorem exported (em : ∀ P : Prop, P ∨ ¬P) :\n    " ++ direct ++
+      " :=\n  (Peanis.translation_iff em target Peanis.emptyEnv).mp (paSound Peanis.emptyEnv)\n"
+  "-- Self-contained direct stock PA certificate (experimental). Use Lean 4.33.1.\n-- Receipt schema peanis/direct-pa/v1: direct Derives proof, no Replay.verified Bool theorem.\n" ++
+  "import Lean.Elab.Command\nimport Lean.Util.CollectAxioms\nimport Std.Data.HashMap\n\n" ++
+  library ++ "\n\n" ++ inlineModule (include_str "Direct.lean") ++
+  "\n\nnamespace Replay\nset_option Elab.async false\nset_option maxRecDepth 16384\nset_option maxHeartbeats 32000000\n" ++
+  s!"def target : Peanis.Form :=\n  {shared (fm p)}\nnoncomputable def certificate : Peanis.Proof :=\n  {shared (pf d)}\n" ++
+  "run_cmd PeanisMeta.Direct.install ``target ``certificate `Replay.directProof\n" ++
+  "theorem paProof : target.scoped 0 0 ∧ target.firstOrder ∧ Peanis.Derives .pa [] target :=\n  ⟨rfl,rfl,directProof⟩\n" ++
+  "theorem paSound (ρ : Peanis.Env) : Peanis.Holds ρ target :=\n  Peanis.sound directProof ρ (fun _ mem => nomatch mem)\n" ++
+  "theorem paConsistent : ¬ Peanis.Derives .pa [] .bot := Peanis.consistent .pa\n" ++
+  "theorem exportedNegative :\n    " ++ neg ++ " :=\n  (Peanis.negative_iff target Peanis.emptyEnv).mp (paSound Peanis.emptyEnv)\n" ++
+  exportDecl ++ "\n#print axioms directProof\n#print axioms paProof\n#print axioms paSound\n#print axioms paConsistent\n#print axioms exportedNegative\n#print axioms exported\n" ++
+  "open Lean in\nrun_cmd do\n  for n in [``directProof, ``paProof, ``paSound, ``paConsistent, ``exportedNegative, ``exported] do\n" ++
+  "    let deps ← collectAxioms n\n    unless deps.isEmpty do throwError \"unexpected axioms {deps}\"\n" ++
+  "end Replay\n"
+
+/-- Conservative hybrid policy, using only the primitive certificate tree
+size. The result chooses a proof producer, never a logical theory. -/
+def preferChecked (d : Proof) : Bool := cost d >= 256
+
+/-- Stock-only certificate-specific receipt, preserving the exact Peanis
+accept theorem and all five remaining audited legacy semantic statements.
+The producer is untrusted; the exact raw target/certificate and theorem
+proof value are checked by official stock Lean. -/
+def sourceChecked (p : Form) (d : Proof) : String :=
+  let direct := statement 0 0 (translate p)
+  let neg := statement 0 0 (negative p)
+  let compact := neg.utf8ByteSize > 65536 || direct.utf8ByteSize > 65536
+  let unchanged := direct == neg
+  let neg := if compact then "(Peanis.negative target).denote Peanis.emptyEnv" else neg
+  let direct := if compact then
+      if unchanged then neg else "(Peanis.translate target).denote Peanis.emptyEnv"
+    else direct
+  let exportDecl := if unchanged then
+      "theorem exported :\n    " ++ direct ++ " :=\n  exportedNegative\n"
+    else
+      "theorem exported (em : ∀ P : Prop, P ∨ ¬P) :\n    " ++ direct ++
+      " :=\n  Peanis.export_correct verified Peanis.emptyEnv em\n"
+  "-- Self-contained certificate-specific stock PA proof. Use Lean 4.33.1.\n-- Receipt schema peanis/checked-pa/v1: exact Replay.verified and all legacy semantic outputs.\n" ++
+  "import Lean.Elab.Command\nimport Lean.Util.CollectAxioms\nimport Std.Data.HashMap\n\n" ++
+  library ++ "\n\n" ++ inlineModule (include_str "Direct.lean") ++
+  "\n\n" ++ inlineModule (include_str "Checked.lean") ++
+  "\n\nnamespace Replay\nset_option Elab.async false\nset_option maxRecDepth 16384\nset_option maxHeartbeats 32000000\n" ++
+  s!"def target : Peanis.Form :=\n  {shared (fm p)}\nnoncomputable def certificate : Peanis.Proof :=\n  {shared (pf d)}\n" ++
+  "run_cmd PeanisMeta.Checked.install ``target ``certificate `Replay.verified\n" ++
+  "theorem paProof : target.scoped 0 0 ∧ target.firstOrder ∧ Peanis.Derives .pa [] target :=\n  (Peanis.accept_iff (m := .pa) (p := target)).mp ⟨certificate,verified⟩\n" ++
+  "theorem paSound (ρ : Peanis.Env) : Peanis.Holds ρ target :=\n  Peanis.accept_sound verified ρ\n" ++
+  "theorem paConsistent : ¬ Peanis.Derives .pa [] .bot := Peanis.consistent .pa\n" ++
+  "theorem exportedNegative :\n    " ++ neg ++ " :=\n  Peanis.export_negative verified Peanis.emptyEnv\n" ++
+  exportDecl ++ "\n#print axioms verified\n#print axioms paProof\n#print axioms paSound\n#print axioms paConsistent\n#print axioms exportedNegative\n#print axioms exported\n" ++
+  "open Lean in\nrun_cmd do\n  for n in [ ``verified, ``paProof, ``paSound, ``paConsistent, ``exportedNegative, ``exported] do\n" ++
+  "    let deps ← collectAxioms n\n    unless deps.isEmpty do throwError \"unexpected axioms {deps}\"\n" ++
+  "end Replay\n"
 
 end Peanis.Export
