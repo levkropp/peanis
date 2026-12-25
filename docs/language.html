@@ -34,7 +34,7 @@
     <a href="#examples">Examples</a>
   </aside>
   <article>
-    <p class="kicker">Peanis / v0.0.2</p>
+    <p class="kicker">Peanis / v0.0.3</p>
     <h1>Language &amp; CLI</h1>
     <p class="lead">Keep a fixed theorem in one file. Submit a JSON proof tree in another. Each hole returns a goal, a context and the path to replace.</p>
     <section id="request"><h2>Request</h2>
@@ -195,9 +195,8 @@ Prove  0 + S(n) = S(n)</pre>
   <tr><td><code>check FILE [TASK]</code></td><td>Check the submission and report every reachable diagnostic.</td></tr>
   <tr><td><code>verify FILE [TASK]</code></td><td>Check and replay the ordinary Lean export. Require both ok and kernel.</td></tr>
   <tr><td><code>emit FILE [TASK]</code></td><td>Write a self-contained Lean file to stdout.</td></tr>
-  <tr><td><code>verify-fast FILE TASK</code></td><td>Stock-only hybrid exact certificate verification, immutable task required. Use the returned receipt schema and emitCommand.</td></tr>
-  <tr><td><code>verify-checked FILE TASK</code></td><td>Force the certificate-specific stock path for supported PA proofs, with labelled legacy fallback.</td></tr>
-  <tr><td><code>emit-fast / emit-checked FILE TASK</code></td><td>Emit the matching standalone proof. Independently replay in stock Lean; use the actual emitCommand in a fallback result.</td></tr>
+  <tr><td><code>verify-direct FILE TASK</code></td><td>UNRELEASED option: official-stock direct PA derivation, task pin required. New receipt schema; unsupported or failed direct replay uses labelled legacy stock fallback.</td></tr>
+  <tr><td><code>emit-direct FILE TASK</code></td><td>UNRELEASED option: standalone direct stock PA source with explicit direct receipt schema, or labelled legacy source for unsupported modes.</td></tr>
   <tr><td><code>expand FILE [TASK]</code></td><td>Return the checked primitive JSON proof with every dependency included.</td></tr>
   <tr><td><code>library [QUERY]</code></td><td>Verify the library and list lemmas matching a case-sensitive substring.</td></tr>
   <tr><td><code>library-index</code></td><td>Verify the library and return names and arities.</td></tr>
@@ -210,7 +209,12 @@ Prove  0 + S(n) = S(n)</pre>
   <tr><td><code>checker [form]</code></td><td>Return the checker program metadata, or the raw formula with three number slots.</td></tr>
   <tr><td><code>reference</code></td><td>Print the machine-readable language and CLI reference.</td></tr>
   <tr><td><code>schema</code></td><td>Print JSON Schema for requests, including incomplete proofs.</td></tr>
-  <tr><td><code>version</code></td><td>Print release and Lean versions as JSON.</td></tr></tbody></table>
+  <tr><td><code>version</code></td><td>Print release and Lean versions as JSON.</td></tr>
+  <tr><td><code>verify-fast FILE TASK</code></td><td>Experimental hybrid stock-only proof receipt, exact certificate checked for large PA proofs; small or unsupported proofs use labelled legacy stock. Retain the actual emitCommand named in the result.</td></tr>
+  <tr><td><code>emit-fast FILE TASK</code></td><td>Emit the deterministic hybrid route; if verify-fast falls back, use the response's emitCommand instead.</td></tr>
+  <tr><td><code>verify-checked FILE TASK</code></td><td>Force experimental exact certificate-specific stock receipt for supported PA proofs, with labelled legacy fallback.</td></tr>
+  <tr><td><code>emit-checked FILE TASK</code></td><td>Emit standalone certificate-specific exact proof when supported; otherwise unchanged legacy source.</td></tr>
+  <tr><td><code>verify-emit-checked FILE TASK</code></td><td>Verify the task-pinned exact checked proof and return its matching standalone source in emittedSource on success. Retain its actual schema/emitCommand and independently replay the source in stock Lean.</td></tr></tbody></table>
 <p>In file commands TASK pins the expanded formula and theory. For <code>conserve</code> use a PA task for the output. For <code>reflect</code> pin the original input. The returned statement is a new ACA₀ task. See <a href="verification.html">verification</a>.</p>
 <p>Exit 0 indicates success, 1 a rejection, and 2 usage or I/O trouble. <code>serve</code> reads and writes one JSON value per line and exits 0 on EOF. Inspect each reply separately. For <code>verify</code> and <code>self-verify</code>, require both <code>ok:true</code> and <code>kernel:true</code>.</p>
 </section>
@@ -411,7 +415,7 @@ Prove  0 + S(n) = S(n)</pre>
   </article>
 </main>
 <footer><div class="wrap">
-  <span>Peanis v0.0.2 &nbsp; / &nbsp; Lean 4.33.1</span>
+  <span>Peanis v0.0.3 &nbsp; / &nbsp; Lean 4.33.1</span>
   <div class="links"><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
 </div></footer>
 </body>

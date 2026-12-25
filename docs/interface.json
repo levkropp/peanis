@@ -1,6 +1,6 @@
 {
   "name": "peanis",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "lean": "4.33.1",
   "request": [
     "theory",
@@ -110,6 +110,10 @@
     [
       "emit-checked FILE TASK",
       "Emit standalone certificate-specific exact proof when supported; otherwise unchanged legacy source."
+    ],
+    [
+      "verify-emit-checked FILE TASK",
+      "Verify the task-pinned exact checked proof and return its matching standalone source in emittedSource on success. Retain its actual schema/emitCommand and independently replay the source in stock Lean."
     ]
   ],
   "notation": {

@@ -323,17 +323,29 @@ private def checkedBody (p : Form) (d : Proof) : String :=
 
 /-- The generated standalone source independently embeds all support.
 Both receipt forms use literally the same checked proof body. -/
-def sourceChecked (p : Form) (d : Proof) : String :=
+private def checkedStandalone (body : String) : String :=
   "-- Self-contained certificate-specific stock PA proof. Use Lean 4.33.1.\n-- Receipt schema peanis/checked-pa/v1: exact Replay.verified and all legacy semantic outputs.\n" ++
   "import Lean.Elab.Command\nimport Lean.Util.CollectAxioms\nimport Std.Data.HashMap\n\n" ++
   library ++ "\n\n" ++ inlineModule (include_str "Direct.lean") ++
   "\n\n" ++ inlineModule (include_str "Checked.lean") ++
-  "\n" ++ checkedBody p d
+  "\n" ++ body
+
+def sourceChecked (p : Form) (d : Proof) : String :=
+  checkedStandalone (checkedBody p d)
 
 /-- The first official-stock verification may reuse the already-built
 exact checker support. Independent standalone replay still uses the
 self-contained artifact above. No generated target/proof body changes. -/
+private def checkedLinked (body : String) : String :=
+  "import Peanis.Export\nimport Peanis.Checked\n" ++ body
+
 def sourceCheckedLinked (p : Form) (d : Proof) : String :=
-  "import Peanis.Export\nimport Peanis.Checked\n" ++ checkedBody p d
+  checkedLinked (checkedBody p d)
+
+/-- Both exact source forms share one serialization of the certificate-specific
+body. Standalone still embeds all support and requires independent stock replay. -/
+def sourceCheckedPair (p : Form) (d : Proof) : String × String :=
+  let body := checkedBody p d
+  (checkedLinked body, checkedStandalone body)
 
 end Peanis.Export

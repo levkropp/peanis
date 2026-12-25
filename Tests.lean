@@ -4,6 +4,7 @@ import Tests.Self
 import Tests.Direct
 import Tests.DirectData
 import Tests.Checked
+import Tests.Combined
 
 open Peanis Peanis.Protocol Lean
 

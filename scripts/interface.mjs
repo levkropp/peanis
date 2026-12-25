@@ -12,6 +12,8 @@ const commands = [
   ['check FILE [TASK]','Check the submission and report every reachable diagnostic.'],
   ['verify FILE [TASK]','Check and replay the ordinary Lean export. Require both ok and kernel.'],
   ['emit FILE [TASK]','Write a self-contained Lean file to stdout.'],
+  ["verify-direct FILE TASK","UNRELEASED option: official-stock direct PA derivation, task pin required. New receipt schema; unsupported or failed direct replay uses labelled legacy stock fallback."],
+  ["emit-direct FILE TASK","UNRELEASED option: standalone direct stock PA source with explicit direct receipt schema, or labelled legacy source for unsupported modes."],
   ['expand FILE [TASK]','Return the checked primitive JSON proof with every dependency included.'],
   ['library [QUERY]','Verify the library and list lemmas matching a case-sensitive substring.'],
   ['library-index','Verify the library and return names and arities.'],
@@ -24,7 +26,12 @@ const commands = [
   ['checker [form]','Return the checker program metadata, or the raw formula with three number slots.'],
   ['reference','Print the machine-readable language and CLI reference.'],
   ['schema','Print JSON Schema for requests, including incomplete proofs.'],
-  ['version','Print release and Lean versions as JSON.']
+  ['version','Print release and Lean versions as JSON.'],
+  ["verify-fast FILE TASK","Experimental hybrid stock-only proof receipt, exact certificate checked for large PA proofs; small or unsupported proofs use labelled legacy stock. Retain the actual emitCommand named in the result."],
+  ["emit-fast FILE TASK","Emit the deterministic hybrid route; if verify-fast falls back, use the response's emitCommand instead."],
+  ["verify-checked FILE TASK","Force experimental exact certificate-specific stock receipt for supported PA proofs, with labelled legacy fallback."],
+  ["emit-checked FILE TASK","Emit standalone certificate-specific exact proof when supported; otherwise unchanged legacy source."],
+  ["verify-emit-checked FILE TASK","Verify the task-pinned exact checked proof and return its matching standalone source in emittedSource on success. Retain its actual schema/emitCommand and independently replay the source in stock Lean."]
 ]
 const examples = {
   holes:'Resolve two induction holes for zero plus n.',

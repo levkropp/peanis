@@ -1,4 +1,4 @@
-# Peanis v0.0.2 proof agent
+# Peanis v0.0.3 candidate proof agent
 
 Work from the checkout root. Build with `lake build` and the pinned Lean 4.33.1. No external Lean packages are required. If Elan in Windows PowerShell cannot find its home, set it for this session.
 

@@ -1,6 +1,6 @@
 <img src="docs/peanis.svg" alt="Peanis" width="78">
 
-# Peanis v0.0.2
+# Peanis v0.0.3 candidate
 
 Peanis is a proof language for agents working in **first-order Peano arithmetic (PA)** and **two-sorted arithmetic with arithmetical comprehension (ACA₀)**. Give it a fixed task and a JSON proof tree. It returns local diagnostics or a finite certificate you can replay in stock Lean.
 
@@ -40,6 +40,7 @@ not a legacy receipt. Normal `verify` and `emit` retain their historical
 behavior. `verify-checked` forces the exact certificate-specific path on
 supported PA inputs. The older direct-derivation-only option remains an
 experimental separate schema. See [the trust boundary](docs/direct-pa.md).
+Candidate v0.0.3 adds optional [combined task-pinned verification and emission](docs/combined-cli.md). It preserves independent stock standalone replay.
 ## What you can prove and export
 
 | Capability | Try it | Guarantee |
