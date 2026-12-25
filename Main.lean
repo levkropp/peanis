@@ -45,11 +45,11 @@ def replayChecked (r : Request) (force : Bool) : IO Bool := do
   let mut checkedFailure : Option Json := none
   if useChecked then
     let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]}
-      (Peanis.Export.sourceChecked r.goal r.cert)
+      (Peanis.Export.sourceCheckedLinked r.goal r.cert)
     let ok := Peanis.Interface.checkedReplayPassed result.exitCode result.stdout && result.stderr.isEmpty
     if ok then
       IO.println (Json.mkObj [("ok",true),("kernel",true),("engine","certificate-stock"),("receiptSchema","peanis/checked-pa/v1"),("verifiedBool",true),
-        ("emitCommand","emit-checked"),("taskPinned",true),("normalizedGoal",formJson r.goal),("checked",r.report),("stdout",result.stdout),("stderr",result.stderr)]).compress
+        ("emitCommand","emit-checked"),("verificationSource","linked-stock-v1"),("taskPinned",true),("normalizedGoal",formJson r.goal),("checked",r.report),("stdout",result.stdout),("stderr",result.stderr)]).compress
       return true
     checkedFailure := some (Json.mkObj [("stdout",result.stdout),("stderr",result.stderr),("exit",toJson result.exitCode.toNat)])
   let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]} r.source

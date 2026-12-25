@@ -29,5 +29,10 @@ run_cmd do
       !Peanis.Interface.checkedReplayPassed 0 (lines.replace "'Replay.verified' does not depend on any axioms\n" "") &&
       !Peanis.Export.preferChecked certificate do
     throw (IO.userError "incorrect exact fast receipt policy")
+  let selfParts := (Peanis.Export.sourceChecked target certificate).splitOn "\n\nnamespace Replay\n"
+  let linkedParts := (Peanis.Export.sourceCheckedLinked target certificate).splitOn "\n\nnamespace Replay\n"
+  unless selfParts.length == 2 && linkedParts.length == 2 &&
+      selfParts.getLast? == linkedParts.getLast? do
+    throw (IO.userError "linked and standalone verified proof bodies differ")
 
 end PeanisMeta.CheckedTests

@@ -3,6 +3,7 @@ import Peanis.Sharing
 import Peanis.Analysis.Semantics
 import Peanis.Replay
 import Peanis.Direct
+import Peanis.Checked
 
 namespace Peanis.Export
 set_option genInjectivity false
@@ -293,7 +294,7 @@ def preferChecked (d : Proof) : Bool := cost d >= 256
 accept theorem and all five remaining audited legacy semantic statements.
 The producer is untrusted; the exact raw target/certificate and theorem
 proof value are checked by official stock Lean. -/
-def sourceChecked (p : Form) (d : Proof) : String :=
+private def checkedBody (p : Form) (d : Proof) : String :=
   let direct := statement 0 0 (translate p)
   let neg := statement 0 0 (negative p)
   let compact := neg.utf8ByteSize > 65536 || direct.utf8ByteSize > 65536
@@ -307,10 +308,6 @@ def sourceChecked (p : Form) (d : Proof) : String :=
     else
       "theorem exported (em : ∀ P : Prop, P ∨ ¬P) :\n    " ++ direct ++
       " :=\n  Peanis.export_correct verified Peanis.emptyEnv em\n"
-  "-- Self-contained certificate-specific stock PA proof. Use Lean 4.33.1.\n-- Receipt schema peanis/checked-pa/v1: exact Replay.verified and all legacy semantic outputs.\n" ++
-  "import Lean.Elab.Command\nimport Lean.Util.CollectAxioms\nimport Std.Data.HashMap\n\n" ++
-  library ++ "\n\n" ++ inlineModule (include_str "Direct.lean") ++
-  "\n\n" ++ inlineModule (include_str "Checked.lean") ++
   "\n\nnamespace Replay\nset_option Elab.async false\nset_option maxRecDepth 16384\nset_option maxHeartbeats 32000000\n" ++
   s!"def target : Peanis.Form :=\n  {shared (fm p)}\nnoncomputable def certificate : Peanis.Proof :=\n  {shared (pf d)}\n" ++
   "run_cmd PeanisMeta.Checked.install ``target ``certificate `Replay.verified\n" ++
@@ -322,5 +319,21 @@ def sourceChecked (p : Form) (d : Proof) : String :=
   "open Lean in\nrun_cmd do\n  for n in [ ``verified, ``paProof, ``paSound, ``paConsistent, ``exportedNegative, ``exported] do\n" ++
   "    let deps ← collectAxioms n\n    unless deps.isEmpty do throwError \"unexpected axioms {deps}\"\n" ++
   "end Replay\n"
+
+
+/-- The generated standalone source independently embeds all support.
+Both receipt forms use literally the same checked proof body. -/
+def sourceChecked (p : Form) (d : Proof) : String :=
+  "-- Self-contained certificate-specific stock PA proof. Use Lean 4.33.1.\n-- Receipt schema peanis/checked-pa/v1: exact Replay.verified and all legacy semantic outputs.\n" ++
+  "import Lean.Elab.Command\nimport Lean.Util.CollectAxioms\nimport Std.Data.HashMap\n\n" ++
+  library ++ "\n\n" ++ inlineModule (include_str "Direct.lean") ++
+  "\n\n" ++ inlineModule (include_str "Checked.lean") ++
+  "\n" ++ checkedBody p d
+
+/-- The first official-stock verification may reuse the already-built
+exact checker support. Independent standalone replay still uses the
+self-contained artifact above. No generated target/proof body changes. -/
+def sourceCheckedLinked (p : Form) (d : Proof) : String :=
+  "import Peanis.Export\nimport Peanis.Checked\n" ++ checkedBody p d
 
 end Peanis.Export

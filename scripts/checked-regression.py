@@ -42,7 +42,7 @@ for label,args,rc,engine in cases:
  if engine:
   ok=ok and j.get("ok") is True and j.get("kernel") is True and j.get("verifiedBool") is True and j.get("taskPinned") is True
   if engine=="certificate-stock":
-   ok=ok and j.get("receiptSchema")=="peanis/checked-pa/v1" and j.get("emitCommand")=="emit-checked"
+   ok=ok and j.get("receiptSchema")=="peanis/checked-pa/v1" and j.get("emitCommand")=="emit-checked" and j.get("verificationSource")=="linked-stock-v1"
    ok=ok and j.get("stdout","").splitlines()==expected and not j.get("stderr")
   else: ok=ok and j.get("receiptSchema")=="peanis/legacy/v0" and j.get("emitCommand")=="emit"
  row=dict(case=label,exit=p.returncode,engine=j.get("engine"),schema=j.get("receiptSchema"),verifiedBool=j.get("verifiedBool"),ms=ms,error=j.get("error"),passed=ok)

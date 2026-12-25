@@ -127,3 +127,5 @@ standalone audit reports exactly those six lines. The normal legacy
 `verify` / `emit` commands remain unchanged until full release adoption.
 This is an isolated stock-only research candidate, not a published
 release or a production Peanlib pin update.
+
+The subsequent linked-stock candidate factors the exact same proof body into\n two renderings: the first stock verification imports the already-built\npinned checker support; the independent emitted standalone embeds that\nsupport from source. The tested proof body is identical byte-for-byte.\nThe result declares verificationSource: linked-stock-v1. Standalone\nverification and exact fresh Mathlib imports remain required.\n
