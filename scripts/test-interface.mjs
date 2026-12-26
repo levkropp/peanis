@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
 import {readFileSync,readdirSync,existsSync} from 'node:fs'
 import {join} from 'node:path'
+import {createHash} from 'node:crypto'
 import {runInNewContext} from 'node:vm'
 import {root,reference,tools,resources,prompts} from '../mcp/contract.mjs'
 
@@ -119,8 +120,10 @@ for (const [file,html] of Object.entries(content)) {
         assert.ok(existsSync(join(root,url.split('/blob/main/')[1].split('#')[0])),url)
       continue
     }
-    const [path,id] = url.split('#')
+    const [rawPath,id] = url.split('#')
+    const [path,query] = rawPath.split('?')
     assert.ok(existsSync(join(root,'docs',path||file)),url)
+    if(query){const v=new URLSearchParams(query).get('v');assert.equal(v,createHash('sha256').update(read('docs/'+path)).digest('hex').slice(0,12),url)}
     if (id) assert.ok(content[path||file].includes('id="'+id+'"'),url)
   }
 }

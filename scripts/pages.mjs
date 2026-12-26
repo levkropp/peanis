@@ -1,6 +1,7 @@
 // Offline site. No bundler, remote scripts or runtime API.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
+import {createHash} from 'node:crypto'
 import {spawnSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {root,reference,tools,resources,prompts,modern,legacy} from '../mcp/contract.mjs'
@@ -13,6 +14,7 @@ import {differentiation} from './differentiation.mjs'
 const dry = process.argv.includes('--check')
 const read = path=>readFileSync(join(root,path),'utf8').replaceAll('\r\n','\n')
 const load = path=>JSON.parse(read(path))
+const assetVersion = path=>createHash('sha256').update(read('docs/'+path)).digest('hex').slice(0,12)
 const example = name=>load('Examples/'+name+'.json')
 function save(file,html) {
   const path = 'docs/'+file+'.html'
@@ -69,9 +71,9 @@ function page(id,title,description,body) {
   <meta name="description" content="${escape(description)}">
   <link rel="icon" type="image/svg+xml" href="peanis.svg">
   <meta name="theme-color" content="#f8f7f3">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=${assetVersion('style.css')}">
   ${id==='analysis'?'<script src="cutoff.js" defer></script>':''}
-  <script src="ui.js" defer></script>
+  <script src="ui.js?v=${assetVersion('ui.js')}" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
