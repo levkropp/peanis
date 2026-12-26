@@ -3,6 +3,7 @@ const themeButton = document.querySelector('[data-theme-toggle]')
 function setTheme(theme, persist = false) {
   const light = theme === 'light'
   document.documentElement.dataset.theme = light ? 'light' : 'dark'
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', light ? '#f8f7f3' : '#111211')
   if (themeButton) {
     themeButton.querySelector('span').textContent = light ? 'Dark' : 'Light'
     themeButton.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme')
@@ -14,7 +15,7 @@ function setTheme(theme, persist = false) {
 }
 let storedTheme
 try { storedTheme = localStorage.getItem('peanis-theme') } catch {}
-setTheme(storedTheme === 'light' ? 'light' : 'dark')
+setTheme(storedTheme === 'dark' ? 'dark' : 'light')
 themeButton?.addEventListener('click', () => {
   setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light', true)
 })

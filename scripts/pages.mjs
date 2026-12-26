@@ -61,14 +61,14 @@ function page(id,title,description,body) {
   const links = Object.entries(nav).map(([key,label])=>
     `<a href="${key}.html"${id===key?' aria-current="page"':''}>${label}</a>`).join('\n      ')
   save(id,`<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${escape(title)} · Peanis</title>
   <meta name="description" content="${escape(description)}">
   <link rel="icon" type="image/svg+xml" href="peanis.svg">
-  <meta name="theme-color" content="#101722">
+  <meta name="theme-color" content="#f8f7f3">
   <link rel="stylesheet" href="style.css">
   ${id==='analysis'?'<script src="cutoff.js" defer></script>':''}
   <script src="ui.js" defer></script>
@@ -80,7 +80,7 @@ function page(id,title,description,body) {
   <nav aria-label="Documentation">
       ${links}
   </nav>
-  <div class="header-actions"><button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme" data-theme-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg><span>Light</span></button><a class="repo" href="${repo}" aria-label="Peanis on GitHub">${repoIcon}<span>GitHub</span>↗</a></div>
+  <div class="header-actions"><button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme" data-theme-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg><span>Dark</span></button><a class="repo" href="${repo}" aria-label="Peanis on GitHub">${repoIcon}<span>GitHub</span>↗</a></div>
 </div></header>
 ${body}
 <footer><div class="wrap">
