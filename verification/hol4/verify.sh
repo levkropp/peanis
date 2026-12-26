@@ -35,10 +35,12 @@ audit() {
 }
 build_model() {
   mkdir -p "$work/model"
-  cp "$here/model/"*Script.sml "$here/model/AuditAll.sml" "$work/model/"
+  cp "$here/model/"*Script.sml "$here/model/AuditAll.sml" "$here/model/EncoderFixtureAudit.sml" "$work/model/"
   (cd "$work/model"
    Holmake -j1 peanisSharedRulesTheory.uo
-   audit AuditAll.sml 'PASS actual HOL4 model and shared-rule equivalence audit')
+   audit AuditAll.sml 'PASS actual HOL4 model and shared-rule equivalence audit'
+   export PEANIS_WIRE_FIXTURES="$here/fixtures/encoder"
+   audit EncoderFixtureAudit.sml 'PASS exact emitted reflexivity HOL authority, certificate parser, and acceptance')
 }
 build_lean() {
   local prefix
@@ -48,7 +50,7 @@ build_lean() {
   [ -f "$repo/.lake/build/lib/lean/Peanis.olean" ] ||
     { echo 'First build stock Lean Peanis at the repository root with lake build.' >&2; exit 2; }
   mkdir -p "$work/lean"
-  cp "$here/lean/"{SharedPA,WireConstructors,SharedWire,PortReference,CheckWire}.lean "$work/lean/"
+  cp "$here/lean/"{SharedPA,WireConstructors,SharedWire,PortReference,CheckWire,Encoder,EmitWire}.lean "$work/lean/"
   (cd "$work/lean"
    export LEAN_PATH="$work/lean:$repo/.lake/build/lib/lean"
    for f in SharedPA WireConstructors SharedWire PortReference CheckWire; do
@@ -63,6 +65,21 @@ build_lean() {
        echo "unexpected acceptance: $name" >&2; exit 1
      else [ "$?" = 1 ] && [ "$out" = 'REJECT-PA-REFERENCE-1' ]; fi
    done
+   "$lean" -o Encoder.olean Encoder.lean > encoder-audit.log
+   cat encoder-audit.log
+   grep -Fq "'HOLPA.Wire.encode_exact' depends on axioms: [propext, Quot.sound]" encoder-audit.log
+   grep -Fq "'HOLPA.Wire.combinedBytes_exact' depends on axioms: [propext, Quot.sound]" encoder-audit.log
+   "$lean" -o EmitWire.olean EmitWire.lean
+   for name in reflexivity zero_add; do
+     "$lean" --run EmitWire.lean "$here/fixtures/encoder/$name.task.json" "$repo/Examples/$name.json" "$work/lean/$name"
+     for ext in authority proof expanded.json; do
+       cmp "$work/lean/$name.$ext" "$here/fixtures/encoder/$name.$ext"
+     done
+   done
+   if "$lean" --run EmitWire.lean "$here/fixtures/encoder/reflexivity.task.json" "$repo/Examples/zero_add.json" "$work/lean/mismatch"; then
+     echo "unexpected mismatching export" >&2; exit 1
+   else [ "$?" = 1 ]; fi
+   [ ! -e "$work/lean/mismatch.authority" ] && [ ! -e "$work/lean/mismatch.proof" ]
    echo 'PASS independent stock Lean canonical wire diagnostics')
 }
 build_application() {

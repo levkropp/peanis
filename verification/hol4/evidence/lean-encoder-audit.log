@@ -1,0 +1,73 @@
+Encoder.lean:362:15: warning: This simp argument is unused:
+  bind
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Option.bind]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Encoder.lean:362:20: warning: This simp argument is unused:
+  Option.bind
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bind]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Encoder.lean:434:13: warning: This simp argument is unused:
+  bind
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Option.bind]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Encoder.lean:434:18: warning: This simp argument is unused:
+  Option.bind
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bind]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Encoder.lean:436:13: warning: This simp argument is unused:
+  bind
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Option.bind]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Encoder.lean:436:18: warning: This simp argument is unused:
+  Option.bind
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bind]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'HOLPA.Wire.encode_exact' depends on axioms: [propext, Quot.sound]
+'Nat.strongRecOn' does not depend on any axioms
+'HOLPA.Wire.renderNat.eq_1' depends on axioms: [propext, Quot.sound]
+'Nat.div_add_mod' depends on axioms: [propext]
+'Nat.mod_lt' does not depend on any axioms
+'HOLPA.Wire.Tree.decode_nodes' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.renderNat' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.renderNat_digits' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.renderNat_head' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.renderNat_ne_nil' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.renderNat_ascii' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.decimal_renderNat' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.renderNat_no' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.parseRow_render' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.parseRows_render' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.renderHeader_parse' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.parseRoot_render' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.takeHeader_render' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.parseGraph_render' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.graph_bounds' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.graph_tagOK' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.treeFm_valid' depends on axioms: [propext]
+'HOLPA.Wire.treeCert_valid' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.Tree.nodes_tagOK' depends on axioms: [propext]
+'HOLPA.Wire.graph_select' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.certificateBytes_parse' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.certificateBytes_accept' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.authorityPrefix_parse' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.authorityBytes_exact' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.certificateBytes_against' depends on axioms: [propext, Quot.sound]
+'HOLPA.Wire.combinedBytes_exact' depends on axioms: [propext, Quot.sound]

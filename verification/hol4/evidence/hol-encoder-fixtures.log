@@ -1,0 +1,35 @@
+
+---------------------------------------------------------------------
+     HOL4 [Trindemossen 2 (stdknl, built Fri Dec 25 17:12:26 2026)]
+
+     For introductory HOL help, type: help "hol";
+     To exit type <Control>-D
+---------------------------------------------------------------------
+> val it = (): unit
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in scratch)>>
+actual parser: evaluate small header line
+actual parser: evaluate ten row body
+actual parser: evaluate roots
+actual certificate byte parse hypotheses=0 tags=[DISK_THM] axioms=[]
+⊢ parse_stream
+    [77; 49; 50; 45; 67; 79; 78; 83; 84; 82; 85; 67; 84; 79; 82; 45; 49; 32;
+     49; 48; 10; 67; 32; 54; 10; 67; 32; 49; 10; 65; 32; 48; 32; 49; 10; 67;
+     32; 49; 10; 65; 32; 50; 32; 51; 10; 67; 32; 50; 48; 10; 67; 32; 49; 49;
+     10; 67; 32; 49; 10; 65; 32; 54; 32; 55; 10; 65; 32; 53; 32; 56; 10; 84;
+     32; 52; 10; 80; 32; 57; 10] =
+  SOME
+    ([ConstTag 6; ConstTag 1; ApplyNode 0 1; ConstTag 1; ApplyNode 2 3;
+      ConstTag 20; ConstTag 11; ConstTag 1; ApplyNode 6 7; ApplyNode 5 8],4,9)PASS exact emitted reflexivity HOL certificate parser
+actual authority byte parse hypotheses=0 tags=[DISK_THM] axioms=[]
+exact authority root and formula hypotheses=0 tags=[DISK_THM] axioms=[]
+exact selected target and primitive certificate hypotheses=0 tags=[DISK_THM] axioms=[]
+exact generic HOL acceptance hypotheses=0 tags=[DISK_THM] axioms=[]
+⊢ verify_generic
+    [77; 49; 50; 45; 84; 65; 82; 71; 69; 84; 45; 49; 32; 53; 10; 67; 32; 54;
+     10; 67; 32; 49; 10; 65; 32; 48; 32; 49; 10; 67; 32; 49; 10; 65; 32; 50;
+     32; 51; 10; 84; 32; 52; 10; 77; 49; 50; 45; 67; 79; 78; 83; 84; 82; 85;
+     67; 84; 79; 82; 45; 49; 32; 49; 48; 10; 67; 32; 54; 10; 67; 32; 49; 10;
+     65; 32; 48; 32; 49; 10; 67; 32; 49; 10; 65; 32; 50; 32; 51; 10; 67; 32;
+     50; 48; 10; 67; 32; 49; 49; 10; 67; 32; 49; 10; 65; 32; 54; 32; 55; 10;
+     65; 32; 53; 32; 56; 10; 84; 32; 52; 10; 80; 32; 57; 10] ⇔ TPASS exact emitted reflexivity HOL authority, certificate parser, and acceptance
+> 

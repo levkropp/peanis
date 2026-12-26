@@ -146,6 +146,81 @@ zero-equality proof, a different valid theorem rejected against the
 wrong expected target, a hole, and malformed final framing. The universal
 theorems above do not rely on these test cases.
 
+## Verified encoder from actual primitive Peanis syntax
+
+[Encoder.lean](lean/Encoder.lean) defines a canonical postorder tree expansion
+of all 31 typed constructor tags. Children occur earlier than their application
+row, even when the source contains repeated subtrees. The encoder does not yet
+intern repeated subtrees; this is a correctness/reference path rather than a
+throughput claim. The encoded row count is bounded to 2,000,000 independently
+for the authority and certificate stream. Decimal fields are unbounded natural
+numbers at the specification level.
+
+The new stock-Lean theorems are universal, not successful-fixture tests:
+
+* `graph_select`: decoding the actual generated constructor rows recovers
+  exactly the original independent formula and proof under constructor
+  transport, including holes and set-rule syntax.
+* `certificateBytes_parse`, `certificateBytes_accept`: for every bounded
+  generated graph, strict canonical byte parsing recovers its exact roots
+  and checking agrees with the actual `Peanis.accept .pa`.
+* `authorityBytes_exact`, `authorityPrefix_parse`: the separately encoded
+  closed first-order target is recovered exactly; a following certificate
+  stream is preserved, not used to choose the authorized target.
+* `certificateBytes_against`, `combinedBytes_exact`, `encode_exact`:
+  whenever the bounded encoder returns authority and candidate bytes, the
+  resulting decision is exactly
+  `decide (goal = expected) && Peanis.accept .pa goal proof`.
+  A different valid theorem therefore cannot satisfy the specified task.
+
+The new encoder and all of these theorems use only standard Lean metatheory
+`propext` and `Quot.sound`; no `Classical.choice`, no extra axioms, and no
+admitted proof. The historical independent checker equivalence at the
+primitive AST layer remains zero-axiom. The PA certificates themselves have
+not acquired additional laws. See the
+[encoder axiom audit](evidence/lean-encoder-audit.log).
+
+### Existing Peanis examples exported and checked
+
+[EmitWire.lean](lean/EmitWire.lean) is an optional diagnostic adapter: it
+uses actual `Peanis.Protocol.parse` to expand existing Peanis JSON requests,
+takes a separate trusted task file, rejects a different goal or non-PA
+request, then passes the actual expanded primitive `Request.goal` and
+`Request.cert` into the proved encoder. It checks the stock and wire
+decisions, enforces the cap, writes both files and checks literal byte
+readback. It is not installed as a new production CLI. The historical JSON
+parser, expansion process, and runtime filesystem adapter are not claimed
+formally verified by the new theorems.
+
+The checked-in [fixtures](fixtures/encoder/) reproduce the existing
+`Examples/reflexivity.json` and `Examples/zero_add.json` induction proof
+against independent task files (5/10 and 15/182 authority/proof rows).
+The native stock and Lean reference decisions both accepted. In addition,
+[EncoderFixtureAudit.sml](model/EncoderFixtureAudit.sml) independently
+constructs HOL kernel theorems for the actual emitted reflexivity bytes:
+the strict certificate parser, the strict authority parser and exact target
+`PEq PZero PZero`, the selected exact primitive certificate
+`PLaw (PRefl PZero)`, and the generic acceptance decision. It constructs
+the exact parser equality compositionally from the existing HOL source
+equations and actual byte vectors read from the files. All five audits have
+zero hypotheses, normal DISK_THM and no extra axiom tags, as recorded in
+[the HOL log](evidence/hol-encoder-fixtures.log).
+
+The earlier HOL-derived CakeML research executable was independently run
+against both emitted fixtures, including complete host receipt comparison.
+It accepted both; wrong valid target/proof, truncation, and a noncanonical
+leading zero were rejected. [Diagnostic results](evidence/encoder-cakeml-fixtures.log)
+and [optional replay script](spec/test_emitted_cakeml.py) are included.
+This executable diagnostic is not a compiler or machine-code theorem.
+
+The usual `verify.sh lean` reproduces and compares the actual emitted files,
+and `verify.sh model` rechecks the exact HOL fixture theorem. The cross-prover
+general statement is still a common explicit grammar plus independently
+verified local models, not an internal formalization of HOL syntax and
+semantics inside Lean. Universal equality between the two distinct
+proof-assistant implementations on arbitrary bytes, beyond the respective
+local roundtrips and checked shared specification, is not claimed.
+
 ## Actual CakeML I/O source theorem
 
 The archived, proof-producing [peanisTextCoreScript.sml](application/peanisTextCoreScript.sml)

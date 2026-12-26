@@ -1,0 +1,4 @@
+ACCEPTED STOCK AND WIRE; authority_bytes=43; proof_bytes=79; goal=["=",0,0]
+ACCEPTED STOCK AND WIRE; authority_bytes=99; proof_bytes=1206; goal=["all",["=",["+",0,["v",0]],["v",0]]]
+task_mismatch
+PASS reproducible actual stock export files and wrong task rejection
