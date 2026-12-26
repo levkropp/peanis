@@ -127,24 +127,15 @@ const repair = panel(['Task',openTask,'json'],['Goals',goals],['Proof',completed
 page('index','Proof from first principles',lead,`<main id="content" class="wrap landing quiet">
 <section class="quiet-hero">
   <div class="quiet-copy">
-    <p class="quiet-eyebrow">Peanis <span>·</span> v${version} candidate</p>
-    <h1>Proof, from<br>first <em>principles.</em></h1>
-    <p class="quiet-lead">An arithmetic proof language built on a small, auditable foundation. Every accepted claim has an explicit certificate, replayable in stock Lean.</p>
-    <div class="quiet-actions"><a class="button" href="#start">Get started <span aria-hidden="true">↗</span></a><a href="language.html" class="quiet-link">Read the language <span aria-hidden="true">→</span></a></div>
+    <p class="quiet-eyebrow">Peano arithmetic · ACA0</p>
+    <h1>Proof from first principles.</h1>
+    <p class="quiet-lead">A small arithmetic proof language. Explicit certificates, checked and replayable in stock Lean.</p>
+    <div class="quiet-actions"><a class="quiet-link primary" href="#start">Get started <span aria-hidden="true">→</span></a><a href="language.html" class="quiet-link">Read the language <span aria-hidden="true">→</span></a></div>
   </div>
   <figure class="proof-art" data-proof-art aria-label="Illustration of a proof by induction">
-    <svg viewBox="0 0 650 465" role="img" aria-labelledby="proof-art-title proof-art-desc">
+    <svg viewBox="0 35 650 410" role="img" aria-labelledby="proof-art-title proof-art-desc">
       <title id="proof-art-title">One theorem, built from induction</title>
       <desc id="proof-art-desc">The statement for all natural numbers, zero plus n equals n, follows from a base case and a successor step. This is an illustration, not a live proof checker.</desc>
-      <defs>
-        <radialGradient id="proof-glow"><stop stop-color="currentColor" stop-opacity=".10"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
-      </defs>
-      <ellipse class="proof-halo" cx="325" cy="225" rx="290" ry="210" fill="url(#proof-glow)"/>
-      <g class="proof-orbits" fill="none" stroke="currentColor" stroke-width=".7">
-        <ellipse cx="325" cy="225" rx="255" ry="166" transform="rotate(-25 325 225)"/>
-        <ellipse cx="325" cy="225" rx="255" ry="166" transform="rotate(25 325 225)"/>
-        <circle cx="325" cy="225" r="140" stroke-dasharray="2 8"/>
-      </g>
       <g class="proof-ink">
         <text class="proof-overline" x="325" y="68">THEOREM</text>
         <text class="proof-formula major" x="325" y="111">∀n, 0 + n = n</text>
@@ -157,16 +148,16 @@ page('index','Proof from first principles',lead,`<main id="content" class="wrap 
         <g class="proof-seal"><circle cx="325" cy="382" r="17" fill="none" stroke="currentColor" stroke-width="1"/><path d="M317 382l6 6 11-13" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text class="proof-overline" x="325" y="427">INDUCTION</text></g>
       </g>
     </svg>
-    <figcaption><span>A proof by induction.</span><button type="button" class="replay-art" data-replay-art aria-label="Replay the induction illustration">Replay <span aria-hidden="true">↻</span></button></figcaption>
+    <figcaption><span>Induction in PA</span><button type="button" class="replay-art" data-replay-art aria-label="Replay the induction illustration">Replay <span aria-hidden="true">↻</span></button></figcaption>
   </figure>
 </section>
-<div class="quiet-footnote"><span>First-order PA + ACA0</span><span>Lean ${lean}</span><a href="verification.html">Audited core · zero Lean axioms</a><a href="https://levkropp.github.io/peanlib/">Peanlib ↗</a></div>
+<div class="quiet-footnote"><span>v${version} candidate</span><span>Lean ${lean}</span><a href="verification.html">Audited core · zero Lean axioms</a><a href="https://levkropp.github.io/peanlib/">Peanlib ↗</a></div>
 <section class="quiet-example" id="repair">
-  <div><p class="quiet-eyebrow">AN EXAMPLE</p><h2>One proof. Every step.</h2><p>Inspect the goal, the local obligations and its explicit induction certificate. The checker, not this illustration, decides acceptance.</p><a class="quiet-link" href="language.html">Explore the language →</a></div>
+  <div><h2>An explicit certificate.</h2><p>Inspect the task, local goals and the induction proof. This example is illustrative; actual acceptance requires the checker.</p><a class="quiet-link" href="language.html">Explore the language →</a></div>
   ${repair}
 </section>
 <section class="quiet-more" id="explore">
-  <h2>Go deeper.</h2>
+  <h2>Documentation</h2>
   <details class="quiet-disclosure" id="start"><summary><span>Get started</span><small>Build and verify locally</small></summary>
 <section class="band">
   <div class="band-heading"><h2>Quick start.</h2>

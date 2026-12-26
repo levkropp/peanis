@@ -86,9 +86,24 @@ try{
     const shot=await cdp.call('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false})
     writeFileSync(join(artifacts,file+'.png'),Buffer.from(shot.data,'base64'))
   }
+  for(const [width,height] of [[768,1024],[834,1112],[1024,768],[1180,820],[1280,800],[1920,1080],[2560,1440]]){
+    await open('index.html',width,height)
+    const geometry=await evaluate('(()=>{const a=document.querySelector(".quiet-copy").getBoundingClientRect(),b=document.querySelector(".proof-art").getBoundingClientRect(),p=document.querySelector(".quiet-example .panel").getBoundingClientRect();return {copyBottom:a.bottom,artTop:b.top,artLeft:b.left,artRight:b.right,panelWidth:p.width,viewport:document.documentElement.clientWidth}})()')
+    assert.ok(geometry.artTop>=geometry.copyBottom-1, 'Proof illustration overlaps text at '+width)
+    assert.ok(geometry.artLeft>=0&&geometry.artRight<=geometry.viewport+1,'Proof illustration clipped at '+width)
+    assert.ok(geometry.panelWidth<=geometry.viewport,'Proof example exceeds viewport at '+width)
+    await pause(2300);await screenshot('home-width-'+width)
+  }
+  for(const width of [768,834,1024,1280,1920]){
+    for(const page of ['language.html','library.html','analysis.html','verification.html','mcp.html'])await open(page,width,900)
+  }
   await open('index.html',1440,1000)
   await pause(2800)
   await screenshot('home-desktop')
+  assert.equal(await evaluate('document.querySelectorAll("details.quiet-disclosure[open]").length'),0)
+  await evaluate('document.querySelector(".quiet-actions a").click()')
+  await until(async()=>await evaluate('document.querySelector("#start").open'),'direct quick-start disclosure')
+  await evaluate('document.querySelector("#start").open=false;history.replaceState(null,"",location.pathname)')
   assert.equal(await evaluate('document.querySelectorAll(".quiet-disclosure[open]").length'),0,'Homepage disclosures should be closed by default')
   await evaluate('document.querySelector("[data-replay-art]").click()')
   assert.equal(await evaluate('document.querySelector("[data-proof-art]").classList.contains("is-playing")'),true)
@@ -143,7 +158,7 @@ try{
   await open('mcp.html',1440,1000)
   for(const file of ['index.html','language.html','library.html','analysis.html','verification.html','mcp.html']){
     await open(file,390,844,true)
-    if(file==='index.html')await screenshot('home-mobile')
+    if(file==='index.html'){await pause(2300);await screenshot('home-mobile')}
     if(file==='library.html'){await evaluate('document.querySelector("#catalog").scrollIntoView({block:"start",behavior:"instant"})');await screenshot('library-mobile')}
     if(file==='analysis.html'){await evaluate('document.querySelector(".experiment").scrollIntoView({block:"start",behavior:"instant"})');await screenshot('analysis-mobile')}
   }
