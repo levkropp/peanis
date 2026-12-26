@@ -162,3 +162,25 @@ if (anchors.length) {
   addEventListener('scroll',highlight,{passive:true})
   addEventListener('resize',highlight,{passive:true})
 }
+
+/* A gentle, replayable illustration; no proof or checker state is simulated. */
+const proofArt=document.querySelector('[data-proof-art]');
+if(proofArt){
+  const play=()=>{
+    proofArt.classList.remove('is-playing');
+    void proofArt.offsetWidth;
+    proofArt.classList.add('is-playing');
+  };
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(play);
+  proofArt.querySelector('[data-replay-art]')?.addEventListener('click',play);
+}
+function openQuietDisclosure(){
+  if(!location.hash)return;
+  try{
+    const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(target?.matches('details.quiet-disclosure'))target.open=true;
+    else if(target?.closest('details.quiet-disclosure'))target.closest('details.quiet-disclosure').open=true;
+  }catch{}
+}
+addEventListener('hashchange',openQuietDisclosure);
+openQuietDisclosure();

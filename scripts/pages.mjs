@@ -80,7 +80,7 @@ function page(id,title,description,body) {
   <nav aria-label="Documentation">
       ${links}
   </nav>
-  <div class="header-actions"><button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme" data-theme-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg><span>Light</span></button><a class="repo" href="${repo}">${repoIcon}<span>GitHub</span>↗</a></div>
+  <div class="header-actions"><button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme" data-theme-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg><span>Light</span></button><a class="repo" href="${repo}" aria-label="Peanis on GitHub">${repoIcon}<span>GitHub</span>↗</a></div>
 </div></header>
 ${body}
 <footer><div class="wrap">
@@ -124,46 +124,52 @@ Given  0 + n = n
 Prove  0 + S(n) = S(n)`
 const repair = panel(['Task',openTask,'json'],['Goals',goals],['Proof',completed,'json'],['Tactic',JSON.stringify(example('induction')),'json'])
 
-page('index','Arithmetic with evidence',lead,`<main id="content" class="wrap landing">
-<section class="hero">
-  <div class="hero-copy">
-    <div class="eyebrow"><span class="signal-dot"></span> Peano arithmetic · proof workbench <span class="version">v${version} candidate</span></div>
-    <h1>Arithmetic<br>with <em>evidence.</em></h1>
-    <p>${lead} Audited core theorem roots use no Lean axioms, including classical choice.</p>
-    <div class="actions">
-      <a class="button" href="#start">Start a proof <span>↓</span></a>
-      <a class="button secondary" href="verification.html">How verification works <span>↗</span></a>
-    </div>
-    <div class="hero-caption">Open source &nbsp; / &nbsp; JSON proof trees &nbsp; / &nbsp; Stock Lean replay</div>
+page('index','Proof from first principles',lead,`<main id="content" class="wrap landing quiet">
+<section class="quiet-hero">
+  <div class="quiet-copy">
+    <p class="quiet-eyebrow">Peanis <span>·</span> v${version} candidate</p>
+    <h1>Proof, from<br>first <em>principles.</em></h1>
+    <p class="quiet-lead">An arithmetic proof language built on a small, auditable foundation. Every accepted claim has an explicit certificate, replayable in stock Lean.</p>
+    <div class="quiet-actions"><a class="button" href="#start">Get started <span aria-hidden="true">↗</span></a><a href="language.html" class="quiet-link">Read the language <span aria-hidden="true">→</span></a></div>
   </div>
-  <div class="hero-board" aria-label="Illustrated proof anatomy">
-    <div class="board-top"><div><span class="board-label">FIG 01 · THE PROOF OBJECT</span><strong>One theorem. An explicit certificate.</strong></div><span class="pill">Example</span></div>
-    <div class="board-grid">
-      <svg class="diagram-lines" viewBox="0 0 480 240" preserveAspectRatio="none" aria-hidden="true"><path d="M240 41 V91 M240 91 H113 V119 M240 91 H367 V119 M113 163 V193 H240 M367 163 V193 H240 V216" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/></svg>
-      <div class="diagram-goal"><span>PINNED PA TASK</span><strong>∀n, 0 + n = n</strong></div>
-      <div class="diagram-branches"><div class="diagram-node"><span>01 / BASE</span><strong>0 + 0 = 0</strong><small>add0</small></div><div class="diagram-node"><span>02 / STEP</span><strong>0 + S(n) = S(n)</strong><small>addS · congrS · hyp</small></div></div>
-      <div class="diagram-result"><span class="signal-dot"></span><span>STOCK KERNEL REPLAY</span><strong>Replay.verified</strong></div>
-    </div>
-    <div class="board-foot"><span>Illustration of the shipped <a href="${source('Examples/zero_add.json')}">zero_add</a> example.</span><a href="#repair">Inspect the proof →</a></div>
-  </div>
+  <figure class="proof-art" data-proof-art aria-label="Illustration of a proof by induction">
+    <svg viewBox="0 0 650 465" role="img" aria-labelledby="proof-art-title proof-art-desc">
+      <title id="proof-art-title">One theorem, built from induction</title>
+      <desc id="proof-art-desc">The statement for all natural numbers, zero plus n equals n, follows from a base case and a successor step. This is an illustration, not a live proof checker.</desc>
+      <defs>
+        <radialGradient id="proof-glow"><stop stop-color="currentColor" stop-opacity=".10"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse class="proof-halo" cx="325" cy="225" rx="290" ry="210" fill="url(#proof-glow)"/>
+      <g class="proof-orbits" fill="none" stroke="currentColor" stroke-width=".7">
+        <ellipse cx="325" cy="225" rx="255" ry="166" transform="rotate(-25 325 225)"/>
+        <ellipse cx="325" cy="225" rx="255" ry="166" transform="rotate(25 325 225)"/>
+        <circle cx="325" cy="225" r="140" stroke-dasharray="2 8"/>
+      </g>
+      <g class="proof-ink">
+        <text class="proof-overline" x="325" y="68">THEOREM</text>
+        <text class="proof-formula major" x="325" y="111">∀n, 0 + n = n</text>
+        <path class="proof-flow first" pathLength="1" d="M325 130 V158 Q325 175 307 175 H168 Q150 175 150 194 V215 M325 158 Q325 175 343 175 H482 Q500 175 500 194 V215"/>
+        <g class="proof-branch"><circle cx="150" cy="219" r="4"/><circle cx="500" cy="219" r="4"/>
+          <text class="proof-overline" x="150" y="246">BASE</text><text class="proof-overline" x="500" y="246">STEP</text>
+          <text class="proof-formula" x="150" y="279">0 + 0 = 0</text><text class="proof-formula" x="500" y="279">0 + S(n) = S(n)</text>
+        </g>
+        <path class="proof-flow second" pathLength="1" d="M150 303 V315 Q150 333 170 333 H305 Q325 333 325 353 V371 M500 303 V315 Q500 333 480 333 H345 Q325 333 325 353"/>
+        <g class="proof-seal"><circle cx="325" cy="382" r="17" fill="none" stroke="currentColor" stroke-width="1"/><path d="M317 382l6 6 11-13" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text class="proof-overline" x="325" y="427">INDUCTION</text></g>
+      </g>
+    </svg>
+    <figcaption><span>A proof by induction.</span><button type="button" class="replay-art" data-replay-art aria-label="Replay the induction illustration">Replay <span aria-hidden="true">↻</span></button></figcaption>
+  </figure>
 </section>
-<section class="metrics" aria-label="Peanis in numbers">
-  <div><span>01 / THEORIES</span><strong>PA <small>+</small> ACA₀</strong><p>Arithmetic and arithmetic comprehension.</p></div>
-  <div><span>02 / LIBRARY</span><strong>${count}</strong><p>Reusable checked PA lemmas in Peanis.</p></div>
-  <div><span>03 / REPLAY</span><strong>Lean ${lean}</strong><p>Pin the goal, inspect the certificate.</p></div>
-  <div><span>04 / TRUST</span><strong>0 <small>axioms</small></strong><p>Audited core Lean theorem dependencies.</p></div>
+<div class="quiet-footnote"><span>First-order PA + ACA0</span><span>Lean ${lean}</span><a href="verification.html">Audited core · zero Lean axioms</a><a href="https://levkropp.github.io/peanlib/">Peanlib ↗</a></div>
+<section class="quiet-example" id="repair">
+  <div><p class="quiet-eyebrow">AN EXAMPLE</p><h2>One proof. Every step.</h2><p>Inspect the goal, the local obligations and its explicit induction certificate. The checker, not this illustration, decides acceptance.</p><a class="quiet-link" href="language.html">Explore the language →</a></div>
+  ${repair}
 </section>
-<section class="band theory-band" id="theories">
-  <div class="band-heading"><span class="section-no">01 / Foundations</span><h2>Choose the theory, keep the theorem.</h2><p>PA works with numbers. ACA₀ adds sets of numbers and arithmetic comprehension. An accepted ACA₀ proof of a closed first-order conclusion can be transformed into a PA certificate of that exact conclusion.</p><a href="verification.html#conservation" class="textlink">Read conservation theorem →</a></div>
-  <div class="explorer" data-choice="theory">
-    <div class="choice-tabs" aria-label="Proof theory"><button type="button" data-choice-key="pa" aria-pressed="true">PA <span>First order</span></button><button type="button" data-choice-key="aca" aria-pressed="false">ACA₀ <span>Two sorted</span></button></div>
-    <div class="choice-panel" data-choice-panel="pa"><div class="choice-top"><span class="pill">Numbers only</span><span class="choice-code">"pa"</span></div><h3>Peano arithmetic</h3><p>Number variables, zero, successor, addition, multiplication, quantifiers and induction. The certificate checks against one closed arithmetic formula.</p><div class="math-callout">∀n, 0 + n = n</div><a href="${source('Examples/zero_add.json')}">View the actual PA certificate ↗</a></div>
-    <div class="choice-panel" data-choice-panel="aca" hidden><div class="choice-top"><span class="pill amber">Numbers + sets</span><span class="choice-code">"aca0"</span></div><h3>Arithmetical comprehension</h3><p>Set variables and comprehension are available, with arithmetic induction. The conservation transformer removes intermediate set reasoning when the conclusion is closed and first-order.</p><div class="math-callout">ACA₀ proof &nbsp; → &nbsp; same PA conclusion</div><a href="${source('Examples/conservation.json')}">View the actual conservation certificate ↗</a></div>
-    <div class="explorer-caption">Theory comparison · explanatory, not a live verifier.</div>
-  </div>
-</section>
-<section class="band" id="start">
-  <div class="band-heading"><span class="section-no">02 / Local CLI</span><h2>Quick start.</h2>
+<section class="quiet-more" id="explore">
+  <h2>Go deeper.</h2>
+  <details class="quiet-disclosure" id="start"><summary><span>Get started</span><small>Build and verify locally</small></summary>
+<section class="band">
+  <div class="band-heading"><h2>Quick start.</h2>
     <p>Install ${link('https://lean-lang.org/install/','Lean with Elan')}, build the checker, and verify <i>0 + n = n</i> against its original PA task. The build also audits the metatheory for axiom dependencies.</p>
     <a href="language.html" class="textlink">Read the language guide →</a>
   </div>
@@ -175,16 +181,21 @@ lake exe peanis verify Examples/zero_add.json Examples/holes.json`,'terminal'],
 lake exe peanis check Examples/zero_add.json
 lake exe peanis self-verify Examples/zero_add.json Examples/holes.json`,'terminal'])}
 </section>
-<section class="band" id="repair">
-  <div class="band-heading"><span class="section-no">03 / Interactive example</span><h2>Repair a proof.</h2>
-    <p>Each question mark requests a local goal. Inspect the actual obligations, compare the manual proof with the generated induction proof, and keep the original task fixed.</p>
-    <p class="note">These are examples, not executed in your browser. The task-pinned checker does the verification.</p>
-    <a href="mcp.html#tools" class="textlink">Explore the MCP tools →</a>
+  </details>
+  <details class="quiet-disclosure" id="theories"><summary><span>PA and ACA0</span><small>Choose a theory</small></summary>
+<section class="band theory-band">
+  <div class="band-heading"><h2>Choose the theory, keep the theorem.</h2><p>PA works with numbers. ACA₀ adds sets of numbers and arithmetic comprehension. An accepted ACA₀ proof of a closed first-order conclusion can be transformed into a PA certificate of that exact conclusion.</p><a href="verification.html#conservation" class="textlink">Read conservation theorem →</a></div>
+  <div class="explorer" data-choice="theory">
+    <div class="choice-tabs" aria-label="Proof theory"><button type="button" data-choice-key="pa" aria-pressed="true">PA <span>First order</span></button><button type="button" data-choice-key="aca" aria-pressed="false">ACA₀ <span>Two sorted</span></button></div>
+    <div class="choice-panel" data-choice-panel="pa"><div class="choice-top"><span class="pill">Numbers only</span><span class="choice-code">"pa"</span></div><h3>Peano arithmetic</h3><p>Number variables, zero, successor, addition, multiplication, quantifiers and induction. The certificate checks against one closed arithmetic formula.</p><div class="math-callout">∀n, 0 + n = n</div><a href="${source('Examples/zero_add.json')}">View the actual PA certificate ↗</a></div>
+    <div class="choice-panel" data-choice-panel="aca" hidden><div class="choice-top"><span class="pill amber">Numbers + sets</span><span class="choice-code">"aca0"</span></div><h3>Arithmetical comprehension</h3><p>Set variables and comprehension are available, with arithmetic induction. The conservation transformer removes intermediate set reasoning when the conclusion is closed and first-order.</p><div class="math-callout">ACA₀ proof &nbsp; → &nbsp; same PA conclusion</div><a href="${source('Examples/conservation.json')}">View the actual conservation certificate ↗</a></div>
+    <div class="explorer-caption">Theory comparison · explanatory, not a live verifier.</div>
   </div>
-  ${repair}
 </section>
-<section class="wide-band" id="certificate">
-  <div class="wide-heading"><div><span class="section-no">04 / Certificate lifecycle</span><h2>Every conclusion has a trail.</h2></div><p>Explore what happens from a proposed proof to an independent replay. The checker and the stock Lean kernel, not the browser, establish acceptance.</p></div>
+  </details>
+  <details class="quiet-disclosure" id="certificate"><summary><span>The certificate</span><small>Follow a proof from task to replay</small></summary>
+<section class="wide-band">
+  <div class="wide-heading"><div><h2>Every conclusion has a trail.</h2></div><p>Explore what happens from a proposed proof to an independent replay. The checker and the stock Lean kernel, not the browser, establish acceptance.</p></div>
   <div class="lifecycle" data-choice="lifecycle">
     <div class="stage-list" aria-label="Certificate lifecycle stages">
       <button type="button" data-choice-key="task" aria-pressed="true"><span>01</span><strong>Pin the task</strong><small>One formula, one theory</small></button>
@@ -200,18 +211,12 @@ lake exe peanis self-verify Examples/zero_add.json Examples/holes.json`,'termina
     </div>
   </div>
 </section>
-<section class="wide-band" id="explore">
-  <div class="wide-heading"><div><span class="section-no">05 / Documentation</span><h2>A small foundation, built to extend.</h2></div><p>Read the proof language, explore checked lemmas, and inspect the boundaries of the verifier.</p></div>
-  <div class="route-grid">
-    <a class="route-card" href="library.html"><span>01 / CATALOG</span><strong>${count} PA lemmas</strong><p>Search proofs, specialize terms and inspect dependencies.</p><b>Explore library ↗</b></a>
-    <a class="route-card" href="analysis.html"><span>02 / ANALYSIS</span><strong>Explicit error bounds</strong><p>Explore the actual finite cutoff and construct a complex-series request.</p><b>Open analysis ↗</b></a>
-    <a class="route-card" href="verification.html#conservation"><span>03 / CONSERVATION</span><strong>From ACA₀ to PA</strong><p>Eliminate set reasoning from first-order conclusions.</p><b>Read theorem ↗</b></a>
-    <a class="route-card" href="verification.html#self"><span>04 / REFLECTION</span><strong>PeanisPeanis</strong><p>Check the checker inside the object language, with a precise external theorem.</p><b>Inspect scope ↗</b></a>
-    <a class="route-card hol-card" href="verification.html#hol4"><span>05 / INDEPENDENT RESEARCH</span><strong>HOL4 and CakeML</strong><p>Shared primitive PA decision, HOL soundness and source semantics. Not an executable-correctness claim.</p><b>See trust boundary ↗</b></a>
-    <a class="route-card" href="https://levkropp.github.io/peanlib/"><span>06 / COMPANION PROJECT</span><strong>Peanlib</strong><p>Explore checked Mathlib-to-PA ports and their exact evidence; progress lives in the companion catalog.</p><b>Visit Peanlib ↗</b></a>
-  </div>
+  </details>
+  <a class="quiet-row" href="library.html"><span>Library</span><small>${count} checked PA lemmas</small><span aria-hidden="true">→</span></a>
+  <a class="quiet-row" href="analysis.html"><span>Analysis</span><small>Explicit error bounds and cutoff tools</small><span aria-hidden="true">→</span></a>
+  <a class="quiet-row" href="verification.html"><span>Verification</span><small>Soundness, conservation and independent research</small><span aria-hidden="true">→</span></a>
+  <a class="quiet-row" href="mcp.html"><span>MCP</span><small>Tools for proof agents</small><span aria-hidden="true">→</span></a>
 </section>
-<section class="closing-band"><div><span class="section-no">06 / Open source</span><h2>Make the proof inspectable.</h2><p>Read the implementation, follow the source links, or use the agent protocol to repair your next arithmetic task.</p></div><div class="actions"><a class="button" href="${repo}">Source on GitHub ↗</a><a class="button secondary" href="mcp.html">MCP reference →</a></div></section>
 </main>`)
 
 const grammar = Object.entries(reference.syntax).map(([name,rows])=>`
