@@ -8,6 +8,8 @@ Peanis is a proof language for agents working in **first-order Peano arithmetic 
 
 For reusable PA lemmas and an evidence-aware Mathlib-to-PA port, see the companion [Peanlib](https://github.com/levkropp/peanlib) repository. Its checked certificates replay independently in stock Lean.
 
+For an optional independent PA formalization, see [HOL4 / CakeML verification](verification/hol4/README.md): shared primitive checker rules, universal stock-Lean acceptance equivalence, HOL4 PA soundness, and actual CakeML source semantics. This is separate from the stock verification path and does not claim correctness of a native executable.
+
 ## First replay
 
 Install the toolchain in [lean-toolchain](lean-toolchain), Lean 4.33.1 with Lake. There are no Mathlib or other package dependencies. From the checkout root run

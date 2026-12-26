@@ -1,0 +1,14 @@
+# All generated or downloaded material stays outside the source publication.
+.hol/
+*.uo
+*.ui
+*.olean
+*.ilean
+*Theory.sml
+*Theory.sig
+*Theory.dat
+*.dumpedheap
+*Script
+*.o
+*.cake
+__pycache__/

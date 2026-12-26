@@ -50,7 +50,7 @@ run_cmd do
       if let .axiomInfo _ := d then throwError "generator declared an axiom {name}"
       if d.isTheorem then
         let deps ← collectAxioms name
-        unless deps.all (fun n => n == ``propext || n == ``Quot.sound || n == ``Classical.choice) do
+        unless deps.all (fun n => n == ``propext || n == ``Quot.sound || n == Name.str `Classical "choice") do
           throwError "unexpected generator theorem axioms {name}: {deps}"
         count := count+1
   unless count > 0 do throwError "generator audit saw no theorem declarations"

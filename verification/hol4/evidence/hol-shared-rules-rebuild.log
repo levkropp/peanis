@@ -1,0 +1,18 @@
+Holmake: Building 1 theory file
+Holmake: Linking /workspace/scratch/ea06fa646b6d/peanis-hol4-integration/verification/hol4/model/peanisSharedRulesScript.uo to produce theory-builder executable
+<<HOL message: Created theory "peanisSharedRules">>
+<<HOL message: mk_functional: 
+  pattern completion has added 4 clauses to the original specification.>>
+<<HOL message: mk_functional: 
+  pattern completion has added 4 clauses to the original specification.>>
+Saved definition ____ "shared_check_def"
+Saved definition ____ "shared_accept_def"
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in peanisSharedRules)>>
+Saved theorem _______ "shared_check_exact"
+Saved theorem _______ "shared_accept_exact"
+Saved theorem _______ "shared_check_fn_exact"
+Saved theorem _______ "shared_accept_fn_exact"
+Saved theorem _______ "authorized_shared_decision_exact"
+Exporting theory "peanisSharedRules" ... done.
+Theory "peanisSharedRules" took 1.0s to build
+Holmake: [1/1] peanisSharedRules

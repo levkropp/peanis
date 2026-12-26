@@ -1,0 +1,61 @@
+Holmake: Executing /workspace/scratch/ea06fa646b6d/cakeml-pa-research/hol4-release/examples/l3-machine-code/arm8/asl-equiv/.hol_preexec:
+  HOLORIG=/workspace/scratch/ea06fa646b6d/peanis-hol4-integration/verification/hol4/application [ -d "armv8.6-asl-snapshot" ] || ./get-armv8.6-hol-snapshot
+Holmake: Scanned 20 directories
+Holmake: Building 4 theory files
+Holmake: Linking /workspace/scratch/ea06fa646b6d/peanis-hol4-integration/verification/hol4/application/peanisRecordTextScript.uo to produce theory-builder executable
+<<HOL message: Created theory "peanisRecordText">>
+Saved definition ____ "record_text_def"
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in peanisRecordText)>>
+Saved theorem _______ "record_text_bytes"
+Exporting theory "peanisRecordText" ... done.
+Theory "peanisRecordText" took 0.53724s to build
+Holmake: [1/4] peanisRecordText
+Holmake: Linking /workspace/scratch/ea06fa646b6d/peanis-hol4-integration/verification/hol4/application/peanisTextCoreScript.uo to produce theory-builder executable
+<<HOL message: Created theory "peanisTextCore">>
+Loading translation: TextIOProg ... done.
+Adding type :pterm
+Adding nsLookup representation thms for 576 consts [TextIOProg_env_76, TextIOProg_env_75, ..., CommandLineProg_env_2]
+Adding nsLookup representation thms for [init_env]
+<<HOL message: Termination argument ignored (term. proved automatically)>>
+Saved definition ____ "PEANISPA_PTERM_TYPE_def"
+<<HOL warning: ThmSetData.revise_data: 
+  Theorems in set "compute":
+    ADD<peanisTextCore$PEANISPA_PTERM_TYPE_def>
+  invalidated by NewBinding("PEANISPA_PTERM_TYPE_def", {private=false,loc=Unknown,class=Thm})>>
+Saved theorem _______ "PEANISPA_PTERM_TYPE_def"
+Attempting proof of: EqualityType PEANISPA_PTERM_TYPE
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in peanisTextCore)>>
+.. done EqualityType proof.
+Saved definition ____ "PEANISPA_PTERM_v_def"
+Adding type :pterm.
+Saved theorem _______ "nsLookup_peanisTextCore_env_pfun_eqs"
+Translating ts
+Saved theorem _______ "nsLookup_peanisTextCore_env_0_pfun_eqs"
+Adding nsLookup representation thms for [peanisTextCore_env]
+Adding nsLookup representation thms for [peanisTextCore_env_0]
+Saved theorem _______ "ts_v_thm"
+Translating tup
+Saved theorem _______ "nsLookup_peanisTextCore_env_1_pfun_eqs"
+Saved theorem _______ "tup_v_thm"
+Translating liftn
+Adding nsLookup representation thms for [peanisTextCore_env_1]
+Saved theorem _______ "nsLookup_peanisTextCore_env_2_pfun_eqs"
+Saved theorem _______ "liftn_v_thm"
+Translating lifts
+Saved theorem _______ "nsLookup_peanisTextCore_env_3_pfun_eqs"
+Saved theorem _______ "lifts_v_thm"
+Adding type :pform
+Adding nsLookup representation thms for [peanisTextCore_env_3, peanisTextCore_env_2]
+<<HOL message: Termination argument ignored (term. proved automatically)>>
+Saved definition ____ "PEANISPA_PFORM_TYPE_def"
+<<HOL warning: ThmSetData.revise_data: 
+  Theorems in set "compute":
+    ADD<peanisTextCore$PEANISPA_PFORM_TYPE_def>
+  invalidated by NewBinding("PEANISPA_PFORM_TYPE_def", {private=false,loc=Unknown,class=Thm})>>
+Saved theorem _______ "PEANISPA_PFORM_TYPE_def"
+Attempting proof of: EqualityType PEANISPA_PFORM_TYPE
+.. done EqualityType proof.
+Saved definition ____ "PEANISPA_PFORM_v_def"
+Adding type :pform.
+Killed
+Holmake: Failed script build for /workspace/scratch/ea06fa646b6d/peanis-hol4-integration/verification/hol4/application/peanisTextCoreScript - exited with code 89

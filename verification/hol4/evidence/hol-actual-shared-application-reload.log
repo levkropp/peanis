@@ -1,0 +1,98 @@
+
+---------------------------------------------------------------------
+     HOL4 [Trindemossen 2 (stdknl, built Fri Dec 25 17:12:26 2026)]
+
+     For introductory HOL help, type: help "hol";
+     To exit type <Control>-D
+---------------------------------------------------------------------
+** Load path (see loadPath variable) now contains 204 entries
+** after consulting Holmakefiles and any holproject.toml
+
+[In non-standard heap: /workspace/scratch/ea06fa646b6d/cakeml-pa-research/cakeml-src/misc/cakeml-heap]
+> val it = (): unit
+<<HOL message: Created theory "peanisSharedReload">>
+<<HOL message: mk_functional: 
+  pattern completion has added 4 clauses to the original specification.>>
+<<HOL message: mk_functional: 
+  pattern completion has added 4 clauses to the original specification.>>
+<<HOL message: mk_functional: 
+  pattern completion has added 4 clauses to the original specification.>>
+<<HOL message: mk_functional: 
+  pattern completion has added 4 clauses to the original specification.>>
+Definition has been stored under "shared_check_def"
+val shared_check_def =
+   ⊢ (∀[0;32mg[0m [0;32mgoal[0m. shared_check PHole [0;32mg[0m [0;32mgoal[0m ⇔ F) ∧
+     (∀[0;32mg[0m [0;32mgoal[0m. shared_check PHyp [0;32mg[0m [0;32mgoal[0m ⇔ MEM [0;32mgoal[0m [0;32mg[0m) ∧
+     (∀[0;32ml[0m [0;32mg[0m [0;32mgoal[0m. shared_check (PLaw [0;32ml[0m) [0;32mg[0m [0;32mgoal[0m ⇔ [0;32mgoal[0m = claim [0;32ml[0m) ∧
+     (∀[0;32md[0m [0;32mg[0m [0;32mgoal[0m.
+        shared_check (PIntro [0;32md[0m) [0;32mg[0m [0;32mgoal[0m ⇔
+        case [0;32mgoal[0m of
+          PBot => F
+        | PEq [0;32mv8[0m [0;32mv9[0m => F
+        | PMem [0;32mv10[0m [0;32mv11[0m => F
+        | PImp [0;32ma[0m [0;32mb[0m => first [0;32ma[0m ∧ shared_check [0;32md[0m ([0;32ma[0m::[0;32mg[0m) [0;32mb[0m
+        | PAllN [0;32mv14[0m => F
+        | PAllS [0;32mv15[0m => F) ∧
+     (∀[0;32ma[0m [0;32mf[0m [0;32mx[0m [0;32mg[0m [0;32mgoal[0m.
+        shared_check (PApp [0;32ma[0m [0;32mf[0m [0;32mx[0m) [0;32mg[0m [0;32mgoal[0m ⇔
+        first [0;32ma[0m ∧ shared_check [0;32mf[0m [0;32mg[0m (PImp [0;32ma[0m [0;32mgoal[0m) ∧ shared_check [0;32mx[0m [0;32mg[0m [0;32ma[0m) ∧
+     (∀[0;32md[0m [0;32mg[0m [0;32mgoal[0m.
+        shared_check (PDne [0;32md[0m) [0;32mg[0m [0;32mgoal[0m ⇔ shared_check [0;32md[0m [0;32mg[0m (neg (neg [0;32mgoal[0m))) ∧
+     (∀[0;32md[0m [0;32mg[0m [0;32mgoal[0m.
+        shared_check (PGenN [0;32md[0m) [0;32mg[0m [0;32mgoal[0m ⇔
+        case [0;32mgoal[0m of
+          PBot => F
+        | PEq [0;32mv8[0m [0;32mv9[0m => F
+        | PMem [0;32mv10[0m [0;32mv11[0m => F
+        | PImp [0;32mv12[0m [0;32mv13[0m => F
+        | PAllN [0;32mp[0m => shared_check [0;32md[0m (MAP upN [0;32mg[0m) [0;32mp[0m
+        | PAllS [0;32mv15[0m => F) ∧ (∀[0;32md[0m [0;32mg[0m [0;32mgoal[0m. shared_check (PGenS [0;32md[0m) [0;32mg[0m [0;32mgoal[0m ⇔ F) ∧
+     (∀[0;32mp[0m [0;32mt[0m [0;32md[0m [0;32mg[0m [0;32mgoal[0m.
+        shared_check (PSpecN [0;32mp[0m [0;32mt[0m [0;32md[0m) [0;32mg[0m [0;32mgoal[0m ⇔
+        first [0;32mp[0m ∧ [0;32mgoal[0m = atN [0;32mp[0m [0;32mt[0m ∧ shared_check [0;32md[0m [0;32mg[0m (PAllN [0;32mp[0m)) ∧
+     (∀[0;32mp[0m [0;32mi[0m [0;32md[0m [0;32mg[0m [0;32mgoal[0m. shared_check (PSpecS [0;32mp[0m [0;32mi[0m [0;32md[0m) [0;32mg[0m [0;32mgoal[0m ⇔ F) ∧
+     (∀[0;32mp[0m [0;32ma[0m [0;32mb[0m [0;32me[0m [0;32md[0m [0;32mg[0m [0;32mgoal[0m.
+        shared_check (PSubst [0;32mp[0m [0;32ma[0m [0;32mb[0m [0;32me[0m [0;32md[0m) [0;32mg[0m [0;32mgoal[0m ⇔
+        first [0;32mp[0m ∧ [0;32mgoal[0m = atN [0;32mp[0m [0;32mb[0m ∧ shared_check [0;32me[0m [0;32mg[0m (PEq [0;32ma[0m [0;32mb[0m) ∧
+        shared_check [0;32md[0m [0;32mg[0m (atN [0;32mp[0m [0;32ma[0m)) ∧
+     (∀[0;32mp[0m [0;32mg[0m [0;32mgoal[0m.
+        shared_check (PInd [0;32mp[0m) [0;32mg[0m [0;32mgoal[0m ⇔
+        first [0;32mp[0m ∧ arith [0;32mp[0m ∧ [0;32mgoal[0m = inductionAx [0;32mp[0m) ∧
+     ∀[0;32mp[0m [0;32mg[0m [0;32mgoal[0m. shared_check (PComp [0;32mp[0m) [0;32mg[0m [0;32mgoal[0m ⇔ F: thm
+Definition has been stored under "shared_accept_def"
+val shared_accept_def =
+   ⊢ ∀[0;32mgoal[0m [0;32md[0m.
+       shared_accept [0;32mgoal[0m [0;32md[0m ⇔
+       fscoped [0;32mgoal[0m 0 0 ∧ first [0;32mgoal[0m ∧ shared_check [0;32md[0m [] [0;32mgoal[0m: thm
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in peanisSharedReload)>>
+val shared_check_exact = ⊢ ∀[0;32md[0m [0;32mg[0m [0;32mgoal[0m. shared_check [0;32md[0m [0;32mg[0m [0;32mgoal[0m ⇔ check [0;32md[0m [0;32mg[0m [0;32mgoal[0m:
+   thm
+val shared_accept_exact = ⊢ ∀[0;32mgoal[0m [0;32md[0m. shared_accept [0;32mgoal[0m [0;32md[0m ⇔ accept [0;32mgoal[0m [0;32md[0m:
+   thm
+val shared_check_fn_exact = ⊢ shared_check = check: thm
+val shared_accept_fn_exact = ⊢ shared_accept = accept: thm
+val shared_check_certificate =
+   ⊢ (PEANISPA_PCERT_TYPE --> LIST_TYPE PEANISPA_PFORM_TYPE -->
+      PEANISPA_PFORM_TYPE --> BOOL) shared_check check_v: thm
+val shared_accept_certificate =
+   ⊢ (PEANISPA_PFORM_TYPE --> PEANISPA_PCERT_TYPE --> BOOL) shared_accept
+       accept_v: thm
+shared_check_fn_exact hypotheses=0 tags=[DISK_THM] axioms=[]
+shared_accept_fn_exact hypotheses=0 tags=[DISK_THM] axioms=[]
+check_certificate hypotheses=0 tags=[DISK_THM] axioms=[]
+accept_certificate hypotheses=0 tags=[DISK_THM] axioms=[]
+shared_check_certificate hypotheses=0 tags=[DISK_THM] axioms=[]
+shared_accept_certificate hypotheses=0 tags=[DISK_THM] axioms=[]
+record_text_certificate hypotheses=0 tags=[DISK_THM] axioms=[]
+pa_main_spec hypotheses=0 tags=[DISK_THM] axioms=[]
+io_declaration_state hypotheses=0 tags=[DISK_THM] axioms=[]
+io_program_parser_input hypotheses=0 tags=[DISK_THM] axioms=[]
+record_text_bytes hypotheses=0 tags=[DISK_THM] axioms=[]
+generic_host_sound hypotheses=0 tags=[DISK_THM] axioms=[]
+inputAllFrom_NONE_spec hypotheses=0 tags=[DISK_THM] axioms=[]
+print_spec hypotheses=0 tags=[DISK_THM] axioms=[]
+⊢ (PEANISPA_PCERT_TYPE --> LIST_TYPE PEANISPA_PFORM_TYPE -->
+   PEANISPA_PFORM_TYPE --> BOOL) shared_check check_v⊢ (PEANISPA_PFORM_TYPE --> PEANISPA_PCERT_TYPE --> BOOL) shared_accept
+    accept_v
+PASS actual CakeML shared-rule translation and TextIO proof reload
+> 

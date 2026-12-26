@@ -1,0 +1,5 @@
+'HOLPA.Wire.rows_acceptance_exact' depends on axioms: [propext]
+'HOLPA.Wire.bytes_acceptance_exact' depends on axioms: [propext]
+'HOLPA.Wire.against_acceptance_exact' depends on axioms: [propext]
+'HOLPA.Wire.generic_acceptance_exact' depends on axioms: [propext]
+'HOLPA.Wire.record_exact' depends on axioms: [propext]

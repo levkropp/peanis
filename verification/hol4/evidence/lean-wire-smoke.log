@@ -1,0 +1,6 @@
+ACCEPT-PA-REFERENCE-1
+zero-eq.proof exit=0
+REJECT-PA-REFERENCE-1
+one-eq.proof exit=1
+REJECT-PA-REFERENCE-1
+hole.proof exit=1

@@ -1,0 +1,481 @@
+{
+  "certificateHeader": "M12-CONSTRUCTOR-1",
+  "authorityHeader": "M12-TARGET-1",
+  "maxRows": 2000000,
+  "rows": {
+    "N": [
+      "numeral"
+    ],
+    "C": [
+      "constructorTag"
+    ],
+    "A": [
+      "priorFunctionRow",
+      "priorArgumentRow"
+    ]
+  },
+  "certificateRoots": [
+    "T",
+    "P"
+  ],
+  "authorityRoots": [
+    "T"
+  ],
+  "constructors": [
+    {
+      "tag": 0,
+      "name": "termVar",
+      "result": "term",
+      "lean": "var",
+      "hol": "PVar",
+      "args": [
+        [
+          "nat",
+          "n"
+        ]
+      ]
+    },
+    {
+      "tag": 1,
+      "name": "termZero",
+      "result": "term",
+      "lean": "zero",
+      "hol": "PZero",
+      "args": []
+    },
+    {
+      "tag": 2,
+      "name": "termSucc",
+      "result": "term",
+      "lean": "succ",
+      "hol": "PSucc",
+      "args": [
+        [
+          "term",
+          "a"
+        ]
+      ]
+    },
+    {
+      "tag": 3,
+      "name": "termAdd",
+      "result": "term",
+      "lean": "add",
+      "hol": "PAdd",
+      "args": [
+        [
+          "term",
+          "a"
+        ],
+        [
+          "term",
+          "b"
+        ]
+      ]
+    },
+    {
+      "tag": 4,
+      "name": "termMul",
+      "result": "term",
+      "lean": "mul",
+      "hol": "PMul",
+      "args": [
+        [
+          "term",
+          "a"
+        ],
+        [
+          "term",
+          "b"
+        ]
+      ]
+    },
+    {
+      "tag": 5,
+      "name": "formBot",
+      "result": "form",
+      "lean": "bot",
+      "hol": "PBot",
+      "args": []
+    },
+    {
+      "tag": 6,
+      "name": "formEq",
+      "result": "form",
+      "lean": "eq",
+      "hol": "PEq",
+      "args": [
+        [
+          "term",
+          "a"
+        ],
+        [
+          "term",
+          "b"
+        ]
+      ]
+    },
+    {
+      "tag": 7,
+      "name": "formMem",
+      "result": "form",
+      "lean": "mem",
+      "hol": "PMem",
+      "args": [
+        [
+          "term",
+          "a"
+        ],
+        [
+          "nat",
+          "i"
+        ]
+      ]
+    },
+    {
+      "tag": 8,
+      "name": "formImp",
+      "result": "form",
+      "lean": "imp",
+      "hol": "PImp",
+      "args": [
+        [
+          "form",
+          "a"
+        ],
+        [
+          "form",
+          "b"
+        ]
+      ]
+    },
+    {
+      "tag": 9,
+      "name": "formAllN",
+      "result": "form",
+      "lean": "allN",
+      "hol": "PAllN",
+      "args": [
+        [
+          "form",
+          "p"
+        ]
+      ]
+    },
+    {
+      "tag": 10,
+      "name": "formAllS",
+      "result": "form",
+      "lean": "allS",
+      "hol": "PAllS",
+      "args": [
+        [
+          "form",
+          "p"
+        ]
+      ]
+    },
+    {
+      "tag": 11,
+      "name": "lawRefl",
+      "result": "law",
+      "lean": "refl",
+      "hol": "PRefl",
+      "args": [
+        [
+          "term",
+          "a"
+        ]
+      ]
+    },
+    {
+      "tag": 12,
+      "name": "lawInjective",
+      "result": "law",
+      "lean": "injective",
+      "hol": "PInjective",
+      "args": [
+        [
+          "term",
+          "a"
+        ],
+        [
+          "term",
+          "b"
+        ]
+      ]
+    },
+    {
+      "tag": 13,
+      "name": "lawNonzero",
+      "result": "law",
+      "lean": "nonzero",
+      "hol": "PNonzero",
+      "args": [
+        [
+          "term",
+          "a"
+        ]
+      ]
+    },
+    {
+      "tag": 14,
+      "name": "lawAddZero",
+      "result": "law",
+      "lean": "addZero",
+      "hol": "PAddZero",
+      "args": [
+        [
+          "term",
+          "a"
+        ]
+      ]
+    },
+    {
+      "tag": 15,
+      "name": "lawAddSucc",
+      "result": "law",
+      "lean": "addSucc",
+      "hol": "PAddSucc",
+      "args": [
+        [
+          "term",
+          "a"
+        ],
+        [
+          "term",
+          "b"
+        ]
+      ]
+    },
+    {
+      "tag": 16,
+      "name": "lawMulZero",
+      "result": "law",
+      "lean": "mulZero",
+      "hol": "PMulZero",
+      "args": [
+        [
+          "term",
+          "a"
+        ]
+      ]
+    },
+    {
+      "tag": 17,
+      "name": "lawMulSucc",
+      "result": "law",
+      "lean": "mulSucc",
+      "hol": "PMulSucc",
+      "args": [
+        [
+          "term",
+          "a"
+        ],
+        [
+          "term",
+          "b"
+        ]
+      ]
+    },
+    {
+      "tag": 18,
+      "name": "proofHole",
+      "result": "proof",
+      "lean": "hole",
+      "hol": "PHole",
+      "args": []
+    },
+    {
+      "tag": 19,
+      "name": "proofHyp",
+      "result": "proof",
+      "lean": "hyp",
+      "hol": "PHyp",
+      "args": []
+    },
+    {
+      "tag": 20,
+      "name": "proofLaw",
+      "result": "proof",
+      "lean": "law",
+      "hol": "PLaw",
+      "args": [
+        [
+          "law",
+          "l"
+        ]
+      ]
+    },
+    {
+      "tag": 21,
+      "name": "proofIntro",
+      "result": "proof",
+      "lean": "intro",
+      "hol": "PIntro",
+      "args": [
+        [
+          "proof",
+          "d"
+        ]
+      ]
+    },
+    {
+      "tag": 22,
+      "name": "proofApp",
+      "result": "proof",
+      "lean": "app",
+      "hol": "PApp",
+      "args": [
+        [
+          "form",
+          "a"
+        ],
+        [
+          "proof",
+          "f"
+        ],
+        [
+          "proof",
+          "x"
+        ]
+      ]
+    },
+    {
+      "tag": 23,
+      "name": "proofDne",
+      "result": "proof",
+      "lean": "dne",
+      "hol": "PDne",
+      "args": [
+        [
+          "proof",
+          "d"
+        ]
+      ]
+    },
+    {
+      "tag": 24,
+      "name": "proofGenN",
+      "result": "proof",
+      "lean": "genN",
+      "hol": "PGenN",
+      "args": [
+        [
+          "proof",
+          "d"
+        ]
+      ]
+    },
+    {
+      "tag": 25,
+      "name": "proofGenS",
+      "result": "proof",
+      "lean": "genS",
+      "hol": "PGenS",
+      "args": [
+        [
+          "proof",
+          "d"
+        ]
+      ]
+    },
+    {
+      "tag": 26,
+      "name": "proofSpecN",
+      "result": "proof",
+      "lean": "specN",
+      "hol": "PSpecN",
+      "args": [
+        [
+          "form",
+          "p"
+        ],
+        [
+          "term",
+          "t"
+        ],
+        [
+          "proof",
+          "d"
+        ]
+      ]
+    },
+    {
+      "tag": 27,
+      "name": "proofSpecS",
+      "result": "proof",
+      "lean": "specS",
+      "hol": "PSpecS",
+      "args": [
+        [
+          "form",
+          "p"
+        ],
+        [
+          "nat",
+          "i"
+        ],
+        [
+          "proof",
+          "d"
+        ]
+      ]
+    },
+    {
+      "tag": 28,
+      "name": "proofSubst",
+      "result": "proof",
+      "lean": "subst",
+      "hol": "PSubst",
+      "args": [
+        [
+          "form",
+          "p"
+        ],
+        [
+          "term",
+          "a"
+        ],
+        [
+          "term",
+          "b"
+        ],
+        [
+          "proof",
+          "e"
+        ],
+        [
+          "proof",
+          "d"
+        ]
+      ]
+    },
+    {
+      "tag": 29,
+      "name": "proofInd",
+      "result": "proof",
+      "lean": "ind",
+      "hol": "PInd",
+      "args": [
+        [
+          "form",
+          "p"
+        ]
+      ]
+    },
+    {
+      "tag": 30,
+      "name": "proofComp",
+      "result": "proof",
+      "lean": "comp",
+      "hol": "PComp",
+      "args": [
+        [
+          "form",
+          "p"
+        ]
+      ]
+    }
+  ]
+}

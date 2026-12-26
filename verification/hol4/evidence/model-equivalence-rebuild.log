@@ -1,0 +1,10 @@
+Holmake: Building 1 theory file
+Holmake: Linking /workspace/scratch/ea06fa646b6d/peanis-hol4-integration/verification/hol4/model/peanisEquivScript.uo to produce theory-builder executable
+<<HOL message: Created theory "peanisEquiv">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in peanisEquiv)>>
+Saved theorem _______ "rows_acceptance_exact"
+Saved theorem _______ "bytes_acceptance_exact"
+Saved theorem _______ "authorized_bytes_acceptance_exact"
+Exporting theory "peanisEquiv" ... done.
+Theory "peanisEquiv" took 0.33916s to build
+Holmake: [1/1] peanisEquiv

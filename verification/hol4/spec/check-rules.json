@@ -1,0 +1,308 @@
+{
+  "rules": [
+    {
+      "lean": "hole",
+      "hol": "PHole",
+      "binders": [],
+      "decision": false
+    },
+    {
+      "lean": "hyp",
+      "hol": "PHyp",
+      "binders": [],
+      "decision": [
+        "member",
+        "goal",
+        "g"
+      ]
+    },
+    {
+      "lean": "law",
+      "hol": "PLaw",
+      "binders": [
+        "l"
+      ],
+      "decision": [
+        "equal",
+        "goal",
+        [
+          "claim",
+          "l"
+        ]
+      ]
+    },
+    {
+      "lean": "intro",
+      "hol": "PIntro",
+      "binders": [
+        "d"
+      ],
+      "decision": [
+        "caseGoal",
+        "imp",
+        [
+          "a",
+          "b"
+        ],
+        [
+          "and",
+          [
+            "first",
+            "a"
+          ],
+          [
+            "check",
+            "d",
+            [
+              "cons",
+              "a",
+              "g"
+            ],
+            "b"
+          ]
+        ]
+      ]
+    },
+    {
+      "lean": "app",
+      "hol": "PApp",
+      "binders": [
+        "a",
+        "f",
+        "x"
+      ],
+      "decision": [
+        "and",
+        [
+          "first",
+          "a"
+        ],
+        [
+          "check",
+          "f",
+          "g",
+          [
+            "imp",
+            "a",
+            "goal"
+          ]
+        ],
+        [
+          "check",
+          "x",
+          "g",
+          "a"
+        ]
+      ]
+    },
+    {
+      "lean": "dne",
+      "hol": "PDne",
+      "binders": [
+        "d"
+      ],
+      "decision": [
+        "check",
+        "d",
+        "g",
+        [
+          "neg",
+          [
+            "neg",
+            "goal"
+          ]
+        ]
+      ]
+    },
+    {
+      "lean": "genN",
+      "hol": "PGenN",
+      "binders": [
+        "d"
+      ],
+      "decision": [
+        "caseGoal",
+        "allN",
+        [
+          "p"
+        ],
+        [
+          "check",
+          "d",
+          [
+            "mapUpN",
+            "g"
+          ],
+          "p"
+        ]
+      ]
+    },
+    {
+      "lean": "genS",
+      "hol": "PGenS",
+      "binders": [
+        "d"
+      ],
+      "decision": false
+    },
+    {
+      "lean": "specN",
+      "hol": "PSpecN",
+      "binders": [
+        "p",
+        "t",
+        "d"
+      ],
+      "decision": [
+        "and",
+        [
+          "first",
+          "p"
+        ],
+        [
+          "equal",
+          "goal",
+          [
+            "atN",
+            "p",
+            "t"
+          ]
+        ],
+        [
+          "check",
+          "d",
+          "g",
+          [
+            "allN",
+            "p"
+          ]
+        ]
+      ]
+    },
+    {
+      "lean": "specS",
+      "hol": "PSpecS",
+      "binders": [
+        "p",
+        "i",
+        "d"
+      ],
+      "decision": false
+    },
+    {
+      "lean": "subst",
+      "hol": "PSubst",
+      "binders": [
+        "p",
+        "a",
+        "b",
+        "e",
+        "d"
+      ],
+      "decision": [
+        "and",
+        [
+          "first",
+          "p"
+        ],
+        [
+          "equal",
+          "goal",
+          [
+            "atN",
+            "p",
+            "b"
+          ]
+        ],
+        [
+          "check",
+          "e",
+          "g",
+          [
+            "eq",
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "check",
+          "d",
+          "g",
+          [
+            "atN",
+            "p",
+            "a"
+          ]
+        ]
+      ]
+    },
+    {
+      "lean": "ind",
+      "hol": "PInd",
+      "binders": [
+        "p"
+      ],
+      "decision": [
+        "and",
+        [
+          "first",
+          "p"
+        ],
+        [
+          "arith",
+          "p"
+        ],
+        [
+          "equal",
+          "goal",
+          [
+            "inductionAx",
+            "p"
+          ]
+        ]
+      ]
+    },
+    {
+      "lean": "comp",
+      "hol": "PComp",
+      "binders": [
+        "p"
+      ],
+      "decision": false
+    }
+  ],
+  "accept": [
+    "and",
+    [
+      "closed",
+      "goal",
+      0,
+      0
+    ],
+    [
+      "first",
+      "goal"
+    ],
+    [
+      "check",
+      "d",
+      [
+        "emptyContext"
+      ],
+      "goal"
+    ]
+  ],
+  "primitiveCorrespondence": {
+    "termSub": "ts: structural term substitution with Var mapped to s(i)",
+    "formSub": "fs: structural simultaneous number/set substitution; liftN under allN, liftS under allS",
+    "upN": "fs with number i\u2192Var(i+1), set identity",
+    "atN": "fs with number slot zero\u2192t, successor i+1\u2192Var(i), set identity",
+    "step": "fs with number slot zero\u2192Succ(Var(0)), each successor i+1\u2192Var(i+1), set identity",
+    "first": "Bot, Eq true; Mem, AllS false; Imp conjunction; AllN body",
+    "arith": "Bot, Eq, Mem true; AllS false; Imp conjunction; AllN body",
+    "scoped": "numbers and set indices separately < respective binder depth, increment matching binder only",
+    "claim": "seven arithmetic law conclusions with constructor equality",
+    "inductionAx": "Imp(atN p Zero, Imp(AllN(Imp p(step p)), AllN p))",
+    "member": "structural formula membership in current list context"
+  }
+}

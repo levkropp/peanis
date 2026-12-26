@@ -1,0 +1,36 @@
+
+---------------------------------------------------------------------
+     HOL4 [Trindemossen 2 (stdknl, built Fri Dec 25 17:12:26 2026)]
+
+     For introductory HOL help, type: help "hol";
+     To exit type <Control>-D
+---------------------------------------------------------------------
+> val it = (): unit
+check_sound hypotheses=0 tags=[DISK_THM] axioms=[]
+accept_sound hypotheses=0 tags=[DISK_THM] axioms=[]
+verify_sound hypotheses=0 tags=[DISK_THM] axioms=[]
+decode_length hypotheses=0 tags=[DISK_THM] axioms=[]
+bytes_sound hypotheses=0 tags=[DISK_THM] axioms=[]
+derives_valid hypotheses=0 tags=[DISK_THM] axioms=[]
+accepted_nat_valid hypotheses=0 tags=[DISK_THM] axioms=[]
+bytes_nat_valid hypotheses=0 tags=[DISK_THM] axioms=[]
+against_sound hypotheses=0 tags=[DISK_THM] axioms=[]
+wrong_target_rejected hypotheses=0 tags=[DISK_THM] axioms=[]
+exact_authorized_rows hypotheses=0 tags=[DISK_THM] axioms=[]
+select_fast_exact hypotheses=0 tags=[DISK_THM] axioms=[]
+verify_fast_exact hypotheses=0 tags=[DISK_THM] axioms=[]
+decimal_canonical hypotheses=0 tags=[DISK_THM] axioms=[]
+parse_stream_final_lf hypotheses=0 tags=[DISK_THM] axioms=[]
+verify_generic_exact hypotheses=0 tags=[DISK_THM] axioms=[]
+generic_authorized_sound hypotheses=0 tags=[DISK_THM] axioms=[]
+generic_host_sound hypotheses=0 tags=[DISK_THM] axioms=[]
+rows_acceptance_exact hypotheses=0 tags=[DISK_THM] axioms=[]
+bytes_acceptance_exact hypotheses=0 tags=[DISK_THM] axioms=[]
+authorized_bytes_acceptance_exact hypotheses=0 tags=[DISK_THM] axioms=[]
+shared_check_exact hypotheses=0 tags=[DISK_THM] axioms=[]
+shared_accept_exact hypotheses=0 tags=[DISK_THM] axioms=[]
+shared_check_fn_exact hypotheses=0 tags=[DISK_THM] axioms=[]
+shared_accept_fn_exact hypotheses=0 tags=[DISK_THM] axioms=[]
+authorized_shared_decision_exact hypotheses=0 tags=[DISK_THM] axioms=[]
+PASS actual HOL4 model and shared-rule equivalence audit
+> 
