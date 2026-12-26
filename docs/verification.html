@@ -6,6 +6,7 @@
   <title>Verification · Peanis</title>
   <meta name="description" content="Follow the proof from JSON to a primitive certificate, a theorem in Lean and an independent computation of the checker.">
   <link rel="icon" type="image/svg+xml" href="peanis.svg">
+  <meta name="theme-color" content="#101722">
   <link rel="stylesheet" href="style.css">
 
   <script src="ui.js" defer></script>
@@ -13,7 +14,7 @@
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="wrap">
-  <a class="brand" href="index.html"><img src="peanis.svg" alt="">Peanis</a>
+  <a class="brand" href="index.html"><img src="peanis.svg" alt=""><span>Peanis<small>Arithmetic proof language</small></span></a>
   <nav aria-label="Documentation">
       <a href="index.html">Overview</a>
       <a href="language.html">Language</a>
@@ -22,12 +23,14 @@
       <a href="verification.html" aria-current="page">Verification</a>
       <a href="mcp.html">MCP</a>
   </nav>
-  <a class="repo" href="https://github.com/levkropp/peanis"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.3-1.4-1.7-1.4-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.5 1 .1-.7.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6.1 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.2.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub ↗</a>
+  <div class="header-actions"><button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme" data-theme-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg><span>Light</span></button><a class="repo" href="https://github.com/levkropp/peanis"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.3-1.4-1.7-1.4-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.5 1 .1-.7.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6.1 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.2.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .8Z"/></svg><span>GitHub</span>↗</a></div>
 </div></header>
 <main id="content" class="wrap layout">
   <aside class="side" aria-label="On this page"><strong>On this page</strong>
     <a href="#kernel">What is checked</a>
     <a href="#export">Lean export</a>
+    <a href="#stock-path">Stock verification paths</a>
+    <a href="#hol4">Independent HOL4 / CakeML</a>
     <a href="#conservation">Conservation</a>
     <a href="#self">PeanisPeanis</a>
     <a href="#audit">Trust & replay</a>
@@ -65,6 +68,27 @@
 <li>For a top-level <code>qnear</code> or <code>cnear</code>, <code>Replay.errorBound</code> recovers <a href="analysis.html#notation">an explicit integer inequality</a> without an excluded-middle parameter.</li>
 <li><code>Replay.exported</code> states the ordinary proposition. Where needed its parameter <code>em : ∀ P : Prop, P ∨ ¬P</code> makes classical recovery explicit. An empty axiom list can accompany a conditional theorem.</li></ul>
 <p><a href="https://github.com/levkropp/peanis/blob/main/Peanis/Translation.lean"><code>roundtrip</code></a> and <code>translation_iff</code> prove syntactic recovery and semantic equivalence for every formula. <code>export_correct</code> applies this to every accepted proof. Large exports can state both readings via semantic functions of the target. The text printer and JSON parser stay outside those general proofs. The emitted file checks the concrete result.</p>
+</section>
+<section id="stock-path"><h2>Stock verification paths</h2>
+<div class="notice"><span class="pill">Production boundary</span><p>Stock Lean 4.33.1 remains the authoritative verification path. Candidate v0.0.3 adds optional certificate-specific checking and combined emission; legacy receipt handling remains unchanged.</p></div>
+<table class=""><thead><tr><th scope="col">Path</th><th scope="col">Guarantee</th></tr></thead>
+  <tbody><tr><td><code>verify FILE TASK</code></td><td>Normal stock checker and existing receipt contract.</td></tr>
+  <tr><td><code>verify-fast FILE TASK</code></td><td>Hybrid opt-in: supported larger primitive PA proofs use the certificate-specific stock path; other inputs fall back explicitly.</td></tr>
+  <tr><td><code>verify-checked FILE TASK</code></td><td>Forces certificate-specific checking on supported PA inputs.</td></tr>
+  <tr><td><code>verify-emit-checked FILE TASK</code></td><td>Returns the stock verification report and decoded emittedSource on success. Replay that source independently.</td></tr></tbody></table>
+<p>On a successful certificate-specific stock route, the exact original <code>Replay.verified</code> and five other receipt theorem types are checked with the <code>peanis/checked-pa/v1</code> schema. This is distinct from the experimental direct-derivation-only schema, and distinct from a legacy result. The response identifies the actual engine and matching emission command.</p>
+<p><a href="https://github.com/levkropp/peanis/blob/main/docs/combined-cli.md">Combined verification and emission ↗</a> · <a href="https://github.com/levkropp/peanis/blob/main/docs/direct-pa.md">Stock receipt trust boundary ↗</a></p>
+<p>Do not replace the independent pinned stock replay with performance benchmarks, a generated source string, or an alternative checker. Native slean or a replacement kernel is not an established production guarantee of this release.</p>
+</section>
+<section id="hol4"><h2>Independent HOL4 / CakeML</h2>
+<div class="notice research"><span class="pill amber">Separate research path</span><p>An optional independent PA development now checks the primitive checker from a shared rule specification. It is not the Peanis production CLI or verification of the official Lean executable.</p></div>
+<table class=""><thead><tr><th scope="col">Layer</th><th scope="col">Verified scope</th></tr></thead>
+  <tbody><tr><td>Independent AST and shared rules</td><td>All 13 primitive decision cases and structural transport. In stock Lean, <code>HOLPA.check_exact</code> and <code>acceptance_refinement</code> prove universal agreement with actual Peanis PA acceptance, with zero Lean axioms.</td></tr>
+  <tr><td>HOL4 soundness</td><td>Acceptance implies derivability and natural-number-model validity in HOL. Standard HOL foundations remain trusted; checked theorems have no additional explicit axiom or external/cheat oracle tags.</td></tr>
+  <tr><td>Canonical wire</td><td>A new 31-constructor wire schema and exact decoder decisions bind the actual expected target, including malformed and rejected input. Lean wire-decoder proofs use standard <code>propext</code> metatheory; that is not a PA certificate rule.</td></tr>
+  <tr><td>CakeML source semantics</td><td>Proof-producing translation and modeled source TextIO behavior are checked. This is not a claim of native executable correctness.</td></tr></tbody></table>
+<p>The independent checker concerns the primitive first-order PA kernel. It does not verify ACA₀, proof search, library expansion or the conservation transformer. Its wire format is not the historical JSON protocol. Production Peanlib source bridges and receipt replay stay separate.</p>
+<p><a href="https://github.com/levkropp/peanis/blob/main/verification/hol4/README.md">Read the complete theorem matrix and scope ↗</a> · <a href="https://github.com/levkropp/peanis/blob/main/verification/hol4/lean/SharedPA.lean">Lean shared-rule implementation ↗</a></p>
 </section>
 <section id="conservation"><h2>Conservation</h2>
 <p>Use <code>conserve</code> on an accepted ACA₀ certificate whose conclusion has no membership or set quantifiers. Supply a PA task containing the same goal. The result is a primitive PA submission. For example, this source uses comprehension and induction on membership.</p>
@@ -121,8 +145,8 @@
   </article>
 </main>
 <footer><div class="wrap">
-  <span>Peanis v0.0.3 &nbsp; / &nbsp; Lean 4.33.1</span>
-  <div class="links"><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
+  <div class="footer-brand"><strong>Peanis v0.0.3 <span>candidate</span></strong><small>Stock Lean 4.33.1 · an arithmetic-first proof system</small></div>
+  <div class="links"><a href="https://levkropp.github.io/peanlib/">Peanlib ↗</a><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
 </div></footer>
 </body>
 </html>

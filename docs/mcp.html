@@ -6,6 +6,7 @@
   <title>MCP reference · Peanis</title>
   <meta name="description" content="Connect a proof agent to the local checker. Send JSON over stdio, repair proof trees and replay the result against an immutable task.">
   <link rel="icon" type="image/svg+xml" href="peanis.svg">
+  <meta name="theme-color" content="#101722">
   <link rel="stylesheet" href="style.css">
 
   <script src="ui.js" defer></script>
@@ -13,7 +14,7 @@
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="wrap">
-  <a class="brand" href="index.html"><img src="peanis.svg" alt="">Peanis</a>
+  <a class="brand" href="index.html"><img src="peanis.svg" alt=""><span>Peanis<small>Arithmetic proof language</small></span></a>
   <nav aria-label="Documentation">
       <a href="index.html">Overview</a>
       <a href="language.html">Language</a>
@@ -22,7 +23,7 @@
       <a href="verification.html">Verification</a>
       <a href="mcp.html" aria-current="page">MCP</a>
   </nav>
-  <a class="repo" href="https://github.com/levkropp/peanis"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.3-1.4-1.7-1.4-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.5 1 .1-.7.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6.1 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.2.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub ↗</a>
+  <div class="header-actions"><button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme" data-theme-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg><span>Light</span></button><a class="repo" href="https://github.com/levkropp/peanis"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.3-1.4-1.7-1.4-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.5 1 .1-.7.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6.1 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.2.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .8Z"/></svg><span>GitHub</span>↗</a></div>
 </div></header>
 <main id="content" class="wrap layout">
   <aside class="side" aria-label="On this page"><strong>On this page</strong>
@@ -152,8 +153,8 @@ args = [&quot;/absolute/path/to/peanis/mcp/server.mjs&quot;]</pre>
   </article>
 </main>
 <footer><div class="wrap">
-  <span>Peanis v0.0.3 &nbsp; / &nbsp; Lean 4.33.1</span>
-  <div class="links"><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
+  <div class="footer-brand"><strong>Peanis v0.0.3 <span>candidate</span></strong><small>Stock Lean 4.33.1 · an arithmetic-first proof system</small></div>
+  <div class="links"><a href="https://levkropp.github.io/peanlib/">Peanlib ↗</a><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
 </div></footer>
 </body>
 </html>

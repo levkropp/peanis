@@ -34,20 +34,6 @@ const count = groups.reduce((n,[,rs])=>n+rs.length,0)
 const nav = {index:'Overview',language:'Language',library:'Library',analysis:'Analysis',verification:'Verification',mcp:'MCP'}
 const repoIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.3-1.4-1.7-1.4-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.5 1 .1-.7.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6.1 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.2.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .8Z"/></svg>'
 const copyButton = '<button type="button" class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy</span></button>'
-const drawing = `  <div class="drawing" aria-hidden="true">
-    <svg viewBox="0 0 540 390" fill="none">
-      <g stroke="currentColor" stroke-width=".9">
-        <path opacity=".32" d="M25 68H515M25 322H515M143 10V380M397 10V380"/>
-        <path opacity=".45" stroke-dasharray="5 6" d="M270 10V380M25 195H515M77 388 463 2M77 2 463 388"/>
-        <circle cx="270" cy="195" r="158" opacity=".58"/>
-        <circle cx="270" cy="195" r="180" stroke-dasharray="1 5" opacity=".65"/>
-        <path d="M136 68h14m-7-7v14M390 68h14m-7-7v14M136 322h14m-7-7v14M390 322h14m-7-7v14M263 37h14m-7-7v14M263 353h14m-7-7v14M105 195h14m-7-7v14M421 195h14m-7-7v14"/>
-        <path d="M397 68h88M397 68l61-61M442 68a45 45 0 0 0-13.18-31.82"/>
-      </g>
-      <text x="452" y="48" fill="currentColor" font-family="Consolas,monospace" font-size="14">45°</text>
-      <image href="peanis.svg" x="143" y="68" width="254" height="254"/>
-    </svg>
-  </div>`
 const {version,lean} = reference
 function panel(...items) {
   const bar = items.length===1 ? '<span>'+escape(items[0][0])+'</span>' :
@@ -82,6 +68,7 @@ function page(id,title,description,body) {
   <title>${escape(title)} · Peanis</title>
   <meta name="description" content="${escape(description)}">
   <link rel="icon" type="image/svg+xml" href="peanis.svg">
+  <meta name="theme-color" content="#101722">
   <link rel="stylesheet" href="style.css">
   ${id==='analysis'?'<script src="cutoff.js" defer></script>':''}
   <script src="ui.js" defer></script>
@@ -89,16 +76,16 @@ function page(id,title,description,body) {
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="wrap">
-  <a class="brand" href="index.html"><img src="peanis.svg" alt="">Peanis</a>
+  <a class="brand" href="index.html"><img src="peanis.svg" alt=""><span>Peanis<small>Arithmetic proof language</small></span></a>
   <nav aria-label="Documentation">
       ${links}
   </nav>
-  <a class="repo" href="${repo}">${repoIcon}GitHub ↗</a>
+  <div class="header-actions"><button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme" data-theme-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg><span>Light</span></button><a class="repo" href="${repo}">${repoIcon}<span>GitHub</span>↗</a></div>
 </div></header>
 ${body}
 <footer><div class="wrap">
-  <span>Peanis v${version} &nbsp; / &nbsp; Lean ${lean}</span>
-  <div class="links">${link('request.schema.json','JSON Schema')}${link('interface.json','Reference JSON')}${file('AGENTS.md','Agent guide ↗')}<a href="peanis.svg" download>Logo SVG ↓</a></div>
+  <div class="footer-brand"><strong>Peanis v${version} <span>candidate</span></strong><small>Stock Lean ${lean} · an arithmetic-first proof system</small></div>
+  <div class="links">${link('https://levkropp.github.io/peanlib/','Peanlib ↗')}${link('request.schema.json','JSON Schema')}${link('interface.json','Reference JSON')}${file('AGENTS.md','Agent guide ↗')}<a href="peanis.svg" download>Logo SVG ↓</a></div>
 </div></footer>
 </body>
 </html>`)
@@ -120,7 +107,7 @@ function guide(id,title,intro,sections) {
 </main>`)
 }
 
-const lead = 'A proof language for AI agents working in Peano arithmetic and ACA₀. Check each certificate in Lean without classical choice.'
+const lead = 'A proof language for agents working in first-order Peano arithmetic and ACA₀, with task-pinned certificates independently replayable in stock Lean.'
 const openTask = `[
   "pa",
   ["all", ["=", ["+", 0, ["v", 0]], ["v", 0]]],
@@ -136,21 +123,48 @@ Path [2, 2]  ·  Step
 Given  0 + n = n
 Prove  0 + S(n) = S(n)`
 const repair = panel(['Task',openTask,'json'],['Goals',goals],['Proof',completed,'json'],['Tactic',JSON.stringify(example('induction')),'json'])
-page('index','Proofs in arithmetic',lead,`<main id="content" class="wrap">
+
+page('index','Arithmetic with evidence',lead,`<main id="content" class="wrap landing">
 <section class="hero">
-  <div>
-    <h1>Peanis<span class="version">v${version}</span></h1>
-    <p>${lead}</p>
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="signal-dot"></span> Peano arithmetic · proof workbench <span class="version">v${version} candidate</span></div>
+    <h1>Arithmetic<br>with <em>evidence.</em></h1>
+    <p>${lead} Audited core theorem roots use no Lean axioms, including classical choice.</p>
     <div class="actions">
-      <a class="button" href="#start">Get started <span>↓</span></a>
-      <a class="button secondary" href="mcp.html">MCP reference <span>→</span></a>
+      <a class="button" href="#start">Start a proof <span>↓</span></a>
+      <a class="button secondary" href="verification.html">How verification works <span>↗</span></a>
     </div>
+    <div class="hero-caption">Open source &nbsp; / &nbsp; JSON proof trees &nbsp; / &nbsp; Stock Lean replay</div>
   </div>
-${drawing}
+  <div class="hero-board" aria-label="Illustrated proof anatomy">
+    <div class="board-top"><div><span class="board-label">FIG 01 · THE PROOF OBJECT</span><strong>One theorem. An explicit certificate.</strong></div><span class="pill">Example</span></div>
+    <div class="board-grid">
+      <svg class="diagram-lines" viewBox="0 0 480 240" preserveAspectRatio="none" aria-hidden="true"><path d="M240 41 V91 M240 91 H113 V119 M240 91 H367 V119 M113 163 V193 H240 M367 163 V193 H240 V216" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/></svg>
+      <div class="diagram-goal"><span>PINNED PA TASK</span><strong>∀n, 0 + n = n</strong></div>
+      <div class="diagram-branches"><div class="diagram-node"><span>01 / BASE</span><strong>0 + 0 = 0</strong><small>add0</small></div><div class="diagram-node"><span>02 / STEP</span><strong>0 + S(n) = S(n)</strong><small>addS · congrS · hyp</small></div></div>
+      <div class="diagram-result"><span class="signal-dot"></span><span>STOCK KERNEL REPLAY</span><strong>Replay.verified</strong></div>
+    </div>
+    <div class="board-foot"><span>Illustration of the shipped <a href="${source('Examples/zero_add.json')}">zero_add</a> example.</span><a href="#repair">Inspect the proof →</a></div>
+  </div>
+</section>
+<section class="metrics" aria-label="Peanis in numbers">
+  <div><span>01 / THEORIES</span><strong>PA <small>+</small> ACA₀</strong><p>Arithmetic and arithmetic comprehension.</p></div>
+  <div><span>02 / LIBRARY</span><strong>${count}</strong><p>Reusable checked PA lemmas in Peanis.</p></div>
+  <div><span>03 / REPLAY</span><strong>Lean ${lean}</strong><p>Pin the goal, inspect the certificate.</p></div>
+  <div><span>04 / TRUST</span><strong>0 <small>axioms</small></strong><p>Audited core Lean theorem dependencies.</p></div>
+</section>
+<section class="band theory-band" id="theories">
+  <div class="band-heading"><span class="section-no">01 / Foundations</span><h2>Choose the theory, keep the theorem.</h2><p>PA works with numbers. ACA₀ adds sets of numbers and arithmetic comprehension. An accepted ACA₀ proof of a closed first-order conclusion can be transformed into a PA certificate of that exact conclusion.</p><a href="verification.html#conservation" class="textlink">Read conservation theorem →</a></div>
+  <div class="explorer" data-choice="theory">
+    <div class="choice-tabs" aria-label="Proof theory"><button type="button" data-choice-key="pa" aria-pressed="true">PA <span>First order</span></button><button type="button" data-choice-key="aca" aria-pressed="false">ACA₀ <span>Two sorted</span></button></div>
+    <div class="choice-panel" data-choice-panel="pa"><div class="choice-top"><span class="pill">Numbers only</span><span class="choice-code">"pa"</span></div><h3>Peano arithmetic</h3><p>Number variables, zero, successor, addition, multiplication, quantifiers and induction. The certificate checks against one closed arithmetic formula.</p><div class="math-callout">∀n, 0 + n = n</div><a href="${source('Examples/zero_add.json')}">View the actual PA certificate ↗</a></div>
+    <div class="choice-panel" data-choice-panel="aca" hidden><div class="choice-top"><span class="pill amber">Numbers + sets</span><span class="choice-code">"aca0"</span></div><h3>Arithmetical comprehension</h3><p>Set variables and comprehension are available, with arithmetic induction. The conservation transformer removes intermediate set reasoning when the conclusion is closed and first-order.</p><div class="math-callout">ACA₀ proof &nbsp; → &nbsp; same PA conclusion</div><a href="${source('Examples/conservation.json')}">View the actual conservation certificate ↗</a></div>
+    <div class="explorer-caption">Theory comparison · explanatory, not a live verifier.</div>
+  </div>
 </section>
 <section class="band" id="start">
-  <div><h2>Quick start</h2>
-    <p>Install ${link('https://lean-lang.org/install/','Lean with Elan')}, then build the checker and verify <i>0 + n = n</i> against its original PA task. The build also audits the metatheory for axiom dependencies.</p>
+  <div class="band-heading"><span class="section-no">02 / Local CLI</span><h2>Quick start.</h2>
+    <p>Install ${link('https://lean-lang.org/install/','Lean with Elan')}, build the checker, and verify <i>0 + n = n</i> against its original PA task. The build also audits the metatheory for axiom dependencies.</p>
     <a href="language.html" class="textlink">Read the language guide →</a>
   </div>
   ${panel(['Checkout',`git clone ${repo}.git
@@ -162,21 +176,42 @@ lake exe peanis check Examples/zero_add.json
 lake exe peanis self-verify Examples/zero_add.json Examples/holes.json`,'terminal'])}
 </section>
 <section class="band" id="repair">
-  <div><h2>Repair a proof</h2>
-    <p>Each question mark requests a local goal. Inspect the obligations and compare the manual proof with the generated induction proof. The original task stays fixed.</p>
+  <div class="band-heading"><span class="section-no">03 / Interactive example</span><h2>Repair a proof.</h2>
+    <p>Each question mark requests a local goal. Inspect the actual obligations, compare the manual proof with the generated induction proof, and keep the original task fixed.</p>
+    <p class="note">These are examples, not executed in your browser. The task-pinned checker does the verification.</p>
     <a href="mcp.html#tools" class="textlink">Explore the MCP tools →</a>
   </div>
   ${repair}
 </section>
-<section class="band" id="explore">
-  <div><h2>Inside the release</h2><p>Follow one certificate from a reusable arithmetic proof to an independent replay in stock Lean.</p></div>
-  <div class="routes">
-    <a href="library.html"><small>01</small><span><strong>${count} PA lemmas</strong>Search, specialize and reuse checked results.</span><b>↗</b></a>
-    <a href="analysis.html"><small>02</small><span><strong>Explicit error bounds</strong>Set a precision and build a complex series proof.</span><b>↗</b></a>
-    <a href="verification.html#conservation"><small>03</small><span><strong>From ACA₀ to PA</strong>Eliminate set reasoning from arithmetic conclusions.</span><b>↗</b></a>
-    <a href="verification.html#self"><small>04</small><span><strong>PeanisPeanis</strong>Check the checker in the object language.</span><b>↗</b></a>
+<section class="wide-band" id="certificate">
+  <div class="wide-heading"><div><span class="section-no">04 / Certificate lifecycle</span><h2>Every conclusion has a trail.</h2></div><p>Explore what happens from a proposed proof to an independent replay. The checker and the stock Lean kernel, not the browser, establish acceptance.</p></div>
+  <div class="lifecycle" data-choice="lifecycle">
+    <div class="stage-list" aria-label="Certificate lifecycle stages">
+      <button type="button" data-choice-key="task" aria-pressed="true"><span>01</span><strong>Pin the task</strong><small>One formula, one theory</small></button>
+      <button type="button" data-choice-key="expand" aria-pressed="false"><span>02</span><strong>Expand the proof</strong><small>Primitive derivation tree</small></button>
+      <button type="button" data-choice-key="check" aria-pressed="false"><span>03</span><strong>Check the certificate</strong><small>Actual stock Lean gate</small></button>
+      <button type="button" data-choice-key="replay" aria-pressed="false"><span>04</span><strong>Replay independently</strong><small>Inspect the theorem and axioms</small></button>
+    </div>
+    <div class="stage-details">
+      <div class="stage-panel" data-choice-panel="task"><span class="pill">01 / Immutable goal</span><h3>Separate the request from the proof.</h3><p>The original task is a closed formula and theory. A correct proof of a different goal is rejected, even if the proposed proof itself is valid.</p><code>[ "pa", &lt;formula&gt;, "?" ]</code><a href="language.html#request">Task and proof syntax →</a></div>
+      <div class="stage-panel" data-choice-panel="expand" hidden><span class="pill">02 / Untrusted synthesis</span><h3>Macros are not axioms.</h3><p>Library references, rewrites and bounded tactics expand into primitive proof constructors. A tactic failure leaves the task open; a successful suggestion must still pass the checker.</p><code>peanis expand FILE TASK</code><a href="language.html#automation">Read proof search limits →</a></div>
+      <div class="stage-panel" data-choice-panel="check" hidden><span class="pill">03 / Checked judgment</span><h3>Stock Lean verifies the actual certificate.</h3><p>The checker enforces the theory, syntax and accepted derivation. For successful verification require the real response's <code>ok:true</code> and <code>kernel:true</code>. Certificate-specific stock checking is an opt-in route.</p><code>peanis verify FILE TASK</code><a href="verification.html#stock-path">Compare stock verification paths →</a></div>
+      <div class="stage-panel" data-choice-panel="replay" hidden><span class="pill">04 / Portable evidence</span><h3>Re-run the standalone source yourself.</h3><p>The emitted Lean file includes the checker, proof and audited statement. Negative interpretation is unconditional; ordinary export may explicitly require excluded middle. The file is not an independent result until stock Lean checks it.</p><code>lean Replay.lean</code><a href="verification.html#export">Explore export guarantees →</a></div>
+    </div>
   </div>
 </section>
+<section class="wide-band" id="explore">
+  <div class="wide-heading"><div><span class="section-no">05 / Documentation</span><h2>A small foundation, built to extend.</h2></div><p>Read the proof language, explore checked lemmas, and inspect the boundaries of the verifier.</p></div>
+  <div class="route-grid">
+    <a class="route-card" href="library.html"><span>01 / CATALOG</span><strong>${count} PA lemmas</strong><p>Search proofs, specialize terms and inspect dependencies.</p><b>Explore library ↗</b></a>
+    <a class="route-card" href="analysis.html"><span>02 / ANALYSIS</span><strong>Explicit error bounds</strong><p>Explore the actual finite cutoff and construct a complex-series request.</p><b>Open analysis ↗</b></a>
+    <a class="route-card" href="verification.html#conservation"><span>03 / CONSERVATION</span><strong>From ACA₀ to PA</strong><p>Eliminate set reasoning from first-order conclusions.</p><b>Read theorem ↗</b></a>
+    <a class="route-card" href="verification.html#self"><span>04 / REFLECTION</span><strong>PeanisPeanis</strong><p>Check the checker inside the object language, with a precise external theorem.</p><b>Inspect scope ↗</b></a>
+    <a class="route-card hol-card" href="verification.html#hol4"><span>05 / INDEPENDENT RESEARCH</span><strong>HOL4 and CakeML</strong><p>Shared primitive PA decision, HOL soundness and source semantics. Not an executable-correctness claim.</p><b>See trust boundary ↗</b></a>
+    <a class="route-card" href="https://levkropp.github.io/peanlib/"><span>06 / COMPANION PROJECT</span><strong>Peanlib</strong><p>Explore checked Mathlib-to-PA ports and their exact evidence; progress lives in the companion catalog.</p><b>Visit Peanlib ↗</b></a>
+  </div>
+</section>
+<section class="closing-band"><div><span class="section-no">06 / Open source</span><h2>Make the proof inspectable.</h2><p>Read the implementation, follow the source links, or use the agent protocol to repair your next arithmetic task.</p></div><div class="actions"><a class="button" href="${repo}">Source on GitHub ↗</a><a class="button secondary" href="mcp.html">MCP reference →</a></div></section>
 </main>`)
 
 const grammar = Object.entries(reference.syntax).map(([name,rows])=>`
@@ -294,8 +329,8 @@ const demo = `<div class="experiment">
   </div>
   <div class="legend"><span>Exact error <b id="error-value">1/15</b></span><span>Target <b id="target-value">1/2</b></span><span>Cutoff <b id="cutoff-value">14</b></span></div>
   <svg viewBox="0 0 622 249" role="img" aria-label="The maximum coordinate error is one over n plus one. The shaded region begins at the sufficient PA cutoff.">
-    <rect id="cutoff-area" x="94" y="21" width="506" height="186" fill="#e8f5ef"/>
-    <g stroke="#d8dbdf" fill="none">
+    <rect id="cutoff-area" x="94" y="21" width="506" height="186" fill="var(--accent-soft)"/>
+    <g stroke="var(--line)" fill="none">
       <path d="M50 21H600M50 67H600M50 113H600M50 159H600M50 205H600M50 21V205"/>
     </g>
     <g text-anchor="end" class="ticks" fill="currentColor">
@@ -305,10 +340,10 @@ const demo = `<div class="experiment">
       ${[0,35,70,105,140,175].map(t=>'<text x="'+(50+550*t/175)+'" y="228">'+t+'</text>').join('')}
     </g>
     <g fill="none" stroke-width="2">
-      <line id="guide" x1="94" y1="21" x2="94" y2="205" stroke="#247659"/>
-      <line id="threshold" x1="50" y1="44" x2="600" y2="44" stroke="#b65918" stroke-dasharray="7 5"/>
-      <path id="tail-path" stroke="#393bea" stroke-width="2.8" d="${Array.from({length:176},(_,i)=>(i?'L':'M')+(50+550*i/175).toFixed(1)+' '+(21+Math.log2(i+1)*23).toFixed(1)).join(' ')}"/>
-      <circle id="tail-dot" cx="94" cy="111" r="6" fill="#393bea" stroke="white"/>
+      <line id="guide" x1="94" y1="21" x2="94" y2="205" stroke="var(--cyan)"/>
+      <line id="threshold" x1="50" y1="44" x2="600" y2="44" stroke="var(--amber)" stroke-dasharray="7 5"/>
+      <path id="tail-path" stroke="var(--accent)" stroke-width="2.8" d="${Array.from({length:176},(_,i)=>(i?'L':'M')+(50+550*i/175).toFixed(1)+' '+(21+Math.log2(i+1)*23).toFixed(1)).join(' ')}"/>
+      <circle id="tail-dot" cx="94" cy="111" r="6" fill="var(--accent)" stroke="var(--code)"/>
     </g>
   </svg>
   <div class="experiment-end"><span>Terms n · logarithmic error scale</span><button id="set-cutoff" type="button" disabled>Use cutoff</button></div>
@@ -375,6 +410,25 @@ ${terminal('.lake/build/bin/peanis emit Examples/multiples.json > Replay.lean','
 <li>For a top-level ${code('qnear')} or ${code('cnear')}, ${code('Replay.errorBound')} recovers ${link('analysis.html#notation','an explicit integer inequality')} without an excluded-middle parameter.</li>
 <li>${code('Replay.exported')} states the ordinary proposition. Where needed its parameter ${code('em : ∀ P : Prop, P ∨ ¬P')} makes classical recovery explicit. An empty axiom list can accompany a conditional theorem.</li></ul>
 <p>${file('Peanis/Translation.lean',code('roundtrip'))} and ${code('translation_iff')} prove syntactic recovery and semantic equivalence for every formula. ${code('export_correct')} applies this to every accepted proof. Large exports can state both readings via semantic functions of the target. The text printer and JSON parser stay outside those general proofs. The emitted file checks the concrete result.</p>`],
+  ['stock-path','Stock verification paths',`<div class="notice"><span class="pill">Production boundary</span><p>Stock Lean ${lean} remains the authoritative verification path. Candidate v${version} adds optional certificate-specific checking and combined emission; legacy receipt handling remains unchanged.</p></div>
+${table(['Path','Guarantee'],[
+  [code('verify FILE TASK'),'Normal stock checker and existing receipt contract.'],
+  [code('verify-fast FILE TASK'),'Hybrid opt-in: supported larger primitive PA proofs use the certificate-specific stock path; other inputs fall back explicitly.'],
+  [code('verify-checked FILE TASK'),'Forces certificate-specific checking on supported PA inputs.'],
+  [code('verify-emit-checked FILE TASK'),'Returns the stock verification report and decoded emittedSource on success. Replay that source independently.']
+])}
+<p>On a successful certificate-specific stock route, the exact original <code>Replay.verified</code> and five other receipt theorem types are checked with the <code>peanis/checked-pa/v1</code> schema. This is distinct from the experimental direct-derivation-only schema, and distinct from a legacy result. The response identifies the actual engine and matching emission command.</p>
+<p>${file('docs/combined-cli.md','Combined verification and emission ↗')} · ${file('docs/direct-pa.md','Stock receipt trust boundary ↗')}</p>
+<p>Do not replace the independent pinned stock replay with performance benchmarks, a generated source string, or an alternative checker. Native slean or a replacement kernel is not an established production guarantee of this release.</p>`],
+  ['hol4','Independent HOL4 / CakeML',`<div class="notice research"><span class="pill amber">Separate research path</span><p>An optional independent PA development now checks the primitive checker from a shared rule specification. It is not the Peanis production CLI or verification of the official Lean executable.</p></div>
+${table(['Layer','Verified scope'],[
+  ['Independent AST and shared rules','All 13 primitive decision cases and structural transport. In stock Lean, <code>HOLPA.check_exact</code> and <code>acceptance_refinement</code> prove universal agreement with actual Peanis PA acceptance, with zero Lean axioms.'],
+  ['HOL4 soundness','Acceptance implies derivability and natural-number-model validity in HOL. Standard HOL foundations remain trusted; checked theorems have no additional explicit axiom or external/cheat oracle tags.'],
+  ['Canonical wire','A new 31-constructor wire schema and exact decoder decisions bind the actual expected target, including malformed and rejected input. Lean wire-decoder proofs use standard <code>propext</code> metatheory; that is not a PA certificate rule.'],
+  ['CakeML source semantics','Proof-producing translation and modeled source TextIO behavior are checked. This is not a claim of native executable correctness.']
+])}
+<p>The independent checker concerns the primitive first-order PA kernel. It does not verify ACA₀, proof search, library expansion or the conservation transformer. Its wire format is not the historical JSON protocol. Production Peanlib source bridges and receipt replay stay separate.</p>
+<p>${file('verification/hol4/README.md','Read the complete theorem matrix and scope ↗')} · ${file('verification/hol4/lean/SharedPA.lean','Lean shared-rule implementation ↗')}</p>`],
   ['conservation','Conservation',`<p>Use ${code('conserve')} on an accepted ACA₀ certificate whose conclusion has no membership or set quantifiers. Supply a PA task containing the same goal. The result is a primitive PA submission. For example, this source uses comprehension and induction on membership.</p>
 ${terminal('.lake/build/bin/peanis conserve Examples/conservation.json Examples/holes.json > PA.json','.lake/build/bin/peanis verify PA.json Examples/holes.json')}
 ${panel(['Conservation.complete','∀ (p : Form) (d : Proof),\n  accept .aca0 p d → p.firstOrder →\n  ∃ r, eliminate p d = some r ∧ accept .pa p r'])}
