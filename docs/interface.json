@@ -1,6 +1,6 @@
 {
   "name": "peanis",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "lean": "4.33.1",
   "request": [
     "theory",
@@ -114,6 +114,42 @@
     [
       "verify-emit-checked FILE TASK",
       "Verify the task-pinned exact checked proof and return its matching standalone source in emittedSource on success. Retain its actual schema/emitCommand and independently replay the source in stock Lean."
+    ],
+    [
+      "compressed-pack PROOF OUT [auto|raw|brotli]",
+      "Candidate compressed proof byte transport; exclusive output; reports original and packed SHA-256 separately."
+    ],
+    [
+      "compressed-unpack PACK OUT PROOF_SHA256",
+      "Reconstruct exact proof bytes only after external canonical SHA-256, bounds and integrity checks; exclusive output."
+    ],
+    [
+      "check-compressed PACK TASK PROOF_SHA256",
+      "Decode and pin the original task, then use unchanged check; exact existing stdout and exit code."
+    ],
+    [
+      "verify-compressed PACK TASK PROOF_SHA256",
+      "Decode and pin original task, then unchanged ordinary official stock replay. Retain original uncompressed proof SHA-256."
+    ],
+    [
+      "verify-emit-checked-compressed PACK TASK PROOF_SHA256",
+      "Decode and pin original task, then unchanged checked emitter and official stock replay; existing actual receipt schema/emitCommand and stdout preserved."
+    ],
+    [
+      "encode-dag REPLAY OUT",
+      "Untrusted deterministic encoding of existing PA primitive V3 sharing tables into a PC4 direct DAG packet; exclusive output and packet SHA-256."
+    ],
+    [
+      "check-dag PC4 TASK [LIMITS]",
+      "Check direct primitive DAG rows under an independently normalized explicit closed PA task; runtime acceptance is not a standalone kernel replay receipt."
+    ],
+    [
+      "dag-compress PC4 OUT [auto|raw|brotli]",
+      "Compress direct DAG bytes in the independent bounded PNC transport; exclusive output and external packet SHA-256."
+    ],
+    [
+      "check-dag-packed PACK TASK PC4_SHA256 [LIMITS]",
+      "Decode bounded PNC bytes with externally pinned PC4 SHA-256, then call the same direct DAG checker; no legacy proof reconstruction."
     ]
   ],
   "notation": {
