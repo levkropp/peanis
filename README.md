@@ -1,6 +1,6 @@
 <img src="docs/peanis.svg" alt="Peanis" width="78">
 
-# Peanis v0.0.3 candidate
+# Peanis v0.0.4
 
 Peanis is a proof language for agents working in **first-order Peano arithmetic (PA)** and **two-sorted arithmetic with arithmetical comprehension (ACA₀)**. Give it a fixed task and a JSON proof tree. It returns local diagnostics or a finite certificate you can replay in stock Lean.
 
@@ -28,7 +28,7 @@ A complete Peanis submission for the same task fits on one line.
 ["pa",["all",["=",["+",0,["v",0]],["v",0]]],"induction"]
 ```
 
-Run the built executable directly for machine output. It lives at `.lake/build/bin/peanis` or `.lake\build\bin\peanis.exe` on Windows. `peanis help` lists commands, `peanis reference` describes the syntax and `peanis schema` prints [JSON Schema](docs/request.schema.json). The `serve` command accepts one request per line. Node 22 or newer is only needed for MCP, regeneration, and integration tests.
+Run the built executable directly for machine output. It lives at `.lake/build/bin/peanis` or `.lake\build\bin\peanis.exe` on Windows. `peanis help` lists commands, `peanis reference` describes the syntax and `peanis schema` prints [JSON Schema](docs/request.schema.json). The `serve` command accepts one request per line. Node 22 or newer is also required for the optional compressed and direct DAG transport commands, in addition to MCP, regeneration, and integration tests.
 
 ## Fast stock PA verification (opt-in)
 
@@ -42,7 +42,42 @@ not a legacy receipt. Normal `verify` and `emit` retain their historical
 behavior. `verify-checked` forces the exact certificate-specific path on
 supported PA inputs. The older direct-derivation-only option remains an
 experimental separate schema. See [the trust boundary](docs/direct-pa.md).
-Candidate v0.0.3 adds optional [combined task-pinned verification and emission](docs/combined-cli.md). It preserves independent stock standalone replay.
+v0.0.3 introduced optional [combined task-pinned verification and emission](docs/combined-cli.md). It preserves independent stock standalone replay.
+## Direct compressed PA certificates (v0.0.4)
+
+The direct checker operates on shared primitive-proof DAG rows rather than
+reconstructing a repeated `Proof` tree. In stock Lean,
+`Peanis.Compressed.RelativeWire.acceptRelativeBytes_correct` proves that
+acceptance by the pure direct byte checker implies `Derives .pa [] target`,
+with zero axiom dependencies. The target remains an independently supplied
+explicit closed PA task. Existing stock verification and receipt commands
+remain available and unchanged.
+
+```sh
+node -e 'const fs=require("fs"); const t=JSON.parse(fs.readFileSync("Examples/holes.json")); t[2]="?"; fs.writeFileSync("task.json",JSON.stringify(t))'
+lake exe peanis emit-checked Examples/zero_add.json task.json > Replay.lean
+lake exe peanis encode-dag Replay.lean proof.pc4
+lake exe peanis check-dag proof.pc4 task.json
+lake exe peanis dag-compress proof.pc4 proof.pnc brotli
+# Substitute the packetSHA256 printed by encode-dag or dag-compress.
+lake exe peanis check-dag-packed proof.pnc task.json PC4_SHA256
+```
+
+Use a task with the final proof field `"?"`. The encoder is untrusted and
+its output is checked against the external task; transport SHA-256 checks
+are not used as mathematical proof. The direct runtime reports `kernel:false`
+to distinguish it from independent standalone stock replay. The pure checker
+soundness theorem is not a native executable or Brotli codec verification.
+
+On seven actual V3 Peanlib proofs, the measured direct+Brotli transport
+(including all seven headers) was **555,468 bytes versus 12,251,410 bytes**
+of the original high-level proof JSON, a **95.47% aggregate reduction**.
+All seven direct packets were accepted against their original independent
+PA tasks, three with default limits and four using larger explicit syntax
+budgets. This is a measured sample, not a universal ratio, a speedup claim,
+or a proof of a resource bound. See [direct DAG format, limits and trust
+boundary](docs/direct-dag.md) for details and actual workflow.
+
 ## What you can prove and export
 
 | Capability | Try it | Guarantee |

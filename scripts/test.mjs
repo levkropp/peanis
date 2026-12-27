@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import {spawnSync} from 'node:child_process'
 import assert from 'node:assert/strict'
+import {proofShortcut} from './proof-shortcut-scan.mjs'
 
 const root = fileURLToPath(new URL('../',import.meta.url))
 const start = Date.now()
@@ -32,12 +33,12 @@ function inspect(dir) {
     if (entry.isDirectory() && (dir || ['Peanis','Tests'].includes(entry.name))) inspect(p)
     // Replay.lean in the checkout root is a user's ignored export.
     if (entry.isFile() && entry.name.endsWith('.lean') && p!=='Replay.lean') {
-      const forbidden = /\b(?:sorryAx|sorry|admit|native_decide|ofReduceBool|ofReduceNat)\b|Classical\.choice|^\s*(?:axiom|unsafe)\b/m
-      const hit=read(p).match(forbidden)
+      const hit=proofShortcut(p,read(p))
       assert.ok(!hit,'Disallowed proof shortcut in '+p+' '+(hit?.[0]??''))
     }
   }
 }
+node('scripts/test-proof-shortcut-scan.mjs')
 inspect('')
 assert.ok(run('lean',['--version'],true).includes('version '+lean+','),'Unexpected Lean toolchain')
 for (const name of ['arithmetic','analysis','pp-generate','interface']) node('scripts/'+name+'.mjs','--check')

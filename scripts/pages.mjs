@@ -86,7 +86,7 @@ function page(id,title,description,body) {
 </div></header>
 ${body}
 <footer><div class="wrap">
-  <div class="footer-brand"><strong>Peanis v${version} <span>candidate</span></strong><small>Stock Lean ${lean} · an arithmetic-first proof system</small></div>
+  <div class="footer-brand"><strong>Peanis v${version} <span>released</span></strong><small>Stock Lean ${lean} · an arithmetic-first proof system</small></div>
   <div class="links">${link('https://levkropp.github.io/peanlib/','Peanlib ↗')}${link('request.schema.json','JSON Schema')}${link('interface.json','Reference JSON')}${file('AGENTS.md','Agent guide ↗')}<a href="peanis.svg" download>Logo SVG ↓</a></div>
 </div></footer>
 </body>
@@ -144,7 +144,7 @@ const drawing = `  <div class="drawing classic-drawing" aria-hidden="true">
 page('index','Proofs in arithmetic',lead,`<main id="content" class="wrap classic-home">
 <section class="hero classic-hero">
   <div>
-    <h1>Peanis<span class="version">v${version} candidate</span></h1>
+    <h1>Peanis<span class="version">v${version} released</span></h1>
     <p>A proof language for AI agents working in Peano arithmetic and ACA₀. Check each certificate in stock Lean without classical choice.</p>
     <div class="actions">
       <a class="button" href="#start">Get started <span>↓</span></a>
@@ -380,15 +380,17 @@ ${terminal('.lake/build/bin/peanis emit Examples/multiples.json > Replay.lean','
 <li>For a top-level ${code('qnear')} or ${code('cnear')}, ${code('Replay.errorBound')} recovers ${link('analysis.html#notation','an explicit integer inequality')} without an excluded-middle parameter.</li>
 <li>${code('Replay.exported')} states the ordinary proposition. Where needed its parameter ${code('em : ∀ P : Prop, P ∨ ¬P')} makes classical recovery explicit. An empty axiom list can accompany a conditional theorem.</li></ul>
 <p>${file('Peanis/Translation.lean',code('roundtrip'))} and ${code('translation_iff')} prove syntactic recovery and semantic equivalence for every formula. ${code('export_correct')} applies this to every accepted proof. Large exports can state both readings via semantic functions of the target. The text printer and JSON parser stay outside those general proofs. The emitted file checks the concrete result.</p>`],
-  ['stock-path','Stock verification paths',`<div class="notice"><span class="pill">Production boundary</span><p>Stock Lean ${lean} remains the authoritative verification path. Candidate v${version} adds optional certificate-specific checking and combined emission; legacy receipt handling remains unchanged.</p></div>
+  ['stock-path','Stock verification paths',`<div class="notice"><span class="pill">Production boundary</span><p>Stock Lean ${lean} remains the authoritative verification path. v0.0.3 introduced optional certificate-specific stock checking and combined emission. v0.0.4 adds opt-in direct DAG checking; legacy stock receipt handling remains unchanged.</p></div>
 ${table(['Path','Guarantee'],[
   [code('verify FILE TASK'),'Normal stock checker and existing receipt contract.'],
   [code('verify-fast FILE TASK'),'Hybrid opt-in: supported larger primitive PA proofs use the certificate-specific stock path; other inputs fall back explicitly.'],
   [code('verify-checked FILE TASK'),'Forces certificate-specific checking on supported PA inputs.'],
-  [code('verify-emit-checked FILE TASK'),'Returns the stock verification report and decoded emittedSource on success. Replay that source independently.']
+  [code('verify-emit-checked FILE TASK'),'Returns the stock verification report and decoded emittedSource on success. Replay that source independently.'],
+  [code('check-dag PC4 TASK [LIMITS]'),'Direct primitive PA DAG runtime checking against a separate task. Reports kernel:false; not a standalone stock replay receipt.']
 ])}
 <p>On a successful certificate-specific stock route, the exact original <code>Replay.verified</code> and five other receipt theorem types are checked with the <code>peanis/checked-pa/v1</code> schema. This is distinct from the experimental direct-derivation-only schema, and distinct from a legacy result. The response identifies the actual engine and matching emission command.</p>
 <p>${file('docs/combined-cli.md','Combined verification and emission ↗')} · ${file('docs/direct-pa.md','Stock receipt trust boundary ↗')}</p>
+<p>For v0.0.4, the pure direct byte checker has a zero-axiom stock-Lean theorem from accepted bytes to a PA derivation. The compiled runtime and optional bounded Brotli transport are a separate execution boundary; they do not verify the native executable. ${file('docs/direct-dag.md','Direct DAG format, limits and trust boundary ↗')}.</p>
 <p>Do not replace the independent pinned stock replay with performance benchmarks, a generated source string, or an alternative checker. Native slean or a replacement kernel is not an established production guarantee of this release.</p>`],
   ['hol4','Independent HOL4 / CakeML',`<div class="notice research"><span class="pill amber">Separate research path</span><p>An optional independent PA development now checks the primitive checker from a shared rule specification. It is not the Peanis production CLI or verification of the official Lean executable.</p></div>
 ${table(['Layer','Verified scope'],[

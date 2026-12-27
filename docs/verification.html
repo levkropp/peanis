@@ -37,7 +37,7 @@
     <a href="#research">RH research</a>
   </aside>
   <article>
-    <p class="kicker">Peanis / v0.0.3</p>
+    <p class="kicker">Peanis / v0.0.4</p>
     <h1>Verification</h1>
     <p class="lead">Follow the proof from JSON to a primitive certificate, a theorem in Lean and an independent computation of the checker.</p>
     <section id="kernel"><h2>What is checked</h2>
@@ -70,14 +70,16 @@
 <p><a href="https://github.com/levkropp/peanis/blob/main/Peanis/Translation.lean"><code>roundtrip</code></a> and <code>translation_iff</code> prove syntactic recovery and semantic equivalence for every formula. <code>export_correct</code> applies this to every accepted proof. Large exports can state both readings via semantic functions of the target. The text printer and JSON parser stay outside those general proofs. The emitted file checks the concrete result.</p>
 </section>
 <section id="stock-path"><h2>Stock verification paths</h2>
-<div class="notice"><span class="pill">Production boundary</span><p>Stock Lean 4.33.1 remains the authoritative verification path. Candidate v0.0.3 adds optional certificate-specific checking and combined emission; legacy receipt handling remains unchanged.</p></div>
+<div class="notice"><span class="pill">Production boundary</span><p>Stock Lean 4.33.1 remains the authoritative verification path. v0.0.3 introduced optional certificate-specific stock checking and combined emission. v0.0.4 adds opt-in direct DAG checking; legacy stock receipt handling remains unchanged.</p></div>
 <table class=""><thead><tr><th scope="col">Path</th><th scope="col">Guarantee</th></tr></thead>
   <tbody><tr><td><code>verify FILE TASK</code></td><td>Normal stock checker and existing receipt contract.</td></tr>
   <tr><td><code>verify-fast FILE TASK</code></td><td>Hybrid opt-in: supported larger primitive PA proofs use the certificate-specific stock path; other inputs fall back explicitly.</td></tr>
   <tr><td><code>verify-checked FILE TASK</code></td><td>Forces certificate-specific checking on supported PA inputs.</td></tr>
-  <tr><td><code>verify-emit-checked FILE TASK</code></td><td>Returns the stock verification report and decoded emittedSource on success. Replay that source independently.</td></tr></tbody></table>
+  <tr><td><code>verify-emit-checked FILE TASK</code></td><td>Returns the stock verification report and decoded emittedSource on success. Replay that source independently.</td></tr>
+  <tr><td><code>check-dag PC4 TASK [LIMITS]</code></td><td>Direct primitive PA DAG runtime checking against a separate task. Reports kernel:false; not a standalone stock replay receipt.</td></tr></tbody></table>
 <p>On a successful certificate-specific stock route, the exact original <code>Replay.verified</code> and five other receipt theorem types are checked with the <code>peanis/checked-pa/v1</code> schema. This is distinct from the experimental direct-derivation-only schema, and distinct from a legacy result. The response identifies the actual engine and matching emission command.</p>
 <p><a href="https://github.com/levkropp/peanis/blob/main/docs/combined-cli.md">Combined verification and emission ↗</a> · <a href="https://github.com/levkropp/peanis/blob/main/docs/direct-pa.md">Stock receipt trust boundary ↗</a></p>
+<p>For v0.0.4, the pure direct byte checker has a zero-axiom stock-Lean theorem from accepted bytes to a PA derivation. The compiled runtime and optional bounded Brotli transport are a separate execution boundary; they do not verify the native executable. <a href="https://github.com/levkropp/peanis/blob/main/docs/direct-dag.md">Direct DAG format, limits and trust boundary ↗</a>.</p>
 <p>Do not replace the independent pinned stock replay with performance benchmarks, a generated source string, or an alternative checker. Native slean or a replacement kernel is not an established production guarantee of this release.</p>
 </section>
 <section id="hol4"><h2>Independent HOL4 / CakeML</h2>
@@ -145,7 +147,7 @@
   </article>
 </main>
 <footer><div class="wrap">
-  <div class="footer-brand"><strong>Peanis v0.0.3 <span>candidate</span></strong><small>Stock Lean 4.33.1 · an arithmetic-first proof system</small></div>
+  <div class="footer-brand"><strong>Peanis v0.0.4 <span>released</span></strong><small>Stock Lean 4.33.1 · an arithmetic-first proof system</small></div>
   <div class="links"><a href="https://levkropp.github.io/peanlib/">Peanlib ↗</a><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
 </div></footer>
 </body>

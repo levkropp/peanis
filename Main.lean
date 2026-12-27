@@ -1,4 +1,5 @@
 import Peanis.Protocol
+import Peanis.DAG.CLI
 import Peanis.Interface
 import Peanis.Self.Export
 
@@ -161,7 +162,43 @@ def showResult (value : Except String Json) : IO UInt32 := do
     IO.println (Json.mkObj [("ok", false), ("error", e)]).compress
     return 1
 
+/-- Bounded compressed storage transport. No changes to `respond`, parsing,
+    task pins, checker, emitter or stock replay. Child stdout/stderr inherited
+    byte-for-byte, and the child exit code returned unchanged. -/
+def compressedTransport (args : List String) : IO UInt32 := do
+  try
+    let exe ← IO.appPath
+    let some root := exe.parent >>= (·.parent) >>= (·.parent) >>= (·.parent)
+      | throw (IO.userError "cannot locate Peanis checkout for compressed transport")
+    let script := root / "scripts" / "compressed-proof-cli.mjs"
+    let child ← IO.Process.spawn {cmd := "node", args := (#[script.toString, exe.toString] ++ args.toArray), stdin := .null, stdout := .inherit, stderr := .inherit}
+    child.wait
+  catch e =>
+    IO.println (Json.mkObj [("ok",false),("error",toString e)]).compress
+    return 2
+
+def directDAGTransport (args : List String) : IO UInt32 := do
+  try
+    let exe ← IO.appPath
+    let some root := exe.parent >>= (·.parent) >>= (·.parent) >>= (·.parent)
+      | throw (IO.userError "cannot locate Peanis checkout for direct DAG transport")
+    let script := root / "scripts" / "direct-dag-cli.mjs"
+    let child ← IO.Process.spawn {cmd := "node", args := (#[script.toString, exe.toString] ++ args.toArray), stdin := .null, stdout := .inherit, stderr := .inherit}
+    child.wait
+  catch e =>
+    IO.println (Json.mkObj [("ok",false),("kernel",false),("engine","direct-dag-runtime"),("error",toString e)]).compress
+    return 2
+
 def main (args : List String) : IO UInt32 := do
+  if ["encode-dag","dag-compress","check-dag-packed"].contains (args.headD "") then
+    return ← directDAGTransport args
+  if args.headD "" == "check-dag" then
+    match args with
+    | [_, packet, task] => return ← Peanis.DAG.CLI.fileCheck packet task
+    | [_, packet, task, limits] => return ← Peanis.DAG.CLI.fileCheck packet task (some limits)
+    | _ => IO.println "{\"ok\":false,\"error\":\"expected_check_dag_packet_task_optional_limits\"}"; return 2
+  if ["compressed-pack", "compressed-unpack", "check-compressed", "verify-compressed", "verify-emit-checked-compressed"].contains (args.headD "") then
+    return ← compressedTransport args
   match args with
   | ["checker"] => showChecker false
   | ["checker","form"] => showChecker true

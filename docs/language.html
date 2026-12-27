@@ -35,7 +35,7 @@
     <a href="#examples">Examples</a>
   </aside>
   <article>
-    <p class="kicker">Peanis / v0.0.3</p>
+    <p class="kicker">Peanis / v0.0.4</p>
     <h1>Language &amp; CLI</h1>
     <p class="lead">Keep a fixed theorem in one file. Submit a JSON proof tree in another. Each hole returns a goal, a context and the path to replace.</p>
     <section id="request"><h2>Request</h2>
@@ -215,7 +215,16 @@ Prove  0 + S(n) = S(n)</pre>
   <tr><td><code>emit-fast FILE TASK</code></td><td>Emit the deterministic hybrid route; if verify-fast falls back, use the response's emitCommand instead.</td></tr>
   <tr><td><code>verify-checked FILE TASK</code></td><td>Force experimental exact certificate-specific stock receipt for supported PA proofs, with labelled legacy fallback.</td></tr>
   <tr><td><code>emit-checked FILE TASK</code></td><td>Emit standalone certificate-specific exact proof when supported; otherwise unchanged legacy source.</td></tr>
-  <tr><td><code>verify-emit-checked FILE TASK</code></td><td>Verify the task-pinned exact checked proof and return its matching standalone source in emittedSource on success. Retain its actual schema/emitCommand and independently replay the source in stock Lean.</td></tr></tbody></table>
+  <tr><td><code>verify-emit-checked FILE TASK</code></td><td>Verify the task-pinned exact checked proof and return its matching standalone source in emittedSource on success. Retain its actual schema/emitCommand and independently replay the source in stock Lean.</td></tr>
+  <tr><td><code>compressed-pack PROOF OUT [auto|raw|brotli]</code></td><td>Candidate compressed proof byte transport; exclusive output; reports original and packed SHA-256 separately.</td></tr>
+  <tr><td><code>compressed-unpack PACK OUT PROOF_SHA256</code></td><td>Reconstruct exact proof bytes only after external canonical SHA-256, bounds and integrity checks; exclusive output.</td></tr>
+  <tr><td><code>check-compressed PACK TASK PROOF_SHA256</code></td><td>Decode and pin the original task, then use unchanged check; exact existing stdout and exit code.</td></tr>
+  <tr><td><code>verify-compressed PACK TASK PROOF_SHA256</code></td><td>Decode and pin original task, then unchanged ordinary official stock replay. Retain original uncompressed proof SHA-256.</td></tr>
+  <tr><td><code>verify-emit-checked-compressed PACK TASK PROOF_SHA256</code></td><td>Decode and pin original task, then unchanged checked emitter and official stock replay; existing actual receipt schema/emitCommand and stdout preserved.</td></tr>
+  <tr><td><code>encode-dag REPLAY OUT</code></td><td>Untrusted deterministic encoding of existing PA primitive V3 sharing tables into a PC4 direct DAG packet; exclusive output and packet SHA-256.</td></tr>
+  <tr><td><code>check-dag PC4 TASK [LIMITS]</code></td><td>Check direct primitive DAG rows under an independently normalized explicit closed PA task; runtime acceptance is not a standalone kernel replay receipt.</td></tr>
+  <tr><td><code>dag-compress PC4 OUT [auto|raw|brotli]</code></td><td>Compress direct DAG bytes in the independent bounded PNC transport; exclusive output and external packet SHA-256.</td></tr>
+  <tr><td><code>check-dag-packed PACK TASK PC4_SHA256 [LIMITS]</code></td><td>Decode bounded PNC bytes with externally pinned PC4 SHA-256, then call the same direct DAG checker; no legacy proof reconstruction.</td></tr></tbody></table>
 <p>In file commands TASK pins the expanded formula and theory. For <code>conserve</code> use a PA task for the output. For <code>reflect</code> pin the original input. The returned statement is a new ACA₀ task. See <a href="verification.html">verification</a>.</p>
 <p>Exit 0 indicates success, 1 a rejection, and 2 usage or I/O trouble. <code>serve</code> reads and writes one JSON value per line and exits 0 on EOF. Inspect each reply separately. For <code>verify</code> and <code>self-verify</code>, require both <code>ok:true</code> and <code>kernel:true</code>.</p>
 </section>
@@ -416,7 +425,7 @@ Prove  0 + S(n) = S(n)</pre>
   </article>
 </main>
 <footer><div class="wrap">
-  <div class="footer-brand"><strong>Peanis v0.0.3 <span>candidate</span></strong><small>Stock Lean 4.33.1 · an arithmetic-first proof system</small></div>
+  <div class="footer-brand"><strong>Peanis v0.0.4 <span>released</span></strong><small>Stock Lean 4.33.1 · an arithmetic-first proof system</small></div>
   <div class="links"><a href="https://levkropp.github.io/peanlib/">Peanlib ↗</a><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
 </div></footer>
 </body>

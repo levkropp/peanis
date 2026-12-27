@@ -5,6 +5,12 @@ import Tests.Direct
 import Tests.DirectData
 import Tests.Checked
 import Tests.Combined
+import Tests.DAG.InferredTests
+import Tests.DAG.WireTests
+import Tests.DAG.RelativeTests
+import Tests.DAG.RuleTests
+import Tests.DAG.CLI
+import Tests.DAG.Audit
 
 open Peanis Peanis.Protocol Lean
 
