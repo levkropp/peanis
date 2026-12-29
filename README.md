@@ -168,3 +168,9 @@ The proposed [PA task](Examples/mertens.json) is motivated by the [Mertens crite
 ```
 
 [Mertens.lean](Peanis/Mertens.lean) proves that the proposed encoding is closed and first-order. Its finite sequence coding, Möbius function, summation, powers and equivalence to analytic RH still need correctness proofs. Those are separate obligations from finding a certificate. The analysis library provides initial estimates for that work.
+
+## License
+
+Peanis is licensed under the [Apache License, Version 2.0](LICENSE).
+The separately installed Lean, HOL4, CakeML and Poly/ML toolchains retain
+their respective upstream licenses.
