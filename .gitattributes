@@ -4,3 +4,7 @@
 verification/hol4/** -text
 verification/hol4/evidence/** whitespace=-blank-at-eol,-blank-at-eof
 verification/hol4/application/peanisTextIOSpecScript.sml whitespace=-blank-at-eof
+
+# Preserve the exact source and audit bytes of the separately pinned metatheory.
+formalization/conpa/** -text whitespace=cr-at-eol,-blank-at-eof
+formalization/conpa/evidence/** whitespace=-blank-at-eol,-blank-at-eof

@@ -10,6 +10,8 @@ For reusable PA lemmas and an evidence-aware Mathlib-to-PA port, see the compani
 
 For an optional independent PA formalization, see [HOL4 / CakeML verification](verification/hol4/README.md): shared primitive checker rules, universal stock-Lean acceptance equivalence, HOL4 PA soundness, and actual CakeML source semantics. This is separate from the stock verification path and does not claim correctness of a native executable.
 
+For the machine-checked first-order consistency bridge, see [Con(PA) and Gödel's second incompleteness theorem](formalization/conpa/README.md). Stock Lean proves that the literal Peanis PA checker consistency sentence is not derivable in Peanis PA. This external metatheorem uses Lean's standard axioms in a separately pinned Lean 4.37.1 / Foundation companion; it adds no axiom or dependency to the main Peanis language or checker.
+
 ## First replay
 
 Install the toolchain in [lean-toolchain](lean-toolchain), Lean 4.33.1 with Lake. There are no Mathlib or other package dependencies. From the checkout root run

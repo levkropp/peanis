@@ -1,0 +1,153 @@
+{
+  "publicPeanisCommit": "152a31c5654e54be05be78bb7051926ab29c3ff3",
+  "method": "Exact raw Git object bytes, no normalization",
+  "same": [
+    {
+      "path": "Peanis/Analysis.lean",
+      "sha256": "e817aeb846d92f6d03e9207da056dc7cc3ac34a88000134728d41caebeeaff08"
+    },
+    {
+      "path": "Peanis/Conservation/Substitution.lean",
+      "sha256": "8a378a0664f9f255f2a895888765a67dc9b14e6ae0d41b2d27c7f1bb5bf088bf"
+    },
+    {
+      "path": "Peanis/Correctness.lean",
+      "sha256": "032e5a1f85bee6ef281afa554dc573d8ee9402650ed99c27b8b571cf1c9fe4f8"
+    },
+    {
+      "path": "Peanis/Kernel.lean",
+      "sha256": "0bca8b9ee6df88c7865f80aed07fd3558f840e266c5d2f8f9f6e71c21b4934b7"
+    },
+    {
+      "path": "Peanis/Model.lean",
+      "sha256": "13a537dc422fe96677ad51d28b8acf7c46a4f7885460bd2e52015a7c55a7d9c7"
+    },
+    {
+      "path": "Peanis/Self/Coding.lean",
+      "sha256": "d4f617408141150b0193361747e82307867b724f4964399caa7eda89b6f535df"
+    },
+    {
+      "path": "Peanis/Self/Complete.lean",
+      "sha256": "85aff309a0008eda3ab28d8025d8b7e3b7cf08d375b3dd64d9c7084f02a32b1a"
+    },
+    {
+      "path": "Peanis/Self/Encoding.lean",
+      "sha256": "62a9e966f0bb11fb61170a73d42c056658c2a79a470db15abf29f5cd74c063a2"
+    },
+    {
+      "path": "Peanis/Self/Finite.lean",
+      "sha256": "e8895b99b0f7705ef8b737fc49ca87b572bd54ff579d374c5e44fb85c5d43da6"
+    },
+    {
+      "path": "Peanis/Self/Horn.lean",
+      "sha256": "3f4871c1667d0e6d339b111b69572387596bb68dfbd7dbf09caa589dc1b27985"
+    },
+    {
+      "path": "Peanis/Self/Lift.lean",
+      "sha256": "a210653b1880032bb765b7c3358433a22600c05ccc3dc2c73b45f93fb49e6bb1"
+    },
+    {
+      "path": "Peanis/Self/Program.lean",
+      "sha256": "12c1f7bbf51560dead8a30d7448fa325335f7f3984a2bcf5f3712c5ad74da3be"
+    },
+    {
+      "path": "Peanis/Self/Realize.lean",
+      "sha256": "aa48ef9648cd1805f9eb07daf091698e170af5efa08eb914b6a3939f52fc6a29"
+    },
+    {
+      "path": "Peanis/Self/Relations.lean",
+      "sha256": "623a37f971d9b31ab36f819433477057072d8658b0eacb511cc86f36ed8f9fc3"
+    },
+    {
+      "path": "Peanis/Self/Represent.lean",
+      "sha256": "f3521ea1560cff316563e3283ad11b61238d67a6fc5c7a1846f963905a29e476"
+    },
+    {
+      "path": "Peanis/Self/Scope.lean",
+      "sha256": "ad292a4061519fea5d5bcf07a3f5b51e7bf05e22ba87ceff77cde3f125476e59"
+    },
+    {
+      "path": "Peanis/Self/Sound.lean",
+      "sha256": "e3d5125e3b3d984bc4a6a1483bcb64f8bc99ed502d8e82899d8ed56466e2cad6"
+    },
+    {
+      "path": "Peanis/Self/Substitution.lean",
+      "sha256": "a888eeba7617b0566c78b6ed6188f7ef2500bd75d68dba4f0435cc3f67f64c96"
+    },
+    {
+      "path": "Peanis/Self/Terms.lean",
+      "sha256": "34fed8e89cce0843e759d687bbaa9fcbb38f015de2f3669906e9672e28758fa2"
+    },
+    {
+      "path": "Peanis/Self.lean",
+      "sha256": "0e7b3d9efdf1b6b9a190873d7c4ea7da9d31abdbfeee8bcd42ae10796e15494c"
+    },
+    {
+      "path": "Peanis/Syntax.lean",
+      "sha256": "01ce16266384cded3aaac44baf0328ac3c55fd9808473d88dbc4c0c646ea6f7b"
+    },
+    {
+      "path": "Peanis/Translation.lean",
+      "sha256": "5a1b063d1cf6b07a9d6c9e741a0a278a85efd6b9896deef4569cfceb5c26a945"
+    }
+  ],
+  "different": [],
+  "firstOrderFilesAbsentFromPublic": [
+    {
+      "path": "Peanis/Self/FirstOrderArbitraryModel.lean",
+      "sha256": "f13399170a4fb0a5fa60b39b5429419515e89d86365ef846a8d57f324814a7c0"
+    },
+    {
+      "path": "Peanis/Self/FirstOrderArbitrarySound.lean",
+      "sha256": "e4cbe86478db6176632164e729ccb370cdc0fad7f7dc609683b22377d866772d"
+    },
+    {
+      "path": "Peanis/Self/FirstOrderTrace.lean",
+      "sha256": "8c729e1a9b6bc39e10e0f26bb081592bd189abccecf92ead83adfac81e24e106"
+    },
+    {
+      "path": "Peanis/Self/FirstOrderTraceBetaPack.lean",
+      "sha256": "bb1d004ee040e5a5a16752b9f235bbe86dc7dadee9d79e6d38b761cdbd85a903"
+    },
+    {
+      "path": "Peanis/Self/FirstOrderTraceCommit.lean",
+      "sha256": "d9c8dda209e6cc3ea5346c83c9819b0ba4430a6b4433ef4689f11d442bb922c3"
+    },
+    {
+      "path": "Peanis/Self/FirstOrderTraceComplete.lean",
+      "sha256": "4972b1fc5a2b4358fd9b118c12ecefddafa31e5526aeb11c0ad8db1ad098451a"
+    },
+    {
+      "path": "Peanis/Self/FirstOrderTraceCRT.lean",
+      "sha256": "0895af037fb1edcf82a2431f0d47f290e623894d2b4a5f414924e251010c771c"
+    },
+    {
+      "path": "Peanis/Self/FirstOrderTracePending.lean",
+      "sha256": "9ce277e906c23188bf2eff71f1f90aac1d9db6e8fe2d1fc58b610490ebf6ef49"
+    },
+    {
+      "path": "Peanis/Self/FirstOrderTraceReader.lean",
+      "sha256": "d6d8517e4a7e3679188539e5872f0fab7e7efc0eff96e1d48f993797f13322a2"
+    },
+    {
+      "path": "Peanis/Self/FirstOrderTraceReaderPack.lean",
+      "sha256": "707c8bd8d4b5f41c23f40ae238a85326888e49456ebe1802a8a3296c888e1c41"
+    },
+    {
+      "path": "Peanis/Self/FirstOrderTraceSemantic.lean",
+      "sha256": "b26cbf317a7ac15f685764c7e1fdf904280b33e5ea434167c493cedb888995a3"
+    },
+    {
+      "path": "Peanis/Self/FirstOrderTraceSemanticBase.lean",
+      "sha256": "4b9b025306bfda176329836a9acc6f85d1dbe17223ed62ae1c481501a91a45bc"
+    },
+    {
+      "path": "Peanis/Self/FirstOrderTraceSound.lean",
+      "sha256": "21d2db348e0406f17b98abe02e911a146a6c7d6276e7ef95b67bbb879472d5c5"
+    },
+    {
+      "path": "Peanis/Self/FirstOrderTraceSyntax.lean",
+      "sha256": "b243086729eed5e75c042f152e1ec5af535a35677ae1c88c31183436a6fdac23"
+    }
+  ]
+}

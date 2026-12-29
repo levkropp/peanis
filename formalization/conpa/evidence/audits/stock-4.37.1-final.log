@@ -1,0 +1,11 @@
+'PeanisBridge.TraceGodelII.canonicalBotTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeanisBridge.TraceGodelII.boundedConCanonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeanisBridge.TraceGodelII.weakBaseConsistencyImplication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeanisBridge.TraceGodelII.peanisConPAUnprovableWithConsistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PeanisBridge.TraceGodelII.peanisConPAUnprovable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PeanisBridge.TraceGodelII.peanisConPAUnprovable :
+  ┬¼Peanis.Derives Peanis.Theory.pa [] Peanis.Self.FirstOrderTrace.Formula.conPA
+PeanisBridge.TraceGodelII.weakBaseConsistencyImplication :
+  ≡¥ù£≡¥Ü║Γéü Γèó PeanisBridge.closedTau Peanis.Self.FirstOrderTrace.Formula.conPA ≡ƒíÆ Γåæ(FFL.FirstOrder.Theory.consistent ≡¥ùú≡¥ùö)

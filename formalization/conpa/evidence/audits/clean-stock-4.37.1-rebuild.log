@@ -1,0 +1,442 @@
+Rebuilding Peanis.Syntax
+Rebuilding Peanis.Kernel
+Rebuilding Peanis.Self.FirstOrderArbitraryModel
+Rebuilding Peanis.Self.FirstOrderArbitrarySound
+Rebuilding PeanisBridge.Tau
+formalization/conpa/bridge-src/PeanisBridge/Tau.lean:33:0: warning: Definition `PeanisBridge.structureOf` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+Rebuilding PeanisBridge.PAModel
+formalization/conpa/bridge-src/PeanisBridge/PAModel.lean:25:16: warning: This simp argument is unused:
+  e
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rhoOf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+formalization/conpa/bridge-src/PeanisBridge/PAModel.lean:33:2: warning: Try this: 
+  letI╠╡
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+formalization/conpa/bridge-src/PeanisBridge/PAModel.lean:34:2: warning: Try this: 
+  letI╠╡
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+formalization/conpa/bridge-src/PeanisBridge/PAModel.lean:47:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Arithmetic.add_comm, Arithmetic.add_zero']
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+formalization/conpa/bridge-src/PeanisBridge/PAModel.lean:69:2: warning: Try this: 
+  letI╠╡
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Rebuilding PeanisBridge.TraceBounds
+'PeanisBridge.TraceBounds.addWitnessBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeanisBridge.TraceBounds.addWitnessLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeanisBridge.TraceBounds.succWitnessLT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeanisBridge.TraceBounds.betaBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeanisBridge.TraceBounds.cellWitnessBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeanisBridge.TraceBounds.rowWitnessBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rebuilding PeanisBridge.TraceBoundedSyntax
+'PeanisBridge.TraceBoundedSyntax.addBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeanisBridge.TraceBoundedSyntax.betaBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeanisBridge.TraceBoundedSyntax.addBounded_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeanisBridge.TraceBoundedSyntax.betaBounded_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rebuilding Peanis.Model
+Rebuilding Peanis.Analysis
+Rebuilding Peanis.Self.Coding
+Rebuilding Peanis.Self.Horn
+Rebuilding Peanis.Self.Program
+Rebuilding Peanis.Self.Scope
+Rebuilding Peanis.Self.Finite
+Rebuilding Peanis.Self.Substitution
+Rebuilding Peanis.Self.Encoding
+Rebuilding Peanis.Self.Relations
+Rebuilding Peanis.Self.Realize
+Rebuilding Peanis.Self.Sound
+Rebuilding Peanis.Self.Lift
+Rebuilding Peanis.Self.Complete
+Rebuilding Peanis.Correctness
+Rebuilding Peanis.Translation
+Rebuilding Peanis.Self
+Rebuilding Peanis.Conservation.Substitution
+Rebuilding Peanis.Self.Terms
+Rebuilding Peanis.Self.Represent
+Rebuilding Peanis.Self.FirstOrderTrace
+Rebuilding Peanis.Self.FirstOrderTraceSyntax
+'Peanis.Self.FirstOrderTrace.programRuleCount' does not depend on any axioms
+'Peanis.Self.FirstOrderTrace.programBindWidth' does not depend on any axioms
+'Peanis.Self.FirstOrderTrace.programPremWidth' does not depend on any axioms
+'Peanis.Self.FirstOrderTrace.programRowWidth' does not depend on any axioms
+'Peanis.Self.FirstOrderTrace.traceOpen_scoped' does not depend on any axioms
+'Peanis.Self.FirstOrderTrace.traceOpen_firstOrder' does not depend on any axioms
+'Peanis.Self.FirstOrderTrace.conPA_scoped' does not depend on any axioms
+'Peanis.Self.FirstOrderTrace.conPA_firstOrder' does not depend on any axioms
+Rebuilding PeanisBridge.TraceBoundedGenerator
+Rebuilding PeanisBridge.TraceBoundedAgreement
+Rebuilding PeanisBridge.TraceConBounded
+Rebuilding PeanisBridge.TraceProofSigma
+Rebuilding PeanisBridge.TraceModelRelation
+Rebuilding PeanisBridge.TraceModelCRT
+formalization/conpa/bridge-src/PeanisBridge/TraceModelCRT.lean:238:55: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [add_comm]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Rebuilding PeanisBridge.TraceModelRepack
+Rebuilding PeanisBridge.TraceRowPreserve
+Rebuilding PeanisBridge.TraceRowAssembler
+Rebuilding PeanisBridge.TracePrefixConcat
+formalization/conpa/bridge-src/PeanisBridge/TracePrefixConcat.lean:28:52: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/PeanisBridge/TracePrefixConcat.lean:38:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+Rebuilding PeanisBridge.TraceHasAtom
+Rebuilding Peanis.Self.FirstOrderTraceReader
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceReader.lean:98:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceReader.lean:103:9: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+Rebuilding Peanis.Self.FirstOrderTraceSemanticBase
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceSemanticBase.lean:64:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d╠╡i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡d╠▓i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceSemanticBase.lean:64:21: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d╠╡i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡d╠▓i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceSemanticBase.lean:66:10: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d╠╡i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡d╠▓i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceSemanticBase.lean:66:21: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d╠╡i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡d╠▓i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceSemanticBase.lean:73:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d╠╡i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡d╠▓i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceSemanticBase.lean:73:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d╠╡i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡d╠▓i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceSemanticBase.lean:79:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d╠╡i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡d╠▓i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceSemanticBase.lean:79:34: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d╠╡i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡d╠▓i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceSemanticBase.lean:89:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceSemanticBase.lean:90:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+Rebuilding Peanis.Self.FirstOrderTraceCRT
+Rebuilding Peanis.Self.FirstOrderTraceBetaPack
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceBetaPack.lean:76:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceBetaPack.lean:86:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceBetaPack.lean:87:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceBetaPack.lean:94:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceBetaPack.lean:95:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceBetaPack.lean:97:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceBetaPack.lean:98:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceBetaPack.lean:108:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+Rebuilding Peanis.Self.FirstOrderTraceSound
+'Peanis.Self.FirstOrderTrace.clauseCheck_sound' does not depend on any axioms
+'Peanis.Self.FirstOrderTrace.clauses_includes' does not depend on any axioms
+'Peanis.Self.FirstOrderTrace.rowCheck_sound' does not depend on any axioms
+'Peanis.Self.FirstOrderTrace.rowsCheck_sound' does not depend on any axioms
+'Peanis.Self.FirstOrderTrace.traceCheck_runs' does not depend on any axioms
+'Peanis.Self.FirstOrderTrace.traceCheck_noJunk' does not depend on any axioms
+'Peanis.Self.FirstOrderTrace.typedTrace_accept' does not depend on any axioms
+'Peanis.Self.FirstOrderTrace.noFalseTrace' does not depend on any axioms
+Rebuilding Peanis.Self.FirstOrderTraceSemantic
+Rebuilding Peanis.Self.FirstOrderTraceReaderPack
+Rebuilding Peanis.Self.FirstOrderTracePending
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTracePending.lean:19:61: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTracePending.lean:22:2: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+Rebuilding Peanis.Self.FirstOrderTraceCommit
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceCommit.lean:56:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceCommit.lean:56:43: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceCommit.lean:57:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceCommit.lean:59:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceCommit.lean:65:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceCommit.lean:65:43: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceCommit.lean:66:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+formalization/conpa/bridge-src/Peanis/Self/FirstOrderTraceCommit.lean:68:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+Rebuilding Peanis.Self.FirstOrderTraceComplete
+Rebuilding PeanisBridge.FixedAxiomTrace
+Rebuilding PeanisBridge.FixedEqualityData
+Rebuilding PeanisBridge.FixedOrderData
+Rebuilding PeanisBridge.FixedSemiringData
+Rebuilding PeanisBridge.InverseSyntax
+Rebuilding PeanisBridge.FixedSemiringAxioms
+Rebuilding PeanisBridge.FixedOrderAxioms
+Rebuilding PeanisBridge.FixedEqualityAxioms
+Rebuilding PeanisBridge.InverseTermCode
+Rebuilding PeanisBridge.TraceSyntaxRules
+Rebuilding PeanisBridge.TraceTermSyntax
+Rebuilding PeanisBridge.InverseFormulaCode
+formalization/conpa/bridge-src/PeanisBridge/InverseFormulaCode.lean:96:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [blueprint, Matrix.comp_vecCons', Matrix.constant_eq_singleton]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Rebuilding PeanisBridge.TraceFormulaSyntax
+Rebuilding PeanisBridge.TraceSharedPrefix
+Rebuilding PeanisBridge.TraceMultiPremise
+Rebuilding PeanisBridge.TraceLess
+Rebuilding PeanisBridge.TraceManyPremise
+Rebuilding PeanisBridge.TraceTermScope
+Rebuilding PeanisBridge.TracePAFormula
+Rebuilding PeanisBridge.TraceFormulaScopeRules
+Rebuilding PeanisBridge.TraceFormulaScope
+Rebuilding PeanisBridge.TraceActualAtoms
+formalization/conpa/bridge-src/PeanisBridge/TraceActualAtoms.lean:28:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+formalization/conpa/bridge-src/PeanisBridge/TraceActualAtoms.lean:28:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Rebuilding PeanisBridge.TraceTermSubRules
+Rebuilding PeanisBridge.TraceTermUp
+Rebuilding PeanisBridge.TraceNumSub
+Rebuilding PeanisBridge.TraceTermSubstitution
+Rebuilding PeanisBridge.TraceBoundedTermMap
+Rebuilding PeanisBridge.TraceLiftIteration
+formalization/conpa/bridge-src/PeanisBridge/TraceLiftIteration.lean:32:25: warning: This simp argument is unused:
+  Matrix.comp_vecCons'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [liftWBlueprint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Rebuilding PeanisBridge.TraceFormulaSubRules
+Rebuilding PeanisBridge.TraceRelationSubstitution
+Rebuilding PeanisBridge.TraceFormulaSubstitution
+Rebuilding PeanisBridge.TraceBaseMaps
+Rebuilding PeanisBridge.TraceIdentityMap
+Rebuilding PeanisBridge.TraceIdentityFormula
+Rebuilding PeanisBridge.TraceClosureCode
+Rebuilding PeanisBridge.TraceGenEmpty
+Rebuilding PeanisBridge.TraceProofAtoms
+Rebuilding PeanisBridge.TraceLogicalProof
+Rebuilding PeanisBridge.TraceSpecProof
+Rebuilding PeanisBridge.TraceIndProof
+Rebuilding PeanisBridge.TraceStepEquality
+Rebuilding PeanisBridge.TraceStepTemplate
+Rebuilding PeanisBridge.TraceStepMapAgreement
+Rebuilding PeanisBridge.TraceStepTermAgreement
+Rebuilding PeanisBridge.TraceFreeShiftTerm
+Rebuilding PeanisBridge.TraceFreeShiftFormula
+Rebuilding PeanisBridge.TraceStepFormulaAgreement
+Rebuilding PeanisBridge.TraceStepProofTransport
+Rebuilding PeanisBridge.TraceContextGen
+Rebuilding PeanisBridge.TraceStepUniversal
+Rebuilding PeanisBridge.TracePlusInduction
+Rebuilding PeanisBridge.TracePropCombinators
+formalization/conpa/bridge-src/PeanisBridge/TracePropCombinators.lean:56:32: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Rebuilding PeanisBridge.TracePropComplete
+formalization/conpa/bridge-src/PeanisBridge/TracePropComplete.lean:99:55: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Rebuilding PeanisBridge.TraceReopenNum
+Rebuilding PeanisBridge.TraceReopenTerm
+Rebuilding PeanisBridge.TraceReopenFormula
+Rebuilding PeanisBridge.TraceQuantifierLogic
+Rebuilding PeanisBridge.TracePropEntailment
+Rebuilding PeanisBridge.TraceNNFLogic
+Rebuilding PeanisBridge.TraceNNFExact
+Rebuilding PeanisBridge.TraceFoundationInduction
+formalization/conpa/bridge-src/PeanisBridge/TraceFoundationInduction.lean:40:27: warning: This simp argument is unused:
+  foundationPlus
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Semiterm.quote_def, Bootstrapping.Arithmetic.typedNumeral]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Rebuilding PeanisBridge.AxiomCodeSplit
+formalization/conpa/bridge-src/PeanisBridge/AxiomCodeSplit.lean:40:4: warning: Try this: 
+  letI╠╡
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Rebuilding PeanisBridge.InverseFormulaQuote
+Rebuilding PeanisBridge.TraceClosedInduction
+Rebuilding PeanisBridge.TraceRootReadback
+formalization/conpa/bridge-src/PeanisBridge/TraceRootReadback.lean:67:11: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [choicesRel.eq_1] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+formalization/conpa/bridge-src/PeanisBridge/TraceRootReadback.lean:73:25: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Rebuilding PeanisBridge.TraceSequentFold
+Rebuilding PeanisBridge.TraceSequentLogic
+Rebuilding PeanisBridge.TraceSequentInitial
+Rebuilding PeanisBridge.TraceSequentInsert
+formalization/conpa/bridge-src/PeanisBridge/TraceSequentInsert.lean:44:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/PeanisBridge/TraceSequentInsert.lean:44:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+formalization/conpa/bridge-src/PeanisBridge/TraceSequentInsert.lean:46:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+formalization/conpa/bridge-src/PeanisBridge/TraceSequentInsert.lean:46:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+Rebuilding PeanisBridge.TraceSequentElim
+Rebuilding PeanisBridge.TraceSequentShift
+Rebuilding PeanisBridge.TraceShiftReopen
+Rebuilding PeanisBridge.TraceFreeIdentityTerm
+Rebuilding PeanisBridge.TraceFreeIdentityFormula
+formalization/conpa/bridge-src/PeanisBridge/TraceFreeIdentityFormula.lean:31:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [add_assoc, hA, hB]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Rebuilding PeanisBridge.TraceSequentPropositional
+Rebuilding PeanisBridge.TraceSequentAll
+Rebuilding PeanisBridge.TraceClosureShiftNum
+formalization/conpa/bridge-src/PeanisBridge/TraceClosureShiftNum.lean:77:15: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [add_comm]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+formalization/conpa/bridge-src/PeanisBridge/TraceClosureShiftNum.lean:78:52: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [add_comm]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Rebuilding PeanisBridge.TraceClosureShiftTerm
+Rebuilding PeanisBridge.TraceClosureShiftTermTrace
+Rebuilding PeanisBridge.TraceClosureShiftFormula
+Rebuilding PeanisBridge.TraceClosureShiftFormulaTrace
+Rebuilding PeanisBridge.TraceClosureShiftFold
+Rebuilding PeanisBridge.TraceClosureShiftProof
+Rebuilding PeanisBridge.TraceSequentShiftProof
+Rebuilding PeanisBridge.TraceSequentExs
+Rebuilding PeanisBridge.TraceCanonicalDerivation
+Rebuilding PeanisBridge.TraceGodelII
+'PeanisBridge.TraceGodelII.canonicalBotTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeanisBridge.TraceGodelII.boundedConCanonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeanisBridge.TraceGodelII.weakBaseConsistencyImplication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeanisBridge.TraceGodelII.peanisConPAUnprovableWithConsistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PeanisBridge.TraceGodelII.peanisConPAUnprovable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PeanisBridge.TraceGodelII.peanisConPAUnprovable :
+  ┬¼Peanis.Derives Peanis.Theory.pa [] Peanis.Self.FirstOrderTrace.Formula.conPA
+PeanisBridge.TraceGodelII.weakBaseConsistencyImplication :
+  ≡¥ù£≡¥Ü║Γéü Γèó PeanisBridge.closedTau Peanis.Self.FirstOrderTrace.Formula.conPA ≡ƒíÆ Γåæ(FFL.FirstOrder.Theory.consistent ≡¥ùú≡¥ùö)
+
+PASS: all five final theorem audits have only the three standard Lean host axioms.

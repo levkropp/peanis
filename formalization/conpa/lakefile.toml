@@ -1,0 +1,22 @@
+name = "PeanisConPA"
+version = "0.1.0"
+defaultTargets = ["PeanisConPAAudit"]
+platformIndependent = true
+srcDir = "bridge-src"
+
+[[require]]
+name = "Foundation"
+git = "https://github.com/FormalizedFormalLogic/Foundation.git"
+rev = "89dd1fd6292803770184e2ba6c4dc6af65bcbef9"
+
+[[lean_lib]]
+name = "Peanis"
+globs = ["Peanis.+"]
+
+[[lean_lib]]
+name = "PeanisBridge"
+globs = ["PeanisBridge.+"]
+
+[[lean_lib]]
+name = "PeanisConPAAudit"
+

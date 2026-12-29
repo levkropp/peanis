@@ -1,0 +1,708 @@
+{
+  "status": "pass",
+  "processExitCode": 0,
+  "stockLean": "4.37.1 Windows exact commit 6be762c4573d467cf3159beda61a8e74cc269a36",
+  "windowsLeanExecutableSHA256": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+  "foundation": "89dd1fd6292803770184e2ba6c4dc6af65bcbef9",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "freshLocalModules": [
+    {
+      "module": "Peanis.Syntax",
+      "sourceSHA256": "01ce16266384cded3aaac44baf0328ac3c55fd9808473d88dbc4c0c646ea6f7b",
+      "rebuiltWindowsOleanSHA256": "2bacbc9a34ba577b16bb8154e77c6fb63820d05c2cdf68928118726a9fb437d4"
+    },
+    {
+      "module": "Peanis.Kernel",
+      "sourceSHA256": "0bca8b9ee6df88c7865f80aed07fd3558f840e266c5d2f8f9f6e71c21b4934b7",
+      "rebuiltWindowsOleanSHA256": "d9308ca367e7085f1b2919e9c54610f89b18b94a901340ff18c950ec8e273c85"
+    },
+    {
+      "module": "Peanis.Self.FirstOrderArbitraryModel",
+      "sourceSHA256": "f13399170a4fb0a5fa60b39b5429419515e89d86365ef846a8d57f324814a7c0",
+      "rebuiltWindowsOleanSHA256": "890f1060a3e125e538b493d07e3ee60f6f3905c8f30f548159e28c5bc2f4dca8"
+    },
+    {
+      "module": "Peanis.Self.FirstOrderArbitrarySound",
+      "sourceSHA256": "e4cbe86478db6176632164e729ccb370cdc0fad7f7dc609683b22377d866772d",
+      "rebuiltWindowsOleanSHA256": "9e76d2c1387057aa3913d58084c2a2b6b6eae63402e9655b69be52abcd0b624e"
+    },
+    {
+      "module": "PeanisBridge.Tau",
+      "sourceSHA256": "44c7c1634e85c01f40caee1ad9c60d135ae9c13bad2c1fd1e4d2ceebe9ab21a4",
+      "rebuiltWindowsOleanSHA256": "059151c1130d8d46cbf367bbb40eff67edc6f812b44175b496222c98e2ed40f3"
+    },
+    {
+      "module": "PeanisBridge.PAModel",
+      "sourceSHA256": "c0f1a12d74856e1fbb3b11561ccec0f5fedf0103cc6a879f4e1a6853e12737d5",
+      "rebuiltWindowsOleanSHA256": "f7261c1c176d84fc815263c836a9a3c269afee6b11974aee333f5affbc443c56"
+    },
+    {
+      "module": "PeanisBridge.TraceBounds",
+      "sourceSHA256": "11a51ca77c5fc7ac71514cbc6fb6c559adbaf020bbd1dd433e2e30a7f8f7e56d",
+      "rebuiltWindowsOleanSHA256": "c6152be788421571b60b682744830b0859e22433430964cd513ac548f8169edc"
+    },
+    {
+      "module": "PeanisBridge.TraceBoundedSyntax",
+      "sourceSHA256": "ee44d1aff56168672b4fbb4ec520db42a590cd3dda3ddb6846c9f5aa69630b40",
+      "rebuiltWindowsOleanSHA256": "9b1e3cdeeb02a89163a5c46d8aa97fa1f91d2c021ac907d27232f121ff7e7961"
+    },
+    {
+      "module": "Peanis.Model",
+      "sourceSHA256": "13a537dc422fe96677ad51d28b8acf7c46a4f7885460bd2e52015a7c55a7d9c7",
+      "rebuiltWindowsOleanSHA256": "5824cda2f6bf302e9390a78a4379a344cbc640db02799481fd3f22d1302cd8ab"
+    },
+    {
+      "module": "Peanis.Analysis",
+      "sourceSHA256": "e817aeb846d92f6d03e9207da056dc7cc3ac34a88000134728d41caebeeaff08",
+      "rebuiltWindowsOleanSHA256": "81aa06833c77398b16f165294d1489cfa81e60766c44ddd8b52d4003b5eb5b17"
+    },
+    {
+      "module": "Peanis.Self.Coding",
+      "sourceSHA256": "d4f617408141150b0193361747e82307867b724f4964399caa7eda89b6f535df",
+      "rebuiltWindowsOleanSHA256": "113f82aaf088baa10313ffc19131766411ae9d2c129f83fe4b4a492792624d41"
+    },
+    {
+      "module": "Peanis.Self.Horn",
+      "sourceSHA256": "3f4871c1667d0e6d339b111b69572387596bb68dfbd7dbf09caa589dc1b27985",
+      "rebuiltWindowsOleanSHA256": "e0605376abd96d15a6cad4556281844fdce120e5461af92058a17b62d8a683d7"
+    },
+    {
+      "module": "Peanis.Self.Program",
+      "sourceSHA256": "12c1f7bbf51560dead8a30d7448fa325335f7f3984a2bcf5f3712c5ad74da3be",
+      "rebuiltWindowsOleanSHA256": "a146a8cd79df10b09baf96d51c8e79b5870a215e7d55132602d2fdb7436b0180"
+    },
+    {
+      "module": "Peanis.Self.Scope",
+      "sourceSHA256": "ad292a4061519fea5d5bcf07a3f5b51e7bf05e22ba87ceff77cde3f125476e59",
+      "rebuiltWindowsOleanSHA256": "5755656465f44bfd3c7a411ac143bb07a8a5e9df3a27be939eb0636c40493b4a"
+    },
+    {
+      "module": "Peanis.Self.Finite",
+      "sourceSHA256": "e8895b99b0f7705ef8b737fc49ca87b572bd54ff579d374c5e44fb85c5d43da6",
+      "rebuiltWindowsOleanSHA256": "aa48293ec8434db21f4238986dff96ad87bc2af8d7df0e5d3fade0370d455a4b"
+    },
+    {
+      "module": "Peanis.Self.Substitution",
+      "sourceSHA256": "a888eeba7617b0566c78b6ed6188f7ef2500bd75d68dba4f0435cc3f67f64c96",
+      "rebuiltWindowsOleanSHA256": "18eda9667779cf129894769b6731406ff6012a763439552c3416cfda0006cfc0"
+    },
+    {
+      "module": "Peanis.Self.Encoding",
+      "sourceSHA256": "62a9e966f0bb11fb61170a73d42c056658c2a79a470db15abf29f5cd74c063a2",
+      "rebuiltWindowsOleanSHA256": "9f1f823e96177eaa41fd34fccf9148fb627025508e65d4394f1ab1ed57ce1bc6"
+    },
+    {
+      "module": "Peanis.Self.Relations",
+      "sourceSHA256": "623a37f971d9b31ab36f819433477057072d8658b0eacb511cc86f36ed8f9fc3",
+      "rebuiltWindowsOleanSHA256": "c473acfbd8d7169437ed257e4d3f355e1efbd084df99c8b606e40d1bbbd2e957"
+    },
+    {
+      "module": "Peanis.Self.Realize",
+      "sourceSHA256": "aa48ef9648cd1805f9eb07daf091698e170af5efa08eb914b6a3939f52fc6a29",
+      "rebuiltWindowsOleanSHA256": "2592e2465659414bb0b5ad83bc61d16b9943110cdb9de7961729d12bf09c9343"
+    },
+    {
+      "module": "Peanis.Self.Sound",
+      "sourceSHA256": "e3d5125e3b3d984bc4a6a1483bcb64f8bc99ed502d8e82899d8ed56466e2cad6",
+      "rebuiltWindowsOleanSHA256": "1c32d8c534e7d9ab2422c23880b4f7ab96c07751585680c6146c094fcff777d3"
+    },
+    {
+      "module": "Peanis.Self.Lift",
+      "sourceSHA256": "a210653b1880032bb765b7c3358433a22600c05ccc3dc2c73b45f93fb49e6bb1",
+      "rebuiltWindowsOleanSHA256": "fe90d5fc1190941f89938131a47786712df1714329cbacc47d8a45b52e82685d"
+    },
+    {
+      "module": "Peanis.Self.Complete",
+      "sourceSHA256": "85aff309a0008eda3ab28d8025d8b7e3b7cf08d375b3dd64d9c7084f02a32b1a",
+      "rebuiltWindowsOleanSHA256": "42de3a7fc43243e5e05384f37376d69ca12710c3542f2bac292a4431244f023f"
+    },
+    {
+      "module": "Peanis.Correctness",
+      "sourceSHA256": "032e5a1f85bee6ef281afa554dc573d8ee9402650ed99c27b8b571cf1c9fe4f8",
+      "rebuiltWindowsOleanSHA256": "c8d46c5c6feee27d9a918fb92c6dc513f24cb694c360d624d5b78c7572ca54cc"
+    },
+    {
+      "module": "Peanis.Translation",
+      "sourceSHA256": "5a1b063d1cf6b07a9d6c9e741a0a278a85efd6b9896deef4569cfceb5c26a945",
+      "rebuiltWindowsOleanSHA256": "caa5227bc71b49bc3752871aacdd34ed50c06be0660ca1f63bae87aeb04b6b53"
+    },
+    {
+      "module": "Peanis.Self",
+      "sourceSHA256": "0e7b3d9efdf1b6b9a190873d7c4ea7da9d31abdbfeee8bcd42ae10796e15494c",
+      "rebuiltWindowsOleanSHA256": "fdad40f125aff10f154c0d13fba855ef4faac8ef9e45b06efad92929d0e00161"
+    },
+    {
+      "module": "Peanis.Conservation.Substitution",
+      "sourceSHA256": "8a378a0664f9f255f2a895888765a67dc9b14e6ae0d41b2d27c7f1bb5bf088bf",
+      "rebuiltWindowsOleanSHA256": "8d6c78ef1a4eb4054f9a097c6b3595457b8e3a2ef74ef8a0589b7a38ca56ff25"
+    },
+    {
+      "module": "Peanis.Self.Terms",
+      "sourceSHA256": "34fed8e89cce0843e759d687bbaa9fcbb38f015de2f3669906e9672e28758fa2",
+      "rebuiltWindowsOleanSHA256": "33eed379a1ff81e482a720577a5f406cb37b018d4bc71c6e5b5eb7970975fe05"
+    },
+    {
+      "module": "Peanis.Self.Represent",
+      "sourceSHA256": "f3521ea1560cff316563e3283ad11b61238d67a6fc5c7a1846f963905a29e476",
+      "rebuiltWindowsOleanSHA256": "307458c62dabccd1109163d6c83ed2a4fba6479ba79eeb292b442a7ab1ca60b8"
+    },
+    {
+      "module": "Peanis.Self.FirstOrderTrace",
+      "sourceSHA256": "8c729e1a9b6bc39e10e0f26bb081592bd189abccecf92ead83adfac81e24e106",
+      "rebuiltWindowsOleanSHA256": "e667221972b5c98cc219b766de08fb7391f83dbe87563efd4064da0dcfbc20c5"
+    },
+    {
+      "module": "Peanis.Self.FirstOrderTraceSyntax",
+      "sourceSHA256": "b243086729eed5e75c042f152e1ec5af535a35677ae1c88c31183436a6fdac23",
+      "rebuiltWindowsOleanSHA256": "0bdbf8e4d978a4c25793588ea06e25e533be1f012862be4675a8a692cb30c7ad"
+    },
+    {
+      "module": "PeanisBridge.TraceBoundedGenerator",
+      "sourceSHA256": "96e687f5bb9d61f98d686de93d82749c564ef3012dd7d5a26e00649f587259d8",
+      "rebuiltWindowsOleanSHA256": "62290d841f5eaecc62083a416dced2af4abefd9812f773a8a1ec04cb4be20fc9"
+    },
+    {
+      "module": "PeanisBridge.TraceBoundedAgreement",
+      "sourceSHA256": "ae3a2a5f37fb3b0bc91c736f8d2967583cbc918fa02508544e790c6ef4bc13c3",
+      "rebuiltWindowsOleanSHA256": "1f0804690838e74252fd9804fbcebf42310cae6580970ba967951ef194d247ce"
+    },
+    {
+      "module": "PeanisBridge.TraceConBounded",
+      "sourceSHA256": "632613654ed6cd09a3c27723691cb633369dfcaa43f68ee4fd0033505eb5e9f9",
+      "rebuiltWindowsOleanSHA256": "bb373ee6ef6adfc3a3079ffc8b2a7cfa734033540f53380fe422fc2a08c212b3"
+    },
+    {
+      "module": "PeanisBridge.TraceProofSigma",
+      "sourceSHA256": "ae401054a86cd7ebbdd8c605f115e973ee130432edb1b530d2a9ae77b738d6bb",
+      "rebuiltWindowsOleanSHA256": "f6fe0ed099f9142473fee8f2ba060c0dde679fd22a1e5012fbb53eee587daef7"
+    },
+    {
+      "module": "PeanisBridge.TraceModelRelation",
+      "sourceSHA256": "ba892d526f211acb8216b3fe3ad95c8c5c2a06e71a973fab176b152b88800cdd",
+      "rebuiltWindowsOleanSHA256": "63b1d587949ec35a1a154da98b7248744a8b86a5908dd62cf14218f71b4efb05"
+    },
+    {
+      "module": "PeanisBridge.TraceModelCRT",
+      "sourceSHA256": "a4a2421404f9038e36a4a43ece460105900ea5c40e3902598468e774421103dc",
+      "rebuiltWindowsOleanSHA256": "e4b65c522f343c0107cfa80fa03ad01b9d313997b3cf479bddfb20da70a42505"
+    },
+    {
+      "module": "PeanisBridge.TraceModelRepack",
+      "sourceSHA256": "c62574765b2b83509bb25660325e20a7c9e6b2851b4708f33b536d930e9b3ea7",
+      "rebuiltWindowsOleanSHA256": "3eb7a3592ffb84ecfe2fbb9bd488fe4ed4de91e8dacf540f6976ffdece5c72f6"
+    },
+    {
+      "module": "PeanisBridge.TraceRowPreserve",
+      "sourceSHA256": "a4a92adad3811733872b0d844eb362d520377448a2eca238e541e35432731a8c",
+      "rebuiltWindowsOleanSHA256": "3790150c1a23f318c7e4eb8ccfc702822e674f8884aab44d75dca35d38f36005"
+    },
+    {
+      "module": "PeanisBridge.TraceRowAssembler",
+      "sourceSHA256": "2d73b349b1fac98d2cfa23560ab6e778f2592cd35e06a6b9cee20d9fd290435f",
+      "rebuiltWindowsOleanSHA256": "20980fe48e6b70ab192d425fe4fa568872c6db1b0914d0f9bec984b290c5a72e"
+    },
+    {
+      "module": "PeanisBridge.TracePrefixConcat",
+      "sourceSHA256": "44492d658da541b9d7c30a4bcf47e28cda193b937fafe017a84a7253813c96cf",
+      "rebuiltWindowsOleanSHA256": "d1a8e3807d2c726d5e68550baab96359554ee525c5cfeb67cbd4269c9a624594"
+    },
+    {
+      "module": "PeanisBridge.TraceHasAtom",
+      "sourceSHA256": "3db9a2ebcd6268727035e3d3c4b0eed98b903f02a6085488c4550ae07fc54144",
+      "rebuiltWindowsOleanSHA256": "4ab787062ea045383a0c5a74f34d8c35cd7e352477e4eca75db78b7ec8eb5762"
+    },
+    {
+      "module": "Peanis.Self.FirstOrderTraceReader",
+      "sourceSHA256": "d6d8517e4a7e3679188539e5872f0fab7e7efc0eff96e1d48f993797f13322a2",
+      "rebuiltWindowsOleanSHA256": "958630ce5950dbde71a3a7d2454e2a2021bd68882ed394272696ba3d9ce9523a"
+    },
+    {
+      "module": "Peanis.Self.FirstOrderTraceSemanticBase",
+      "sourceSHA256": "4b9b025306bfda176329836a9acc6f85d1dbe17223ed62ae1c481501a91a45bc",
+      "rebuiltWindowsOleanSHA256": "eb5f46413d270bd5da53aa0d61200fe9d165e0fc9c5989c616b1df4be1babbf4"
+    },
+    {
+      "module": "Peanis.Self.FirstOrderTraceCRT",
+      "sourceSHA256": "0895af037fb1edcf82a2431f0d47f290e623894d2b4a5f414924e251010c771c",
+      "rebuiltWindowsOleanSHA256": "c0ebd4662d871ec749110a6b743ea5e9f7da926107321148850a57926448a282"
+    },
+    {
+      "module": "Peanis.Self.FirstOrderTraceBetaPack",
+      "sourceSHA256": "bb1d004ee040e5a5a16752b9f235bbe86dc7dadee9d79e6d38b761cdbd85a903",
+      "rebuiltWindowsOleanSHA256": "30582784a6cbd24ea4740911863f1c7af65847b08e60ae0dbccc6f47fac61056"
+    },
+    {
+      "module": "Peanis.Self.FirstOrderTraceSound",
+      "sourceSHA256": "21d2db348e0406f17b98abe02e911a146a6c7d6276e7ef95b67bbb879472d5c5",
+      "rebuiltWindowsOleanSHA256": "fa741671bdf55e19f031f2a8533a898c4c28971dabb3d2daa06bb281143862d7"
+    },
+    {
+      "module": "Peanis.Self.FirstOrderTraceSemantic",
+      "sourceSHA256": "b26cbf317a7ac15f685764c7e1fdf904280b33e5ea434167c493cedb888995a3",
+      "rebuiltWindowsOleanSHA256": "30b43af031fb5a7ea7d753a64cdb0332d906668afbc40d9107be42c0a8640d03"
+    },
+    {
+      "module": "Peanis.Self.FirstOrderTraceReaderPack",
+      "sourceSHA256": "707c8bd8d4b5f41c23f40ae238a85326888e49456ebe1802a8a3296c888e1c41",
+      "rebuiltWindowsOleanSHA256": "fca10664477389d135288550209e78e51a76a14e68f77057c2a6d6532a64a7f5"
+    },
+    {
+      "module": "Peanis.Self.FirstOrderTracePending",
+      "sourceSHA256": "9ce277e906c23188bf2eff71f1f90aac1d9db6e8fe2d1fc58b610490ebf6ef49",
+      "rebuiltWindowsOleanSHA256": "f2e907dd03a3d8321326418c7db3a2e5a1620db12e0bef086aaaff614afd49fc"
+    },
+    {
+      "module": "Peanis.Self.FirstOrderTraceCommit",
+      "sourceSHA256": "d9c8dda209e6cc3ea5346c83c9819b0ba4430a6b4433ef4689f11d442bb922c3",
+      "rebuiltWindowsOleanSHA256": "f4b838852c2ee2ca4bdb3aaf4b46c7d775e3049470902c36decbb7ea46178c49"
+    },
+    {
+      "module": "Peanis.Self.FirstOrderTraceComplete",
+      "sourceSHA256": "4972b1fc5a2b4358fd9b118c12ecefddafa31e5526aeb11c0ad8db1ad098451a",
+      "rebuiltWindowsOleanSHA256": "e76a12e5b262c5c20d1cdb2a040d01e74b1b748ced3e93a00ea8189ada9f2c77"
+    },
+    {
+      "module": "PeanisBridge.FixedAxiomTrace",
+      "sourceSHA256": "f9160dcfdbb3da45412fee3102d02d193c5dc59c1dbea7f7100b634037cc0c48",
+      "rebuiltWindowsOleanSHA256": "60330d33e7e048674dd8d6ba1b47af7d2088c310c95f0a3781d151cd646ba307"
+    },
+    {
+      "module": "PeanisBridge.FixedEqualityData",
+      "sourceSHA256": "4a7f5c2cc718c2699b9f06454c6074bbe3d50fa494be0dcc649e0c40779eac40",
+      "rebuiltWindowsOleanSHA256": "dc43726826b51dfb59ae5cf1caabacbac97478bffa57e53468799216976fb4e1"
+    },
+    {
+      "module": "PeanisBridge.FixedOrderData",
+      "sourceSHA256": "e422aa631743d842e157c4387df91f300dbdfe8db9049b4467a368aad069094f",
+      "rebuiltWindowsOleanSHA256": "4b2b421d78bc2d7ab94ed1dc401281335741b311aa8aa47b429de789464f0a27"
+    },
+    {
+      "module": "PeanisBridge.FixedSemiringData",
+      "sourceSHA256": "c912ecfdb55b9f3641ab57f6100f7f9ab9c081bc21cfd5b817dc9da92ffa2725",
+      "rebuiltWindowsOleanSHA256": "f4d3c1df781e6d4b6c245fe995476b0ff9083496e3744a1df2b92946b08fac27"
+    },
+    {
+      "module": "PeanisBridge.InverseSyntax",
+      "sourceSHA256": "332e4b07888815031770461fb09bb6611db4ad49dce68f2b519ce15c652eee97",
+      "rebuiltWindowsOleanSHA256": "b4b73f51eae2a07fbadd8a750d36e10316ce7ec59053e7a582a2a9bfcc7991a5"
+    },
+    {
+      "module": "PeanisBridge.FixedSemiringAxioms",
+      "sourceSHA256": "a15ac2cc9d3c76b820e740a150a503d268b67da8e26aaf1c4f43440aea356e83",
+      "rebuiltWindowsOleanSHA256": "19a576d9591c245b71ec47c4c657d3b20ad5bd2c51850ad5c21f143564da3f54"
+    },
+    {
+      "module": "PeanisBridge.FixedOrderAxioms",
+      "sourceSHA256": "24474fa2953e29ffa8ecbd7e60ae11dd9391f123ec283d388198998a5bdc9755",
+      "rebuiltWindowsOleanSHA256": "ec083522c2a7eba0383546199e68d5b320ae8c0d3878db8d6bbad52e64257963"
+    },
+    {
+      "module": "PeanisBridge.FixedEqualityAxioms",
+      "sourceSHA256": "b511834bfbf5f81369f823bbdba62341af47be3bb3a5bbc0b36012906421dd38",
+      "rebuiltWindowsOleanSHA256": "6e3578394c8488962d02a5456304957681148f5f663c9f302fc426b3c583f941"
+    },
+    {
+      "module": "PeanisBridge.InverseTermCode",
+      "sourceSHA256": "692ec442746ecb66e00c24afd2ab1b974e438392ce81b021c13e4acbcfd578fa",
+      "rebuiltWindowsOleanSHA256": "e0d0429054c92631aefe688a0fcf05db9642c80711eb345fb15d5076e0bb1c8e"
+    },
+    {
+      "module": "PeanisBridge.TraceSyntaxRules",
+      "sourceSHA256": "ca8127005807490e0f3e77c3cd7114bdc6f5398ba967ff141da0ca80c8bdc68c",
+      "rebuiltWindowsOleanSHA256": "c550ce6ae97fa00431add63ad506374ec415efe47689d6b2225b90500f2b1bad"
+    },
+    {
+      "module": "PeanisBridge.TraceTermSyntax",
+      "sourceSHA256": "8cffe184973aafe556ec333a7e8c831402f3238caa1e345cded5391ca117db63",
+      "rebuiltWindowsOleanSHA256": "a53e037093abf1f957f2d83d4635ba432bbdc5ebb19e7e877541cd557a942d10"
+    },
+    {
+      "module": "PeanisBridge.InverseFormulaCode",
+      "sourceSHA256": "edf4bb827bedb3ef15da676f11122208ed0fb073d20f3429dce0a3ff812fb5ae",
+      "rebuiltWindowsOleanSHA256": "7070d60e1cb8572bb2fe08737b5a4aa265962e43e1853afd83c9a6acbc2e72ce"
+    },
+    {
+      "module": "PeanisBridge.TraceFormulaSyntax",
+      "sourceSHA256": "ad8da98d498253673980970d2e7d08e42f36997cf63b71e0029b6a791ad323ec",
+      "rebuiltWindowsOleanSHA256": "19bfeec3cfd1166fde200e293859c62ae7313935055ebd04a0afc38c5a9eba67"
+    },
+    {
+      "module": "PeanisBridge.TraceSharedPrefix",
+      "sourceSHA256": "d4349c56331622c7ea6ee4a391e67463641a16e34d68f79e885927003104f976",
+      "rebuiltWindowsOleanSHA256": "f608344ff7a0e08fa3098a25570f88c4da48761a906e557be14a6ac47268ad45"
+    },
+    {
+      "module": "PeanisBridge.TraceMultiPremise",
+      "sourceSHA256": "4e547291aec1c4e6d6b12378287baefa8909abaced1d9b5684ccd06ac259864b",
+      "rebuiltWindowsOleanSHA256": "8185845859a5b892f631786a965efc9246064dc17e8119532934833288b971f3"
+    },
+    {
+      "module": "PeanisBridge.TraceLess",
+      "sourceSHA256": "558f9b19dfa8c15501b05c5fc44080400383e19eab7e5db10a4579adb8818f6e",
+      "rebuiltWindowsOleanSHA256": "6368727667bc7f0bd85e5ee24c64b90f0fa39fa9d255cbf06bafacb142bf3065"
+    },
+    {
+      "module": "PeanisBridge.TraceManyPremise",
+      "sourceSHA256": "9f5d1a8c0dd481855c7b4b092f06bd838398e29e36c3eb1a24c5bc9aa3e5db20",
+      "rebuiltWindowsOleanSHA256": "0bd500a410d5c7bb4a67b1f743f2b3d4ed07a45e02dca77f2f070a66dbf76f7a"
+    },
+    {
+      "module": "PeanisBridge.TraceTermScope",
+      "sourceSHA256": "3369682f925fb4e29070c37c4aa5e8130fda18869997db098ccbd3111278aeaa",
+      "rebuiltWindowsOleanSHA256": "19b68151e77bfc1c6501bff923cc0523b3cb9c96c6cad4864264c204a235c3a1"
+    },
+    {
+      "module": "PeanisBridge.TracePAFormula",
+      "sourceSHA256": "44dd3a5355bf6b7d7df152cce474a300dd2d44c6fb89284c266e4e3ed2e57179",
+      "rebuiltWindowsOleanSHA256": "06188315300e25929446bff94b5b3ced313a2d6d70b2710a61e63e8979ffad61"
+    },
+    {
+      "module": "PeanisBridge.TraceFormulaScopeRules",
+      "sourceSHA256": "23376ebf3c4e6ff6c2e95adaa08d1262913bb7130b93048f36c8effbf25246bd",
+      "rebuiltWindowsOleanSHA256": "a0428201d3f52c1ec0ac962d014fbc9eb59dc42590930c9fb6481306295e21b6"
+    },
+    {
+      "module": "PeanisBridge.TraceFormulaScope",
+      "sourceSHA256": "a5b7d611dc8b572baaa3d029b8454f417995dc1892dc5bf00401f1ee1421444c",
+      "rebuiltWindowsOleanSHA256": "5771d882d6bb4c8b087310502b4ac3558c3dabb81b354e764f7408909aded497"
+    },
+    {
+      "module": "PeanisBridge.TraceActualAtoms",
+      "sourceSHA256": "808cd14140be4a3ba869ee288e38b26863acf6e2481b0d0866da2437f750c332",
+      "rebuiltWindowsOleanSHA256": "7f5ae1d2487c265b71488d055b05891b83253f8f93e32c5d8ec234733ac7935b"
+    },
+    {
+      "module": "PeanisBridge.TraceTermSubRules",
+      "sourceSHA256": "4ded9459649bc16119e9521dc32a6b4577dbd46727c6ab8f0b09bd19ec002747",
+      "rebuiltWindowsOleanSHA256": "86569f78b5f4d748a1b5977a75c627073c85c46b997ce231a0cb87f7ed02d6a9"
+    },
+    {
+      "module": "PeanisBridge.TraceTermUp",
+      "sourceSHA256": "12acb2c56cba02a248b52a4f1b18a10d285c4c9094741ae18940ff3b7ccd0b43",
+      "rebuiltWindowsOleanSHA256": "5677a68408913fbbcc7f576074ee4dfa25910f82dec49f02a869603d10ac1cb4"
+    },
+    {
+      "module": "PeanisBridge.TraceNumSub",
+      "sourceSHA256": "0c355aeaccfb3012bbf4c519d7c72481b60c02752fc0ae7996c0924a16f8f241",
+      "rebuiltWindowsOleanSHA256": "8dab682882b02de4ba52ba72a3aac6d7f984bf9cedadf05e1c2bf62ed7bcbf62"
+    },
+    {
+      "module": "PeanisBridge.TraceTermSubstitution",
+      "sourceSHA256": "cefd46a25607e440832e426c8d041982d3f94648bf98e0f9aaa3434f9ec549e4",
+      "rebuiltWindowsOleanSHA256": "0d5191dba1f8bb2a5e81593bba35afe56c26583b201d7cacad3d12a410d0db50"
+    },
+    {
+      "module": "PeanisBridge.TraceBoundedTermMap",
+      "sourceSHA256": "5169b23eee3e17fc0032bd93a9774767956c3b293246030c3cea5503ed047739",
+      "rebuiltWindowsOleanSHA256": "afa96d8d3d6bbe2464c00a87cd6738ac107fa52172138866a9f147ba41e84c29"
+    },
+    {
+      "module": "PeanisBridge.TraceLiftIteration",
+      "sourceSHA256": "3e8d59f54e827589ab2fa988810582fb1b62cebc880caa1f48c3317ea8ad5119",
+      "rebuiltWindowsOleanSHA256": "34ac5378a40b964a2be80ed21550e3f9482a0817d57ffb8c6afec2a1eb69b1ff"
+    },
+    {
+      "module": "PeanisBridge.TraceFormulaSubRules",
+      "sourceSHA256": "d1f32767c4ceb9ddb52c01f8ed6817535320ad332fcc63433a12adf27f80112b",
+      "rebuiltWindowsOleanSHA256": "516cd7316fc5510e2973de939d4140a8db99215003b6b5433b4d2e5d33a28fc3"
+    },
+    {
+      "module": "PeanisBridge.TraceRelationSubstitution",
+      "sourceSHA256": "9ac73bf7915053ddd1a780d5429606a37a89206e75ab2482968eb39ba19c3f57",
+      "rebuiltWindowsOleanSHA256": "d1e018acee148bb1609f548a2df7a061b911b5b9add41bbcf5f673ab6e524fca"
+    },
+    {
+      "module": "PeanisBridge.TraceFormulaSubstitution",
+      "sourceSHA256": "efe6b339631ffc8703d5e138fe6e82c1dd9e9d455bd7a084a9264b18eced22f4",
+      "rebuiltWindowsOleanSHA256": "d9e7668c61d87cf9431e5b3b309835abbdf2c7ca0e7433cd981f5897636c6bb0"
+    },
+    {
+      "module": "PeanisBridge.TraceBaseMaps",
+      "sourceSHA256": "60e0a1c724efd580a1f7decbe65fbf78f6243d2099a6de38a64dacfecfb20f6d",
+      "rebuiltWindowsOleanSHA256": "9a89e0886e676e3b7e80364a3efa97428681c5e6f3e6e225fb7a08f3e09b9ea9"
+    },
+    {
+      "module": "PeanisBridge.TraceIdentityMap",
+      "sourceSHA256": "b8ac53e2cfc9914b795b4fb00808291fbb3476106db750c19d66129e6d8a8ec7",
+      "rebuiltWindowsOleanSHA256": "380da3324ecf89d39b8d98469148d35976501320e360f8e5bd6a1fb6097e1f43"
+    },
+    {
+      "module": "PeanisBridge.TraceIdentityFormula",
+      "sourceSHA256": "be4d50f0e07b8fada7c89233801df216866c78dc11f294b53b9c5df759ccb307",
+      "rebuiltWindowsOleanSHA256": "bc445cf338d3fc0275fc6c6c8708e4a1195174991ae488330e196a5c4a44870c"
+    },
+    {
+      "module": "PeanisBridge.TraceClosureCode",
+      "sourceSHA256": "22141204c410002fc8081dcec5f4dba85a01639721f7d1ad5112385d647c0a1f",
+      "rebuiltWindowsOleanSHA256": "a7bc6c47ab3adcca8e65a8199f3630541e312b3cf7a4626d11477ab061a9fcb7"
+    },
+    {
+      "module": "PeanisBridge.TraceGenEmpty",
+      "sourceSHA256": "e05e7c56c1fbcbf024f846058d9b82ac2906b4b1c08990b3e72e75ed3748a430",
+      "rebuiltWindowsOleanSHA256": "7f09846f73dd1a47317cd384b48491aab8895465e2e3e1de88c32ec6c09c6922"
+    },
+    {
+      "module": "PeanisBridge.TraceProofAtoms",
+      "sourceSHA256": "bbdecb03892e4d2846c3440be84eb0294dd4605006c645719a9cbde33312c9a6",
+      "rebuiltWindowsOleanSHA256": "7534e156b0628afba1e768da511b69b31dd1ca1125a6898b97bc0c3ab19bdb20"
+    },
+    {
+      "module": "PeanisBridge.TraceLogicalProof",
+      "sourceSHA256": "cfca9f8793b7c8896f69e3e53b5bd9827a84eba2f84abbecd23b413b4663a992",
+      "rebuiltWindowsOleanSHA256": "e7ecfb162c204fa80e78a7c538aae2585ca7041e0cb5ef86d4051569d71c0fb5"
+    },
+    {
+      "module": "PeanisBridge.TraceSpecProof",
+      "sourceSHA256": "550e92f2b0cf04172ad56775468577a539d50ae47aeb2c7c9df9cc02851b283b",
+      "rebuiltWindowsOleanSHA256": "87a1a34e288e27cc7f2b08f225ac4130a6e55765bcd47629dbae623c28fc8f92"
+    },
+    {
+      "module": "PeanisBridge.TraceIndProof",
+      "sourceSHA256": "d4d3d5fb3d6f6aee05a3b516297f95caf93c42ffd5673f8eec54cac6427924ad",
+      "rebuiltWindowsOleanSHA256": "4e1f23a036e4b8131ceb28b97d9a61576b8d21975cb31a4ec4d298ce11b45f3b"
+    },
+    {
+      "module": "PeanisBridge.TraceStepEquality",
+      "sourceSHA256": "ac2e971c38ede2f9686d292d8dd2ea7f984a6f5349b1aabdb3bddcda07364ac0",
+      "rebuiltWindowsOleanSHA256": "3efecdf5dfbf0211da7f4f9ed0b55bb00f2a718a40f17f88df1b43476693513a"
+    },
+    {
+      "module": "PeanisBridge.TraceStepTemplate",
+      "sourceSHA256": "ebce94a783ea656f9613d8e79261f3a3ce7130256f152b195dfb40d7119a2bc0",
+      "rebuiltWindowsOleanSHA256": "1ac9f72283f606777c9b67fbbe837c223f340975fc9486c5f71da9bac9b39a78"
+    },
+    {
+      "module": "PeanisBridge.TraceStepMapAgreement",
+      "sourceSHA256": "13b8d41b8db1ca5289f1220a41c3e6eb659fcce1a83c900a37e49cdd728aab36",
+      "rebuiltWindowsOleanSHA256": "15a9a314296a0205848c79d274c5ee8a3e23a506b77365d4f54cc0d2510679a1"
+    },
+    {
+      "module": "PeanisBridge.TraceStepTermAgreement",
+      "sourceSHA256": "3b8d65d143b672fb050178bd27e276ef232fa686eb95f6a52d90f910c35f2788",
+      "rebuiltWindowsOleanSHA256": "441088a7f043f9af194a839b2a391a594eddacd7239e0c233ea5283f66e6cf71"
+    },
+    {
+      "module": "PeanisBridge.TraceFreeShiftTerm",
+      "sourceSHA256": "3d8c0790688be67442f6d75626126b9fea3eeca265070c342c4d995a3f615244",
+      "rebuiltWindowsOleanSHA256": "1d146dbfe59dcafff6e91076caf8f350683256d516a5dbb6c09a5b8798c4bf46"
+    },
+    {
+      "module": "PeanisBridge.TraceFreeShiftFormula",
+      "sourceSHA256": "e7d30d2f0bce06b65114ea8c40dc932e6962033dfb43d0986f6f8b0ffe4da0d0",
+      "rebuiltWindowsOleanSHA256": "a0552535f5da70778d15f1ece2834000a952ca0bbd1434c3fd7eb5a43d73d046"
+    },
+    {
+      "module": "PeanisBridge.TraceStepFormulaAgreement",
+      "sourceSHA256": "4ab4705a286c3a49d105b32c9a536ea920f04554d9e1b5bb1ee6f1f680296484",
+      "rebuiltWindowsOleanSHA256": "16ec185b6324f6650079e64617c57b5905055e7cadb24804aabfd9cf130d950d"
+    },
+    {
+      "module": "PeanisBridge.TraceStepProofTransport",
+      "sourceSHA256": "b75a878ccb7aebd9f7ee91ebd4e3c374a19a04b02233115fa0ae052786a66864",
+      "rebuiltWindowsOleanSHA256": "c5b52eb74095a18ca48da45500d19a1a74916ec8c3a1c5c8ee6aba5db96d9d6e"
+    },
+    {
+      "module": "PeanisBridge.TraceContextGen",
+      "sourceSHA256": "30a8bc2d17f71adcfabc215d04b4d0390353520ade580a849328e8775aab1c75",
+      "rebuiltWindowsOleanSHA256": "6060164963443d83c5e34c7ebf06b3a6af29044e001581f3bfc6d85315f88f53"
+    },
+    {
+      "module": "PeanisBridge.TraceStepUniversal",
+      "sourceSHA256": "144e968ec36f4b15ab34f036fcc0bc735b696fd4607bd7393e6ac8903f41a144",
+      "rebuiltWindowsOleanSHA256": "44f33745cdb42941c4b0c3814355e5820f2864b27fa25afaaf29d2543de2cf76"
+    },
+    {
+      "module": "PeanisBridge.TracePlusInduction",
+      "sourceSHA256": "5b5e0a15455608ba8aefed36af77b391e33cb107d5555f455f3645166b57f27a",
+      "rebuiltWindowsOleanSHA256": "f71469d7da477c670af353cbe07d945717b07fe9c05f0a9f24a4e0b9e10324ff"
+    },
+    {
+      "module": "PeanisBridge.TracePropCombinators",
+      "sourceSHA256": "ac1954b5f73b4ee4b73c1b4e05a2a125d0af9aa70460b80a78dc86750b7b9fc6",
+      "rebuiltWindowsOleanSHA256": "fd8d9f4e2e5387320ff632feacab442bfce196bdeb8c00baa4a90aa039a9b8d5"
+    },
+    {
+      "module": "PeanisBridge.TracePropComplete",
+      "sourceSHA256": "b499665b6e21e68cac5ce5b6effd66669a916896025ae2e4af1d08e4a8575a6b",
+      "rebuiltWindowsOleanSHA256": "d038c2a5e50f6cb075e01dba5de3495ac7e5af4c3f24315d45efaf7c766ba86b"
+    },
+    {
+      "module": "PeanisBridge.TraceReopenNum",
+      "sourceSHA256": "333edf08361cc044455fecc0bc79313b726cf8b83c28c8c260552a5ba7ab672a",
+      "rebuiltWindowsOleanSHA256": "9ddbe738d11d058a632ca2dda08e615d5bb3aec72322faa4722055dffb9c87ed"
+    },
+    {
+      "module": "PeanisBridge.TraceReopenTerm",
+      "sourceSHA256": "d1b990db620beb398ddcd0fe66e3b3b2469bc9f728a371e06e67bee1db7bd5b5",
+      "rebuiltWindowsOleanSHA256": "ff980c8447abdd477f7234e456ba7711e691d8da448ec378474e33d870968bd3"
+    },
+    {
+      "module": "PeanisBridge.TraceReopenFormula",
+      "sourceSHA256": "e642d9819db145645a04036778d11307ed95f9767b40f07c7dc4adbec2ccd70a",
+      "rebuiltWindowsOleanSHA256": "d072dc739de9065fdebad27f9ef15ad5183c4c41d87ac5c0b3acbfd92ce0b21a"
+    },
+    {
+      "module": "PeanisBridge.TraceQuantifierLogic",
+      "sourceSHA256": "ab6dbd074b905d9c0a8a14cdb4d1827a9c8430fd123e63eb4e04497c0cb1c7b5",
+      "rebuiltWindowsOleanSHA256": "854ee90655dd2fc2974e2f3ebb89bff8dce6071ab11efa62e5f773959d30b20f"
+    },
+    {
+      "module": "PeanisBridge.TracePropEntailment",
+      "sourceSHA256": "4d3003c488eb50c1749bb9b9fd963ccffa1091ca0290480d68170957991114d4",
+      "rebuiltWindowsOleanSHA256": "6a1c7250a63f52104a7532c70882c14d05817959e484cd90cfd384272c01e2d4"
+    },
+    {
+      "module": "PeanisBridge.TraceNNFLogic",
+      "sourceSHA256": "eb971a20a2e778182b53a6d40d5ede84e756c57cc618520014fd226e954ef246",
+      "rebuiltWindowsOleanSHA256": "ddfecc5473433f3bfab78cb995547fbaf83a0a51419d39ae64e69cf2d38d9479"
+    },
+    {
+      "module": "PeanisBridge.TraceNNFExact",
+      "sourceSHA256": "86693f146daef18891606b92d9281c66d293a865986d863322786d05d636627f",
+      "rebuiltWindowsOleanSHA256": "bb413041430a56a93a39b95fce43befb6c19c26ca75b7ab741aecbc731e3e7c2"
+    },
+    {
+      "module": "PeanisBridge.TraceFoundationInduction",
+      "sourceSHA256": "3cbd83b9884bc1116f93703c47746eaa7c920023e93b61bf8b7a1b1f8fc6a40e",
+      "rebuiltWindowsOleanSHA256": "0e2f454a847c2238024d44cb1706cb01aa9beeb375f5e709f2370a8c2c01ad75"
+    },
+    {
+      "module": "PeanisBridge.AxiomCodeSplit",
+      "sourceSHA256": "775a27d2442aa1018e5a7feeda0b72bbec99d30e7b450670d6aacc6edf23c078",
+      "rebuiltWindowsOleanSHA256": "a227fb6682104eeb13a4dd5fe3906fefac65b2167ea8445cb5b9f406b6ddc2a4"
+    },
+    {
+      "module": "PeanisBridge.InverseFormulaQuote",
+      "sourceSHA256": "c7fce60b8e0ec4ef51799adf3db589a66afa2331e04b56fe6d6ddda47dd427c3",
+      "rebuiltWindowsOleanSHA256": "4dc2bdb7628a199f4e7da17c7c5b94c935b74049817bd66da79b119d197d6f80"
+    },
+    {
+      "module": "PeanisBridge.TraceClosedInduction",
+      "sourceSHA256": "2515cfff485572297340662e1fe8640fa3303c3df30f3a6896b41196ba1dfd2b",
+      "rebuiltWindowsOleanSHA256": "ea4007f0ebd7ef1de7738343b03174bceee14273b911d378bca37c5bfce6c39a"
+    },
+    {
+      "module": "PeanisBridge.TraceRootReadback",
+      "sourceSHA256": "e87899f834b50c90ea68be8bae78ee001aec218ea4f31c2f4dd2ac93c4c9c790",
+      "rebuiltWindowsOleanSHA256": "17a9af752d9cc13d6c57d35dce01764524887725464467dc3caafe73c3699084"
+    },
+    {
+      "module": "PeanisBridge.TraceSequentFold",
+      "sourceSHA256": "ecff31b184fcce0cb1a284230713ba1fa0b4470cf56c01dfe763d1b2d0e2fd95",
+      "rebuiltWindowsOleanSHA256": "18650e85f3cdfc876a957e9860ea48f71f3a874b1602182d97d9e157723d02b0"
+    },
+    {
+      "module": "PeanisBridge.TraceSequentLogic",
+      "sourceSHA256": "9e09cf78c08a943e8d12f5a290e60666753d5a4774d65c7d8668e24ff58f6429",
+      "rebuiltWindowsOleanSHA256": "01e1d356468260647a8dade82c8486fc8c268b0b899d6f588c600ced0c153c10"
+    },
+    {
+      "module": "PeanisBridge.TraceSequentInitial",
+      "sourceSHA256": "13a120f6e9a19b8a8ff2997e8398268d445df1ceb30342e84817544c7f16f8ff",
+      "rebuiltWindowsOleanSHA256": "8f0700ac2e0cecaf3849686a077d5e82603ef5396a6f1a13dfc164cd0fe18ac4"
+    },
+    {
+      "module": "PeanisBridge.TraceSequentInsert",
+      "sourceSHA256": "b4a0b7eab7381ffd953ec7a487fa8a5bfc948243fee9ba87c0f24a5068c226a8",
+      "rebuiltWindowsOleanSHA256": "809b7bb1b82a8e346544c91ebaa83ee98db059b4be220f8c1580392b4c083298"
+    },
+    {
+      "module": "PeanisBridge.TraceSequentElim",
+      "sourceSHA256": "e17a05535fc619579a93ab07eefd32a7bcb176a7a21de2d61947927f071ef839",
+      "rebuiltWindowsOleanSHA256": "98f808ebcd9ce6f5b4e24d5ca94d9e1aa3dc8cc9c8f798b4c41826a02469a7df"
+    },
+    {
+      "module": "PeanisBridge.TraceSequentShift",
+      "sourceSHA256": "2f1f000fecc20bc5f992c54e32e0bd67b38f337543a9f23538e8f88f8ce6f2c0",
+      "rebuiltWindowsOleanSHA256": "0a43f779d3555802f3fff83961f7f3035519c14bb780636cf74959176bcfc436"
+    },
+    {
+      "module": "PeanisBridge.TraceShiftReopen",
+      "sourceSHA256": "21c35fc7de11d8a0532a7f744b226c334478659ee38ac92f8b1bb4945ecfd778",
+      "rebuiltWindowsOleanSHA256": "783c48be57930a06b3336524b8415f4d7af89c490bbf43bd8af6fa6d37d8403a"
+    },
+    {
+      "module": "PeanisBridge.TraceFreeIdentityTerm",
+      "sourceSHA256": "950e5570ef2c73f9567f27f94bc919954e911939301583dea834b43adc497e7f",
+      "rebuiltWindowsOleanSHA256": "4d1b3ddb1482b2a898591331176088d144e5f47c45086eb6755a107738987852"
+    },
+    {
+      "module": "PeanisBridge.TraceFreeIdentityFormula",
+      "sourceSHA256": "f09e573b2d69d888b1eda30ea5ee15932e99b503be9cbf9f2d8a1af12581aaed",
+      "rebuiltWindowsOleanSHA256": "93c94bed157af146f6e5ff620856027ab97051fd829269fc376760f20c9041b9"
+    },
+    {
+      "module": "PeanisBridge.TraceSequentPropositional",
+      "sourceSHA256": "972675571764c2496a63fdaf8350902831ddc2cfa48042145520c2273f53e036",
+      "rebuiltWindowsOleanSHA256": "eb79b1dc17876c3cbb19f452d4cce5dc1a07dbd56e26989a531ff23be6ca0b73"
+    },
+    {
+      "module": "PeanisBridge.TraceSequentAll",
+      "sourceSHA256": "8ce2b83eeb652dac7cc1b923b5be5ffe620b9ba388c6ff732de1cd4f09c9b3fb",
+      "rebuiltWindowsOleanSHA256": "af6e82a5f9a2beb4005416473313a963ad0cd27cdbfbfda2daf1b405aeb4b9f5"
+    },
+    {
+      "module": "PeanisBridge.TraceClosureShiftNum",
+      "sourceSHA256": "0c55e0094561ab1cc1b4ee022b61bd89f0b8bae7eb7b2e1786f7ff2fc6266dc3",
+      "rebuiltWindowsOleanSHA256": "8963b3b367fa69330d88f5d32973a68fc89a84335404711ce8a50ea61fdfc867"
+    },
+    {
+      "module": "PeanisBridge.TraceClosureShiftTerm",
+      "sourceSHA256": "5d0a44c796e30a249c583264978d22ed526bb601204a3c720fd2f6bb2e9d7824",
+      "rebuiltWindowsOleanSHA256": "164d052c6906900633ff3f7c3be2f14c4a9eb777cfb411cb61b59ae77e85ba73"
+    },
+    {
+      "module": "PeanisBridge.TraceClosureShiftTermTrace",
+      "sourceSHA256": "248bf6302ff53ee24d093a5d0596a2be76275f4886a827f5f8fbe55cd23a1bf0",
+      "rebuiltWindowsOleanSHA256": "466e80725f557048310b6f8c0f83577343c7e1508ea97d2a661818e261d9ee26"
+    },
+    {
+      "module": "PeanisBridge.TraceClosureShiftFormula",
+      "sourceSHA256": "c1457b9016ace8b9d6ccccbd8018560fc125d3f3a1b21c7b105b86db966dc303",
+      "rebuiltWindowsOleanSHA256": "1f2c24a5188a87add58d7ccc7f1160fbca54eb8d6393754fe2c596a2967b3dbe"
+    },
+    {
+      "module": "PeanisBridge.TraceClosureShiftFormulaTrace",
+      "sourceSHA256": "623ec40deb697eea85590e3d5172af1e71a92762c0f77d81d7a81111c3707ab3",
+      "rebuiltWindowsOleanSHA256": "18eac11fd889c9791e99b7261b8668df3aa3eaa64735a21395880d89e8763a89"
+    },
+    {
+      "module": "PeanisBridge.TraceClosureShiftFold",
+      "sourceSHA256": "3a4f75436c1641bc7da29976a48109260caa963c8d22dcf18a6789ff63f66d82",
+      "rebuiltWindowsOleanSHA256": "aa587b17d0aa24c444898a461ef730afb1cffb8fbeda6726c9df431395318ad7"
+    },
+    {
+      "module": "PeanisBridge.TraceClosureShiftProof",
+      "sourceSHA256": "1f553dbc2c0f688369d31e955e00cf1585ac6ef6c1fd392f761b40d6d681711b",
+      "rebuiltWindowsOleanSHA256": "e40cea59fa6df7aaa108c9a8373c7588dc807fd0dbaf5e0408534ef6db4d5997"
+    },
+    {
+      "module": "PeanisBridge.TraceSequentShiftProof",
+      "sourceSHA256": "29541959ab9600e96df34000aed8a722af04fe2a3025d5fcc18986ee726863f2",
+      "rebuiltWindowsOleanSHA256": "285f2fbe74d802b2aa3063eda21d659e497ab6de64912491b8990a290b0e16be"
+    },
+    {
+      "module": "PeanisBridge.TraceSequentExs",
+      "sourceSHA256": "e8d0fabf67c2fed2671fb0d41bf1bf82886bca94725617293ae7246c03ed5c79",
+      "rebuiltWindowsOleanSHA256": "3869a5d068fce424560410be37b20f6c6eeb66bb708b633b16a24cdc43720262"
+    },
+    {
+      "module": "PeanisBridge.TraceCanonicalDerivation",
+      "sourceSHA256": "4c343ed66741c411f830a6de23658ee88fdeb96ef125b9b233fc9d7d2bb831ac",
+      "rebuiltWindowsOleanSHA256": "d7af9563de9fd080afbb46685bb0384316c7f85baf97b974021adee46c583fa9"
+    },
+    {
+      "module": "PeanisBridge.TraceGodelII",
+      "sourceSHA256": "3c397b5236918fb353397fab6c5cb276dacedf5ccee346e85901e31daa8a7aee",
+      "rebuiltWindowsOleanSHA256": "cf15a66b300f213231f36f6c05b30c0732c15ba9a7726a73a99903caee5c7efe"
+    }
+  ],
+  "localCompiledInputArtifactsUsed": false,
+  "hostAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "auditTheorems": 5,
+  "warnings": "Only source linter/deprecation warnings; path prefixes sanitized in included clean-build log. Original raw log preserved separately."
+}

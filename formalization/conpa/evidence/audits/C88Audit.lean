@@ -1,0 +1,8 @@
+import PeanisBridge.TraceGodelII
+#print axioms PeanisBridge.TraceGodelII.canonicalBotTrace
+#print axioms PeanisBridge.TraceGodelII.boundedConCanonical
+#print axioms PeanisBridge.TraceGodelII.weakBaseConsistencyImplication
+#print axioms PeanisBridge.TraceGodelII.peanisConPAUnprovableWithConsistency
+#print axioms PeanisBridge.TraceGodelII.peanisConPAUnprovable
+#check PeanisBridge.TraceGodelII.peanisConPAUnprovable
+#check PeanisBridge.TraceGodelII.weakBaseConsistencyImplication
