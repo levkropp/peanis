@@ -6,6 +6,7 @@ import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {runInNewContext} from 'node:vm'
 import {root,reference,tools,resources,prompts} from '../mcp/contract.mjs'
+import {stockLeanVersion} from './toolchains.mjs'
 
 const read = file => readFileSync(join(root,file),'utf8').replaceAll('\r\n','\n')
 const example = name => JSON.parse(read('Examples/'+name+'.json'))
@@ -24,7 +25,10 @@ function batch(requests) {
 }
 const {name,version,lean} = reference
 const schema = JSON.parse(read('docs/request.schema.json'))
-assert.deepEqual(cmd(['--version']),{name,version,lean,ok:true})
+const compiler = spawnSync('lean',['--version'],{cwd:root,encoding:'utf8',windowsHide:true})
+assert.equal(compiler.status,0,compiler.stderr)
+const actualLean = stockLeanVersion(compiler.stdout)
+assert.deepEqual(cmd(['--version']),{name,version,lean:actualLean,ok:true})
 assert.deepEqual(cmd(['version']),cmd(['--version']))
 assert.deepEqual(cmd(['reference']),reference)
 assert.deepEqual(cmd(['schema']),schema)

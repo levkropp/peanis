@@ -1,0 +1,45 @@
+name: Stock Lean compatibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stock:
+    name: Lean ${{ matrix.lean }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        lean: ['4.33.1', '4.37.1']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      # Install Elan; never restore a .lake cache across versions or rewrite
+      # the committed default lean-toolchain.
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Install exact stock release
+        run: elan toolchain install leanprover/lean4:v${{ matrix.lean }}
+      - name: Build and test
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v${{ matrix.lean }}
+          PEANIS_TEST_OTHER_TOOLCHAIN: '1'
+        run: |
+          lake +leanprover/lean4:v${{ matrix.lean }} build
+          node scripts/test-compatibility.mjs
+          node scripts/test.mjs

@@ -1,6 +1,6 @@
 # Peanis v0.0.4 proof agent
 
-Work from the checkout root. Build with `lake build` and the pinned Lean 4.33.1. No external Lean packages are required. If Elan in Windows PowerShell cannot find its home, set it for this session.
+Work from the checkout root. Build with `lake build` and the default pinned stock Lean 4.33.1. Official Lean 4.37.1 is also supported; use a separate checkout and the exact compiler environment/test workflow in [supported toolchains](docs/toolchains.md). No external Lean packages are required by the main package. If Elan in Windows PowerShell cannot find its home, set it for this session.
 
 ```powershell
 $env:ELAN_HOME = Split-Path -Parent (Split-Path -Parent (Get-Command elan.exe).Source)

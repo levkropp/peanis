@@ -4,6 +4,7 @@ uncompressed packet (e.g. from the separately reviewed Brotli transport).
 Canonical unsigned varints; no parser-driven proof elaborator or raw Lean.
 -/
 import Peanis.DAG.Inferred
+import Peanis.DAG.ByteMagic
 namespace Peanis.Compressed.Wire
 open Peanis.Compressed
 set_option genInjectivity false
@@ -83,7 +84,7 @@ private def rows (p : Parser α) : Nat → Array α → Parser (Array α)
 
 private def parsePI4 (lim : Limits) (b : ByteArray) : Option InferredPacket := do
   guard (decide (b.size ≤ lim.maxPacketBytes))
-  guard (b[0]? == some 80 && b[1]? == some 73 && b[2]? == some 52 && b[3]? == some 0)
+  guard (headerByte b 0 80 && headerByte b 1 73 && headerByte b 2 52 && headerByte b 3 0)
   let action : Parser InferredPacket := do
     let nt ← nat lim b
     let nf ← nat lim b

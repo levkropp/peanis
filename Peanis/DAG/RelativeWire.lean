@@ -5,6 +5,7 @@ It decodes only shared typed rows and runs the same verified-by-construction
 context-inferred checker. It never emits or expands a Peanis.Proof tree.
 -/
 import Peanis.DAG.Inferred
+import Peanis.DAG.ByteMagic
 namespace Peanis.Compressed.RelativeWire
 open Peanis.Compressed
 set_option genInjectivity false
@@ -128,7 +129,7 @@ private def hasBot (fs : Array FormRow) : Bool :=
 
 def parse (lim:Limits)(b:ByteArray):Option InferredPacket := do
   Peanis.Compressed.guard (decide (b.size≤lim.maxPacketBytes))
-  Peanis.Compressed.guard (b[0]?==some 80 && b[1]?==some 67 && b[2]?==some 52 && b[3]?==some 0)
+  Peanis.Compressed.guard (headerByte b 0 80 && headerByte b 1 67 && headerByte b 2 52 && headerByte b 3 0)
   let action:Parser InferredPacket:=do
     let mode ← nat lim b
     ok (mode==1) -- relative-special only

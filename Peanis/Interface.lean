@@ -33,7 +33,7 @@ def checkedReplayPassed (exitCode : UInt32) (stdout : String) : Bool :=
 def metadata : Json :=
   let j := (Json.parse reference).toOption.getD Json.null
   Json.mkObj [("name",j.getObjValD "name"),("version",j.getObjValD "version"),
-    ("lean",j.getObjValD "lean"),("ok",true)]
+    ("lean",Json.str Lean.versionStringCore),("ok",true)]
 
 def help : IO Unit := do
   let j ← IO.ofExcept (Json.parse reference)

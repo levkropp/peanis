@@ -7,12 +7,13 @@ import {join} from 'node:path'
 import {spawnSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {proofShortcut} from './proof-shortcut-scan.mjs'
+import {stockLeanVersion} from './toolchains.mjs'
 
 const root = fileURLToPath(new URL('../',import.meta.url))
 const start = Date.now()
 const elapsed = () => Math.round((Date.now()-start)/1000)+'s'
 const read = file=>readFileSync(join(root,file),'utf8')
-const lean = read('lean-toolchain').trim().split(':v')[1]
+assert.equal(read('lean-toolchain').trim(),'leanprover/lean4:v4.33.1','Historical default changed')
 const version = read('lakefile.toml').match(/^version = "(.+)"\r?$/m)[1]
 assert.ok(Number(process.versions.node.split('.')[0])>=22,'Use Node.js 22 or newer')
 function run(bin,args,capture=false) {
@@ -40,7 +41,8 @@ function inspect(dir) {
 }
 node('scripts/test-proof-shortcut-scan.mjs')
 inspect('')
-assert.ok(run('lean',['--version'],true).includes('version '+lean+','),'Unexpected Lean toolchain')
+const lean = stockLeanVersion(run('lean',['--version'],true))
+console.log('Official stock compiler: '+lean)
 for (const name of ['arithmetic','analysis','pp-generate','interface']) node('scripts/'+name+'.mjs','--check')
 run('lake',['build'])
 // Run the audit even if the module was already cached.

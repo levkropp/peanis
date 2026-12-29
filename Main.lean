@@ -5,8 +5,13 @@ import Peanis.Self.Export
 
 open Lean Peanis.Protocol
 
+/-- Keep stock replay on the same official compiler as this executable, even
+when Elan would otherwise choose the default toolchain in the checkout. -/
+private def replayToolchainEnv : Array (String × Option String) :=
+  #[("ELAN_TOOLCHAIN", some ("leanprover/lean4:v" ++ Lean.versionStringCore))]
+
 def replay (src : String) (r : Request) (self : Option Json := none) : IO Bool := do
-  let result ← IO.Process.output { cmd := "lake", args := #["env", "lean", "--stdin"] } src
+  let result ← IO.Process.output { cmd := "lake", args := #["env", "lean", "--stdin"], env := replayToolchainEnv } src
   let ok := Peanis.Interface.replayPassed result.exitCode result.stdout r.estimate.isSome self.isSome
   let extra := self.toList.map (fun info => ("self",info))
   IO.println (Json.mkObj (([("ok", ok), ("kernel", ok), ("checked", r.report),
@@ -22,7 +27,7 @@ attempted before success is reported. Exactly one JSON response. -/
 def replayDirect (r : Request) : IO Bool := do
   let mut directFailure : Option Json := none
   if directSupported r then
-    let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]}
+    let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"], env := replayToolchainEnv}
       (Peanis.Export.sourceDirect r.goal r.cert)
     let ok := Peanis.Interface.directReplayPassed result.exitCode result.stdout
     if ok then
@@ -30,7 +35,7 @@ def replayDirect (r : Request) : IO Bool := do
         ("taskPinned",true),("normalizedGoal",formJson r.goal),("checked",r.report),("stdout",result.stdout),("stderr",result.stderr)]).compress
       return true
     directFailure := some (Json.mkObj [("stdout",result.stdout),("stderr",result.stderr),("exit",toJson result.exitCode.toNat)])
-  let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]} r.source
+  let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"], env := replayToolchainEnv} r.source
   let ok := Peanis.Interface.replayPassed result.exitCode result.stdout r.estimate.isSome false
   let extra := directFailure.toList.map fun failure => ("directFailure",failure)
   IO.println (Json.mkObj (([("ok",ok),("kernel",ok),("engine","legacy-stock-fallback"),("receiptSchema","peanis/legacy/v0"),("verifiedBool",ok),
@@ -49,7 +54,7 @@ def replayChecked (r : Request) (force : Bool) (emitSource : Bool := false) : IO
         let (linked, standalone) := Peanis.Export.sourceCheckedPair r.goal r.cert
         (linked, some standalone)
       else (Peanis.Export.sourceCheckedLinked r.goal r.cert, none)
-    let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]}
+    let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"], env := replayToolchainEnv}
       linked
     let ok := Peanis.Interface.checkedReplayPassed result.exitCode result.stdout && result.stderr.isEmpty
     if ok then
@@ -59,7 +64,7 @@ def replayChecked (r : Request) (force : Bool) (emitSource : Bool := false) : IO
       return true
     checkedFailure := some (Json.mkObj [("stdout",result.stdout),("stderr",result.stderr),("exit",toJson result.exitCode.toNat)])
   let src := r.source
-  let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]} src
+  let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"], env := replayToolchainEnv} src
   let ok := Peanis.Interface.replayPassed result.exitCode result.stdout r.estimate.isSome false
   let engine := if directSupported r && !useChecked then "legacy-stock-small" else "legacy-stock-fallback"
   let extra := checkedFailure.toList.map fun failure => ("checkedFailure",failure)

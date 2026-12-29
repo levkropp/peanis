@@ -14,7 +14,7 @@ For the machine-checked first-order consistency bridge, see [Con(PA) and Gödel'
 
 ## First replay
 
-Install the toolchain in [lean-toolchain](lean-toolchain), Lean 4.33.1 with Lake. There are no Mathlib or other package dependencies. From the checkout root run
+Install the default [lean-toolchain](lean-toolchain), Lean 4.33.1 with Lake. Official Lean 4.37.1 is also supported; see [both pinned toolchains and separate-checkout verification](docs/toolchains.md). There are no Mathlib or other package dependencies in the main package. From the checkout root run
 
 ```sh
 lake build

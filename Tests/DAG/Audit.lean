@@ -10,7 +10,7 @@ open Lean Peanis Peanis.Compressed
 
 -- Fail the default stock suite rather than merely printing unexpected axioms.
 run_cmd do
-  let roots := [``acceptCompressed_correct, ``acceptCompressed_guards, ``verify,
+  let roots := [``headerByte, ``headerByte_correct, ``acceptCompressed_correct, ``acceptCompressed_guards, ``verify,
     ``acceptInferred_correct, ``acceptInferred_guards, ``verifyInferred, ``verifyInferredStats,
     ``acceptedOld, ``inferredOld, ``Peanis.Compressed.Wire.acceptBytes_correct,
     ``Peanis.Compressed.RelativeWire.acceptRelativeBytes_correct, ``Peanis.Compressed.RelativeWire.parse,
